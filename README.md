@@ -1,123 +1,117 @@
 <div align="center">
 
-<!-- HERO -->
+<!-- KEYNOTE HERO -->
 <a href="https://www.linkedin.com/in/hariprasath-ai/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Hari Prasath S — AI & Full-Stack Engineer" src="./assets/hero-light.svg" width="840" />
+    <img alt="Hari Prasath S — AI & Full-Stack Engineer" src="./assets/hero-light.svg" width="860" />
   </picture>
 </a>
 
 <br />
 
-<!-- PRIMARY CTA STRIP -->
+<!-- SLEEK CTA STRIP -->
 <p align="center">
   <a href="https://www.linkedin.com/in/hariprasath-ai/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-4F46E5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0284C7?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>&nbsp;
   <a href="mailto:hariprasathai07@gmail.com">
-    <img src="https://img.shields.io/badge/Email-hariprasathai07%40gmail.com-0F172A?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-hariprasathai07%40gmail.com-09090B?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>&nbsp;
   <a href="https://bugdrop-dashboard.vercel.app">
-    <img src="https://img.shields.io/badge/BugDrop-Live_Dashboard-059669?style=for-the-badge&logo=vercel&logoColor=white" alt="BugDrop Live" />
+    <img src="https://img.shields.io/badge/BugDrop-Live_Suite-059669?style=for-the-badge&logo=vercel&logoColor=white" alt="BugDrop Live" />
   </a>&nbsp;
   <a href="https://shopora-ai.vercel.app">
-    <img src="https://img.shields.io/badge/Shopora_AI-Live_App-7C3AED?style=for-the-badge&logo=vercel&logoColor=white" alt="Shopora AI Live" />
+    <img src="https://img.shields.io/badge/Shopora_AI-Live_App-4F46E5?style=for-the-badge&logo=vercel&logoColor=white" alt="Shopora AI Live" />
   </a>
 </p>
 
 <br />
 
-<!-- ENGINEERING PILLARS -->
+<!-- ASYMMETRIC EXPERIENCE & EDUCATION BENTO -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/pillars-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/pillars-light.svg" />
-  <img alt="Engineering Pillars: Applied AI, End-to-End Shipping, Backend and Foundations" src="./assets/pillars-light.svg" width="840" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-identity-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-identity-light.svg" />
+  <img alt="Experience at Magizh Technologies and Education at IIT Madras and CMS College" src="./assets/bento-identity-light.svg" width="860" />
 </picture>
 
 <br /><br />
 
-<!-- EXPERIENCE & EDUCATION -->
+<!-- LIVE GITHUB TELEMETRY -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/experience-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/experience-light.svg" />
-  <img alt="Experience at Magizh Technologies and Education at IIT Madras and CMS College" src="./assets/experience-light.svg" width="840" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
+  <img alt="Live GitHub Telemetry" src="./assets/telemetry-light.svg" width="860" />
 </picture>
 
 <br /><br />
 
-<!-- LIVE ENGINEERING SNAPSHOT -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
-  <img alt="Live GitHub Engineering Snapshot" src="./assets/stats-light.svg" width="840" />
-</picture>
+<!-- SPOTLIGHT 01 — BUGDROP (FULL-WIDTH) -->
+<a href="https://github.com/hariprasath-7/bugdrop">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/spotlight-bugdrop-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/spotlight-bugdrop-light.svg" />
+    <img alt="BugDrop — Embeddable Bug-Reporting Suite" src="./assets/spotlight-bugdrop-light.svg" width="860" />
+  </picture>
+</a>
+<p align="center">
+  <sub>
+    <a href="https://bugdrop-dashboard.vercel.app"><strong>Live Dashboard</strong></a> &nbsp;·&nbsp;
+    <a href="https://www.npmjs.com/package/@bugdrop-js/react"><strong>@bugdrop-js/react (npm)</strong></a> &nbsp;·&nbsp;
+    <a href="https://github.com/hariprasath-7/bugdrop-server">bugdrop-server</a> &nbsp;·&nbsp;
+    <a href="https://github.com/hariprasath-7/bugdrop-dashboard-">bugdrop-dashboard</a>
+  </sub>
+</p>
 
-<br /><br />
+<br />
 
-<!-- FLAGSHIP PROJECTS (2×2 BENTO GRID) -->
-<h3 align="left">Featured Projects</h3>
+<!-- SPOTLIGHT 02 — SHOPORA AI (ASYMMETRIC SPLIT) -->
+<a href="https://github.com/hariprasath-7/shopora-ai">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/spotlight-shopora-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/spotlight-shopora-light.svg" />
+    <img alt="Shopora AI — Production Agentic Commerce" src="./assets/spotlight-shopora-light.svg" width="860" />
+  </picture>
+</a>
+<p align="center">
+  <sub>
+    <a href="https://shopora-ai.vercel.app"><strong>Live App</strong></a> &nbsp;·&nbsp;
+    <a href="https://github.com/hariprasath-7/shopora-ai"><strong>Source Code</strong></a> &nbsp;·&nbsp;
+    FastAPI · LangGraph · pgvector · Redis · React · Docker
+  </sub>
+</p>
 
+<br />
+
+<!-- SHOWCASE 03 & 04 — JARVIS + DAYMARK  |  WASTE-TO-RESOURCE ML -->
 <table width="100%">
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/hariprasath-7/bugdrop">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/project-bugdrop-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/project-bugdrop-light.svg" />
-          <img alt="BugDrop — Embeddable Bug-Reporting Widget" src="./assets/project-bugdrop-light.svg" width="100%" />
-        </picture>
-      </a>
-      <br />
-      <sub>
-        <a href="https://bugdrop-dashboard.vercel.app"><strong>Dashboard</strong></a> ·
-        <a href="https://www.npmjs.com/package/@bugdrop-js/react"><strong>npm</strong></a> ·
-        <a href="https://github.com/hariprasath-7/bugdrop-server">Server</a> ·
-        <a href="https://github.com/hariprasath-7/bugdrop-dashboard-">Frontend</a>
-      </sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/hariprasath-7/shopora-ai">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/project-shopora-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/project-shopora-light.svg" />
-          <img alt="Shopora AI — Production AI Shopping Agent" src="./assets/project-shopora-light.svg" width="100%" />
-        </picture>
-      </a>
-      <br />
-      <sub>
-        <a href="https://shopora-ai.vercel.app"><strong>Live App</strong></a> ·
-        <a href="https://github.com/hariprasath-7/shopora-ai">Source Code</a>
-      </sub>
-    </td>
-  </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/hariprasath-7/jarvis">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/project-jarvis-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/project-jarvis-light.svg" />
-          <img alt="JARVIS + DAYMARK — Local-First AI Assistant and Productivity Platform" src="./assets/project-jarvis-light.svg" width="100%" />
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/showcase-jarvis-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/showcase-jarvis-light.svg" />
+          <img alt="JARVIS and DAYMARK — Local-First AI Assistant" src="./assets/showcase-jarvis-light.svg" width="100%" />
         </picture>
       </a>
       <br />
       <sub>
-        <a href="https://github.com/hariprasath-7/jarvis"><strong>JARVIS</strong></a> ·
+        <a href="https://github.com/hariprasath-7/jarvis"><strong>JARVIS</strong></a> &nbsp;·&nbsp;
         <a href="https://github.com/hariprasath-7/daymark"><strong>DAYMARK</strong></a>
       </sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/hariprasath-7/waste-to-resource-ml">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/project-waste-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/project-waste-light.svg" />
-          <img alt="Waste-to-Resource ML — Computer Vision Classification" src="./assets/project-waste-light.svg" width="100%" />
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/showcase-waste-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/showcase-waste-light.svg" />
+          <img alt="Waste-to-Resource ML — Computer Vision" src="./assets/showcase-waste-light.svg" width="100%" />
         </picture>
       </a>
       <br />
       <sub>
-        <a href="https://github.com/hariprasath-7/waste-to-resource-ml"><strong>Source Code</strong></a> ·
+        <a href="https://github.com/hariprasath-7/waste-to-resource-ml"><strong>Source Code</strong></a> &nbsp;·&nbsp;
         EfficientNet CNN · OpenCV · Flask
       </sub>
     </td>
@@ -126,60 +120,59 @@
 
 <br />
 
-<!-- MORE SHIPPED & SYSTEMS WORK -->
-<h3 align="left">More Shipped &amp; Systems Work</h3>
-
-<table width="100%">
-  <tr>
-    <th width="33%" align="left">Shipped EdTech Apps</th>
-    <th width="33%" align="left">GenAI &amp; RAG Lab</th>
-    <th width="34%" align="left">Backend, DevOps &amp; LLD</th>
-  </tr>
-  <tr>
-    <td valign="top" align="left">
-      <a href="https://github.com/hariprasath-7/sslc_10_english"><strong>Magizh English</strong></a> · <a href="https://sslc-10-english.vercel.app">Live</a><br />
-      <sub>SSLC Class 10 · React, FastAPI, Neon</sub><br /><br />
-      <a href="https://github.com/hariprasath-7/12-english-webapp"><strong>Padikkalam 12</strong></a> · <a href="https://12-english-webapp.vercel.app">Live</a><br />
-      <sub>Bilingual LMS + AI Question Gen + CMS</sub><br /><br />
-      <a href="https://github.com/hariprasath-7/skillflow-lms"><strong>SkillFlow LMS</strong></a><br />
-      <sub>Next.js &amp; TypeScript learning platform</sub>
-    </td>
-    <td valign="top" align="left">
-      <a href="https://github.com/hariprasath-7/multimodal-blood-report-analyzer-"><strong>Blood Report Analyzer</strong></a><br />
-      <sub>Multimodal medical report insights</sub><br /><br />
-      <a href="https://github.com/hariprasath-7/Telecom-ragchatbot"><strong>Telecom RAG Chatbot</strong></a><br />
-      <sub>Retrieval-augmented Q&amp;A pipeline</sub><br /><br />
-      <a href="https://github.com/hariprasath-7/ai-agents-"><strong>AI Agents</strong></a> · <a href="https://github.com/hariprasath-7/mcp-learning"><strong>MCP Lab</strong></a><br />
-      <sub>Tool-calling &amp; LangChain V2 experiments</sub>
-    </td>
-    <td valign="top" align="left">
-      <a href="https://github.com/hariprasath-7/simple_microservices_fastapi"><strong>FastAPI Microservices</strong></a><br />
-      <sub>Inventory, Order &amp; Payment via Redis</sub><br /><br />
-      <a href="https://github.com/hariprasath-7/k8s-mongodb-mongo-express"><strong>K8s + MongoDB</strong></a> · <a href="https://github.com/hariprasath-7/Redis_learnings"><strong>Redis</strong></a><br />
-      <sub>Container orchestration &amp; caching</sub><br /><br />
-      <a href="https://github.com/hariprasath-7/parkinglot_lld"><strong>Parking Lot LLD</strong></a> · <a href="https://github.com/hariprasath-7/dsa-neetcode-python"><strong>NeetCode</strong></a><br />
-      <sub>Clean OOP design &amp; Python DSA</sub>
-    </td>
-  </tr>
-</table>
+<!-- LIVE EDTECH GALLERY STRIP -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/gallery-edtech-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/gallery-edtech-light.svg" />
+  <img alt="Live Shipped EdTech Apps: Magizh English and Padikkalam 12" src="./assets/gallery-edtech-light.svg" width="860" />
+</picture>
+<p align="center">
+  <sub>
+    <a href="https://sslc-10-english.vercel.app"><strong>Magizh English (Live)</strong></a> ·
+    <a href="https://github.com/hariprasath-7/sslc_10_english">Source</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://github.com/hariprasath-7/12-english-webapp"><strong>Padikkalam 12 (Source)</strong></a> ·
+    <a href="https://github.com/hariprasath-7/skillflow-lms">SkillFlow LMS</a>
+  </sub>
+</p>
 
 <br />
 
-<!-- TECHNICAL STACK -->
+<!-- LABS & SYSTEMS INDEX -->
+<p align="center">
+  <sub>
+    <strong>GenAI &amp; RAG Lab:</strong>&nbsp;
+    <a href="https://github.com/hariprasath-7/multimodal-blood-report-analyzer-">Blood Report Analyzer</a> ·
+    <a href="https://github.com/hariprasath-7/Telecom-ragchatbot">Telecom RAG</a> ·
+    <a href="https://github.com/hariprasath-7/ai-agents-">AI Agents</a> ·
+    <a href="https://github.com/hariprasath-7/mcp-learning">MCP Lab</a>
+    <br />
+    <strong>Backend, DevOps &amp; LLD:</strong>&nbsp;
+    <a href="https://github.com/hariprasath-7/simple_microservices_fastapi">FastAPI Microservices</a> ·
+    <a href="https://github.com/hariprasath-7/k8s-mongodb-mongo-express">K8s + MongoDB</a> ·
+    <a href="https://github.com/hariprasath-7/Redis_learnings">Redis</a> ·
+    <a href="https://github.com/hariprasath-7/parkinglot_lld">Parking Lot LLD</a> ·
+    <a href="https://github.com/hariprasath-7/dsa-neetcode-python">NeetCode DSA</a>
+  </sub>
+</p>
+
+<br />
+
+<!-- TECH STACK SHOWROOM -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-  <img alt="Technical Stack: AI/LLM, Backend, Frontend, Data and DevOps" src="./assets/stack-light.svg" width="840" />
+  <img alt="Technical Stack Showroom" src="./assets/stack-light.svg" width="860" />
 </picture>
 
 <br /><br />
 
-<!-- FOOTER CTA -->
+<!-- KEYNOTE FINALE FOOTER -->
 <a href="mailto:hariprasathai07@gmail.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-    <img alt="Connect with Hari Prasath S" src="./assets/footer-light.svg" width="840" />
+    <img alt="Connect with Hari Prasath S" src="./assets/footer-light.svg" width="860" />
   </picture>
 </a>
 

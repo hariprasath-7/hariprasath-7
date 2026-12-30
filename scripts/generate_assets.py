@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Generate dual-theme (light & dark) editorial Bento SVGs for hariprasath-7's GitHub profile README.
+"""Generate v2 Keynote dual-theme (Obsidian Dark & Ceramic Light) animated SVGs
+for hariprasath-7's GitHub profile README.
 
 Zero third-party dependencies — pure Python standard library.
-Uses GitHub's public REST API (with optional GITHUB_TOKEN for higher rate limits).
-Falls back to scripts/data_snapshot.json if the network is unavailable.
+- Fetches live GitHub public stats via REST API (optional GITHUB_TOKEN).
+- Embeds pre-optimized images from assets/media/*.jpg as base64 data URIs.
+- Outputs 22 animated dual-theme SVGs into assets/.
 """
 
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import html
 import json
@@ -20,6 +23,7 @@ from typing import Any
 USERNAME = "hariprasath-7"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
+MEDIA_DIR = ASSETS_DIR / "media"
 SNAPSHOT_PATH = REPO_ROOT / "scripts" / "data_snapshot.json"
 
 FONT_SANS = (
@@ -32,87 +36,103 @@ FONT_MONO = (
 )
 
 THEMES: dict[str, dict[str, str]] = {
-    "light": {
-        "name": "light",
-        "bg": "#FFFFFF",
-        "surface": "#F8FAFC",
-        "surface_alt": "#F1F5F9",
-        "border": "#E2E8F0",
-        "border_strong": "#CBD5E1",
-        "ink": "#0F172A",
-        "ink_secondary": "#334155",
-        "ink_muted": "#64748B",
-        "ink_subtle": "#94A3B8",
-        "accent": "#4F46E5",
-        "accent_end": "#7C3AED",
-        "accent_soft": "#EEF2FF",
-        "accent_border": "#C7D2FE",
-        "accent_ink": "#4338CA",
-        "live": "#059669",
-        "live_dot": "#10B981",
-        "live_soft": "#ECFDF5",
-        "live_border": "#A7F3D0",
-        "dot_pattern": "#CBD5E1",
-        "node_bg": "#FFFFFF",
-        "star": "#D97706",
-    },
     "dark": {
         "name": "dark",
-        "bg": "#0B1120",
-        "surface": "#111827",
-        "surface_alt": "#162033",
-        "border": "#1E293B",
-        "border_strong": "#334155",
+        "canvas": "#050507",
+        "card": "#0B0C11",
+        "card_alt": "#11131B",
+        "surface": "#151822",
+        "surface_hi": "#1B1F2C",
+        "border_top": "rgba(255,255,255,0.18)",
+        "border_mid": "rgba(255,255,255,0.08)",
+        "border_bot": "rgba(255,255,255,0.04)",
+        "border_flat": "#1E2230",
         "ink": "#F8FAFC",
-        "ink_secondary": "#CBD5E1",
+        "ink_2": "#CBD5E1",
         "ink_muted": "#94A3B8",
-        "ink_subtle": "#64748B",
-        "accent": "#818CF8",
-        "accent_end": "#A78BFA",
-        "accent_soft": "#1E1B4B",
-        "accent_border": "#3730A3",
-        "accent_ink": "#C7D2FE",
+        "ink_dim": "#64748B",
+        "accent_a": "#38BDF8",  # electric ice-blue
+        "accent_b": "#818CF8",  # soft iris
+        "accent_c": "#A78BFA",  # orchid violet
+        "accent_soft": "rgba(56,189,248,0.10)",
+        "accent_border": "rgba(129,140,248,0.32)",
         "live": "#34D399",
-        "live_dot": "#10B981",
-        "live_soft": "#064E3B",
-        "live_border": "#065F46",
-        "dot_pattern": "#1E293B",
-        "node_bg": "#0F172A",
+        "live_soft": "rgba(16,185,129,0.12)",
+        "live_border": "rgba(52,211,153,0.34)",
+        "browser_bar": "#141722",
         "star": "#FBBF24",
+        "shadow_color": "#000000",
+        "shadow_op": "0.55",
+        "grid_dot": "#FFFFFF",
+        "grid_op": "0.06",
+    },
+    "light": {
+        "name": "light",
+        "canvas": "#F6F7FA",
+        "card": "#FFFFFF",
+        "card_alt": "#F9FAFC",
+        "surface": "#F2F4F8",
+        "surface_hi": "#EBEEF4",
+        "border_top": "rgba(15,23,42,0.10)",
+        "border_mid": "rgba(15,23,42,0.07)",
+        "border_bot": "rgba(15,23,42,0.09)",
+        "border_flat": "#E4E7EC",
+        "ink": "#09090B",
+        "ink_2": "#334155",
+        "ink_muted": "#52525B",
+        "ink_dim": "#71717A",
+        "accent_a": "#0284C7",  # sapphire-ice
+        "accent_b": "#4F46E5",  # iris
+        "accent_c": "#7C3AED",  # violet
+        "accent_soft": "rgba(2,132,199,0.08)",
+        "accent_border": "rgba(79,70,229,0.22)",
+        "live": "#059669",
+        "live_soft": "rgba(5,150,105,0.09)",
+        "live_border": "rgba(5,150,105,0.26)",
+        "browser_bar": "#F1F3F7",
+        "star": "#D97706",
+        "shadow_color": "#0F172A",
+        "shadow_op": "0.06",
+        "grid_dot": "#0F172A",
+        "grid_op": "0.05",
     },
 }
 
 LANG_COLORS: dict[str, str] = {
-    "Python": "#4F46E5",
-    "TypeScript": "#2563EB",
-    "JavaScript": "#D97706",
-    "Jupyter Notebook": "#EA580C",
-    "HTML": "#E11D48",
-    "CSS": "#7C3AED",
-    "Dockerfile": "#0891B2",
-    "Shell": "#059669",
+    "Python": "#38BDF8",
+    "TypeScript": "#6366F1",
+    "JavaScript": "#F59E0B",
+    "Jupyter Notebook": "#FB923C",
+    "HTML": "#F43F5E",
+    "CSS": "#A78BFA",
+    "Other": "#64748B",
 }
 
 
-def esc(value: Any) -> str:
-    return html.escape(str(value), quote=True)
+def esc(val: Any) -> str:
+    return html.escape(str(val), quote=True)
 
 
-def estimate_width(text: str, font_size: float = 11.0, mono: bool = False) -> float:
-    """Conservative text width estimator so pills/badges never clip across OS fonts."""
+def est_w(text: str, size: float = 11.0, mono: bool = False) -> float:
     if mono:
-        return len(text) * font_size * 0.64
+        return len(text) * size * 0.62
     total = 0.0
     for ch in text:
         if ch in "ilIjtfr.,:;!'|()[] ":
-            total += font_size * 0.36
+            total += size * 0.34
         elif ch in "mwMW@%#&":
-            total += font_size * 0.84
+            total += size * 0.82
         elif ch.isupper():
-            total += font_size * 0.68
+            total += size * 0.66
         else:
-            total += font_size * 0.56
+            total += size * 0.55
     return total
+
+
+def b64_media(filename: str) -> str:
+    path = MEDIA_DIR / filename
+    raw = path.read_bytes()
+    return "data:image/jpeg;base64," + base64.b64encode(raw).decode("ascii")
 
 
 def api_get(url: str) -> Any:
@@ -129,7 +149,6 @@ def api_get(url: str) -> Any:
 
 
 def fetch_github_data() -> dict[str, Any]:
-    """Fetch public profile, repositories, and recent push count via GitHub REST API."""
     try:
         user = api_get(f"https://api.github.com/users/{USERNAME}")
         repos: list[dict[str, Any]] = []
@@ -162,7 +181,6 @@ def fetch_github_data() -> dict[str, Any]:
             if (r.get("homepage") or "").strip().startswith(("http://", "https://"))
         )
 
-        # Language counts across original repos (excluding profile README repo)
         lang_counts: dict[str, int] = {}
         for r in non_fork:
             if r.get("name") == USERNAME:
@@ -174,23 +192,21 @@ def fetch_github_data() -> dict[str, Any]:
         sorted_langs = sorted(lang_counts.items(), key=lambda x: x[1], reverse=True)
         top_langs = [{"name": k, "count": v} for k, v in sorted_langs[:5]]
         if len(sorted_langs) > 5:
-            other_count = sum(v for _, v in sorted_langs[5:])
-            if other_count > 0:
-                top_langs.append({"name": "Other", "count": other_count})
+            other = sum(v for _, v in sorted_langs[5:])
+            if other > 0:
+                top_langs.append({"name": "Other", "count": other})
 
-        # Recent active original repos (deduplicated, excluding profile repo)
         recent_repos = []
         for r in sorted(
             [x for x in non_fork if x.get("name") != USERNAME],
             key=lambda x: x.get("pushed_at") or "",
             reverse=True,
         ):
-            pushed = (r.get("pushed_at") or "")[:10]
             recent_repos.append(
                 {
                     "name": r.get("name", ""),
                     "language": r.get("language") or "Code",
-                    "pushed_at": pushed,
+                    "pushed_at": (r.get("pushed_at") or "")[:10],
                     "live": bool(
                         (r.get("homepage") or "").strip().startswith(("http://", "https://"))
                     ),
@@ -200,12 +216,10 @@ def fetch_github_data() -> dict[str, Any]:
             if len(recent_repos) >= 4:
                 break
 
-        # Star map for featured repos
         star_map = {
             r.get("name", ""): int(r.get("stargazers_count", 0)) for r in non_fork
         }
 
-        # Public push commits & active days from recent events window
         push_commits = 0
         push_days: set[str] = set()
         for ev in events:
@@ -219,9 +233,6 @@ def fetch_github_data() -> dict[str, Any]:
                 if created:
                     push_days.add(created)
 
-        # Joined year
-        joined_year = (user.get("created_at") or "2024")[:4]
-
         data = {
             "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
             "public_repos": int(user.get("public_repos", len(repos))),
@@ -230,7 +241,7 @@ def fetch_github_data() -> dict[str, Any]:
             "total_stars": total_stars,
             "total_forks": total_forks,
             "live_deployments": live_count,
-            "joined_year": joined_year,
+            "joined_year": (user.get("created_at") or "2024")[:4],
             "recent_pushes": push_commits,
             "recent_active_days": len(push_days),
             "languages": top_langs,
@@ -246,747 +257,830 @@ def fetch_github_data() -> dict[str, Any]:
         SNAPSHOT_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         return data
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
-        print(f"[warn] GitHub API fetch failed ({exc}); using snapshot fallback.")
+        print(f"[warn] GitHub API failed ({exc}); using snapshot.")
         if SNAPSHOT_PATH.exists():
             return json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
         raise
 
 
-def fmt_short_date(iso_date: str) -> str:
-    if not iso_date:
-        return "—"
+def fmt_date(iso: str) -> str:
     try:
-        parsed = dt.date.fromisoformat(iso_date[:10])
-        return parsed.strftime("%b %d")
-    except ValueError:
-        return iso_date[:10]
+        return dt.date.fromisoformat(iso[:10]).strftime("%b %d")
+    except Exception:
+        return iso[:10] or "—"
 
 
-def pill(
-    x: float,
-    y: float,
-    label: str,
-    t: dict[str, str],
-    *,
-    height: float = 23,
-    font_size: float = 10.5,
-    pad_x: float = 9,
-    mono: bool = False,
-    variant: str = "neutral",
-) -> tuple[str, float]:
-    """Render a crisp rounded pill and return (svg_markup, pill_width)."""
-    w = round(estimate_width(label, font_size=font_size, mono=mono) + pad_x * 2, 1)
-    if variant == "accent":
-        fill, stroke, ink = t["accent_soft"], t["accent_border"], t["accent_ink"]
-    elif variant == "live":
-        fill, stroke, ink = t["live_soft"], t["live_border"], t["live"]
-    else:
-        fill, stroke, ink = t["surface_alt"], t["border"], t["ink_secondary"]
-    ff = FONT_MONO if mono else FONT_SANS
-    ty = round(y + height / 2 + font_size * 0.35, 1)
-    svg = (
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{height:.1f}" '
-        f'rx="{height/2:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1"/>'
-        f'<text x="{x + w/2:.1f}" y="{ty:.1f}" text-anchor="middle" '
-        f'font-family="{ff}" font-size="{font_size}" font-weight="500" '
-        f'fill="{ink}">{esc(label)}</text>'
+def hp_monogram(x: float, y: float, size: float, t: dict[str, str], uid: str) -> str:
+    """Custom geometric HP monogram mark."""
+    s = size
+    return f"""<g transform="translate({x},{y})">
+      <rect x="0" y="0" width="{s}" height="{s}" rx="{s*0.26:.1f}" fill="{t['surface']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+      <path d="M{s*0.24:.1f} {s*0.27:.1f} V{s*0.73:.1f} M{s*0.24:.1f} {s*0.50:.1f} H{s*0.50:.1f} M{s*0.50:.1f} {s*0.27:.1f} V{s*0.73:.1f}" fill="none" stroke="{t['ink']}" stroke-width="{s*0.095:.2f}" stroke-linecap="round"/>
+      <path d="M{s*0.50:.1f} {s*0.27:.1f} H{s*0.66:.1f} C{s*0.80:.1f} {s*0.27:.1f} {s*0.80:.1f} {s*0.52:.1f} {s*0.66:.1f} {s*0.52:.1f} H{s*0.50:.1f}" fill="none" stroke="url(#{uid}-acc)" stroke-width="{s*0.095:.2f}" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="{s*0.76:.1f}" cy="{s*0.71:.1f}" r="{s*0.055:.2f}" fill="{t['accent_a']}"/>
+    </g>"""
+
+
+def common_defs(uid: str, t: dict[str, str]) -> str:
+    return f"""
+    <linearGradient id="{uid}-acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['accent_a']}"/>
+      <stop offset="52%" stop-color="{t['accent_b']}"/>
+      <stop offset="100%" stop-color="{t['accent_c']}"/>
+    </linearGradient>
+    <linearGradient id="{uid}-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t['border_top']}"/>
+      <stop offset="45%" stop-color="{t['border_mid']}"/>
+      <stop offset="100%" stop-color="{t['border_bot']}"/>
+    </linearGradient>
+    <linearGradient id="{uid}-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['accent_a']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['accent_a']}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="{t['accent_c']}" stop-opacity="0"/>
+      <animate attributeName="x1" values="-100%;120%" dur="6.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;220%" dur="6.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="{uid}-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['accent_a']}"/>
+      <stop offset="45%" stop-color="{t['accent_b']}"/>
+      <stop offset="70%" stop-color="{t['accent_c']}"/>
+      <stop offset="100%" stop-color="{t['accent_a']}"/>
+      <animate attributeName="x1" values="-60%;40%;-60%" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="80%;180%;80%" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="{uid}-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="{uid}-softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="{uid}-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="{t['shadow_color']}" flood-opacity="{t['shadow_op']}"/>
+    </filter>"""
+
+
+def pulse_dot(cx: float, cy: float, color: str, r: float = 3.2) -> str:
+    return (
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{color}" opacity="0.5">'
+        f'<animate attributeName="r" values="{r};{r*2.4:.1f};{r}" dur="2.6s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0.55;0;0.55" dur="2.6s" repeatCount="indefinite"/>'
+        f'</circle>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{color}"/>'
     )
-    return svg, w
 
 
-def render_hero(t: dict[str, str], data: dict[str, Any]) -> str:
-    w, h = 840, 276
+def chip(x: float, y: float, label: str, t: dict[str, str], *, h: float = 22, size: float = 9.8, accent: bool = False) -> tuple[str, float]:
+    w = round(est_w(label, size, mono=True) + 18, 1)
+    fill = t["accent_soft"] if accent else t["surface"]
+    stroke = t["accent_border"] if accent else t["border_flat"]
+    ink = t["accent_a"] if accent else t["ink_2"]
+    return (
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{h/2:.1f}" '
+        f'fill="{fill}" stroke="{stroke}" stroke-width="1"/>'
+        f'<text x="{x+w/2:.1f}" y="{y+h/2+size*0.34:.1f}" text-anchor="middle" '
+        f'font-family="{FONT_MONO}" font-size="{size}" font-weight="500" fill="{ink}">{esc(label)}</text>',
+        w,
+    )
+
+
+def render_hero(t: dict[str, str], data: dict[str, Any], media: dict[str, str]) -> str:
+    w, h = 860, 396
     uid = f"hero-{t['name']}"
-    # Minimal right-side AI / Full-Stack architecture graph motif
-    graph = f"""
-    <g transform="translate(566, 40)">
-      <rect x="0" y="0" width="238" height="196" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-      <text x="16" y="24" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="{t['ink_subtle']}">SYSTEM ARCHITECTURE</text>
-      <circle cx="218" cy="20" r="3" fill="{t['live_dot']}"/>
-
-      <!-- Edges -->
-      <path d="M58 76 C92 76, 86 106, 119 106" fill="none" stroke="{t['accent_border']}" stroke-width="1.5"/>
-      <path d="M58 136 C92 136, 86 106, 119 106" fill="none" stroke="{t['accent_border']}" stroke-width="1.5"/>
-      <path d="M119 106 C152 106, 146 76, 180 76" fill="none" stroke="url(#{uid}-grad)" stroke-width="1.6"/>
-      <path d="M119 106 C152 106, 146 136, 180 136" fill="none" stroke="url(#{uid}-grad)" stroke-width="1.6"/>
-      <path d="M180 76 L180 136" fill="none" stroke="{t['border_strong']}" stroke-width="1.2" stroke-dasharray="3 3"/>
-
-      <!-- Left nodes: Client / Triggers -->
-      <rect x="16" y="58" width="60" height="36" rx="8" fill="{t['node_bg']}" stroke="{t['border_strong']}" stroke-width="1"/>
-      <text x="46" y="75" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{t['ink']}">React</text>
-      <text x="46" y="87" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" fill="{t['ink_muted']}">TS / Next</text>
-
-      <rect x="16" y="118" width="60" height="36" rx="8" fill="{t['node_bg']}" stroke="{t['border_strong']}" stroke-width="1"/>
-      <text x="46" y="135" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{t['ink']}">APIs</text>
-      <text x="46" y="147" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" fill="{t['ink_muted']}">FastAPI</text>
-
-      <!-- Center hub: Agent Core -->
-      <rect x="92" y="84" width="54" height="44" rx="10" fill="{t['accent_soft']}" stroke="{t['accent']}" stroke-width="1.5"/>
-      <text x="119" y="103" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.5" font-weight="700" fill="{t['accent_ink']}">Agent</text>
-      <text x="119" y="116" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.5" fill="{t['accent']}">LangGraph</text>
-
-      <!-- Right nodes: Vector DB / LLM -->
-      <rect x="162" y="58" width="60" height="36" rx="8" fill="{t['node_bg']}" stroke="{t['border_strong']}" stroke-width="1"/>
-      <text x="192" y="75" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{t['ink']}">RAG</text>
-      <text x="192" y="87" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" fill="{t['ink_muted']}">pgvector</text>
-
-      <rect x="162" y="118" width="60" height="36" rx="8" fill="{t['node_bg']}" stroke="{t['border_strong']}" stroke-width="1"/>
-      <text x="192" y="135" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{t['ink']}">Cache</text>
-      <text x="192" y="147" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" fill="{t['ink_muted']}">Redis</text>
-
-      <!-- Footer chip inside motif -->
-      <rect x="16" y="166" width="206" height="18" rx="5" fill="{t['surface_alt']}"/>
-      <text x="119" y="178" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" fill="{t['ink_muted']}">Docker · PostgreSQL · Vercel · Render</text>
-    </g>
-    """
-
-    status_label = "OPEN TO FULL-TIME  ·  REMOTE & INDIA"
-    status_w = round(estimate_width(status_label, font_size=9.5, mono=True) + 32, 1)
+    art_uri = media["hero_dark"] if t["name"] == "dark" else media["hero_light"]
+    bg_fade = t["canvas"]
+    badge_label = "OPEN TO FULL-TIME  ·  REMOTE & INDIA"
+    badge_w = round(est_w(badge_label, 9.4, mono=True) + 34, 1)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Hari Prasath S — AI and Full-Stack Engineer">
   <defs>
-    <linearGradient id="{uid}-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t['accent']}"/>
-      <stop offset="100%" stop-color="{t['accent_end']}"/>
+    {common_defs(uid, t)}
+    <clipPath id="{uid}-clip"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20"/></clipPath>
+    <linearGradient id="{uid}-fade-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{bg_fade}" stop-opacity="1"/>
+      <stop offset="28%" stop-color="{bg_fade}" stop-opacity="0.82"/>
+      <stop offset="56%" stop-color="{bg_fade}" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="{uid}-dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="{t['dot_pattern']}" opacity="0.55"/>
+    <linearGradient id="{uid}-fade-tb" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{bg_fade}" stop-opacity="0.95"/>
+      <stop offset="18%" stop-color="{bg_fade}" stop-opacity="0"/>
+      <stop offset="84%" stop-color="{bg_fade}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{bg_fade}" stop-opacity="0.88"/>
+    </linearGradient>
+    <pattern id="{uid}-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="{t['grid_dot']}" opacity="{t['grid_op']}"/>
     </pattern>
-    <clipPath id="{uid}-clip">
-      <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="16"/>
-    </clipPath>
   </defs>
 
   <g clip-path="url(#{uid}-clip)">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['bg']}"/>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['canvas']}"/>
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-dots)"/>
-    <rect x="0" y="0" width="{w}" height="4" fill="url(#{uid}-grad)"/>
 
-    <!-- Subtle radial glow behind graph -->
-    <circle cx="690" cy="140" r="150" fill="{t['accent']}" opacity="0.06"/>
+    <!-- Ambient drifting aurora orbs -->
+    <ellipse cx="260" cy="120" rx="220" ry="110" fill="{t['accent_b']}" opacity="0.10" filter="url(#{uid}-glow)">
+      <animate attributeName="cx" values="230;310;230" dur="16s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="100;150;100" dur="13s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="690" cy="220" rx="190" ry="140" fill="{t['accent_a']}" opacity="0.12" filter="url(#{uid}-glow)">
+      <animate attributeName="cx" values="670;720;670" dur="18s" repeatCount="indefinite"/>
+    </ellipse>
 
-    <!-- Status pill -->
-    <rect x="36" y="38" width="{status_w}" height="24" rx="12" fill="{t['live_soft']}" stroke="{t['live_border']}" stroke-width="1"/>
-    <circle cx="49" cy="50" r="3.5" fill="{t['live_dot']}"/>
-    <text x="59" y="53.5" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" letter-spacing="0.04em" fill="{t['live']}">{esc(status_label)}</text>
+    <!-- Bespoke 3D sculpture art seamlessly feathered into canvas -->
+    <g transform="translate(476, 36)">
+      <image href="{art_uri}" x="0" y="0" width="386" height="364" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="0" width="165" height="364" fill="url(#{uid}-fade-l)"/>
+      <rect x="0" y="0" width="386" height="364" fill="url(#{uid}-fade-tb)"/>
+    </g>
 
-    <!-- Name & Role -->
-    <text x="36" y="108" font-family="{FONT_SANS}" font-size="38" font-weight="800" letter-spacing="-0.03em" fill="{t['ink']}">Hari Prasath S</text>
-    <text x="36" y="138" font-family="{FONT_SANS}" font-size="18.5" font-weight="600" letter-spacing="-0.01em" fill="url(#{uid}-grad)">AI &amp; Full-Stack Engineer</text>
+    <!-- Animated top specular beam -->
+    <rect x="0" y="0" width="{w}" height="2" fill="url(#{uid}-beam)"/>
 
-    <!-- Concise value proposition -->
-    <text x="36" y="169" font-family="{FONT_SANS}" font-size="13.5" fill="{t['ink_secondary']}">I architect production LLM systems, agentic RAG pipelines, and</text>
-    <text x="36" y="189" font-family="{FONT_SANS}" font-size="13.5" fill="{t['ink_secondary']}">FastAPI microservices paired with crisp TypeScript &amp; React apps.</text>
+    <!-- Top header row: Monogram + Identity + Live status -->
+    {hp_monogram(40, 32, 34, t, uid)}
+    <text x="86" y="47" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="0.1em" fill="{t['ink']}">HARI PRASATH</text>
+    <text x="86" y="61" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.06em" fill="{t['ink_dim']}">github.com/hariprasath-7</text>
 
-    <!-- Metadata row -->
-    <line x1="36" y1="212" x2="532" y2="212" stroke="{t['border']}" stroke-width="1"/>
-    <text x="36" y="236" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="{t['ink_muted']}">Coimbatore, India</text>
-    <circle cx="144" cy="232" r="2" fill="{t['ink_subtle']}"/>
-    <text x="157" y="236" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="{t['ink_muted']}">Intern @ Magizh Technologies</text>
-    <circle cx="337" cy="232" r="2" fill="{t['ink_subtle']}"/>
-    <text x="350" y="236" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="{t['ink_muted']}">B.S. Data Science · IIT Madras</text>
+    <rect x="{w - 38 - badge_w}" y="34" width="{badge_w}" height="26" rx="13" fill="{'#071E18' if t['name']=='dark' else '#ECFDF5'}" stroke="{t['live_border']}" stroke-width="1"/>
+    {pulse_dot(w - 38 - badge_w + 15, 47, t['live'], 3.2)}
+    <text x="{w - 38 - badge_w + 26}" y="50.5" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.05em" fill="{t['live']}">{esc(badge_label)}</text>
 
-    {graph}
+    <!-- Eyebrow -->
+    <text x="42" y="128" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="0.14em" fill="{t['accent_a']}">KEYNOTE PORTFOLIO  ·  2026</text>
+
+    <!-- Oversized Apple Keynote display typography -->
+    <text x="40" y="185" font-family="{FONT_SANS}" font-size="52" font-weight="800" letter-spacing="-0.04em" fill="{t['ink']}">Hari Prasath S</text>
+    <text x="42" y="220" font-family="{FONT_SANS}" font-size="22" font-weight="600" letter-spacing="-0.015em" fill="url(#{uid}-shimmer)">AI &amp; Full-Stack Engineer</text>
+
+    <!-- Value proposition -->
+    <text x="42" y="256" font-family="{FONT_SANS}" font-size="13.8" fill="{t['ink_2']}">Architecting production LLM systems, hybrid RAG pipelines,</text>
+    <text x="42" y="276" font-family="{FONT_SANS}" font-size="13.8" fill="{t['ink_2']}">and containerized FastAPI microservices with React &amp; TypeScript.</text>
+
+    <!-- Floating frosted telemetry strip -->
+    <rect x="40" y="302" width="460" height="58" rx="14" fill="{t['card']}" opacity="0.88" stroke="url(#{uid}-rim)" stroke-width="1"/>
+    <text x="60" y="325" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{t['ink_dim']}">REPOS</text>
+    <text x="60" y="346" font-family="{FONT_SANS}" font-size="17" font-weight="700" fill="{t['ink']}">{data['public_repos']}</text>
+
+    <line x1="126" y1="316" x2="126" y2="346" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="142" y="325" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{t['ink_dim']}">LIVE APPS</text>
+    <text x="142" y="346" font-family="{FONT_SANS}" font-size="17" font-weight="700" fill="{t['accent_a']}">{data['live_deployments']}</text>
+
+    <line x1="224" y1="316" x2="224" y2="346" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="240" y="325" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{t['ink_dim']}">LOCATION</text>
+    <text x="240" y="345" font-family="{FONT_SANS}" font-size="12.8" font-weight="600" fill="{t['ink']}">Coimbatore, IN</text>
+
+    <line x1="354" y1="316" x2="354" y2="346" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="370" y="325" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{t['ink_dim']}">EDUCATION</text>
+    <text x="370" y="345" font-family="{FONT_SANS}" font-size="12.8" font-weight="600" fill="{t['ink']}">IIT Madras (B.S.)</text>
   </g>
-  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="16" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.2"/>
 </svg>
 """
 
 
-def render_pillars(t: dict[str, str]) -> str:
-    w, h = 840, 152
-    card_w = 270
-    gap = 15
-    pillars = [
-        {
-            "num": "01",
-            "title": "Applied AI & Agents",
-            "line1": "LangGraph workflows, hybrid RAG,",
-            "line2": "pgvector retrieval, tool-calling,",
-            "line3": "and local-first Ollama runtimes.",
-            "icon": (
-                '<circle cx="12" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/>'
-                '<circle cx="18" cy="18" r="2.2"/>'
-                '<path d="M10.9 8L7.1 16M13.1 8l3.8 8M8.2 18h7.6"/>'
-            ),
-        },
-        {
-            "num": "02",
-            "title": "End-to-End Shipping",
-            "line1": "React, Next.js & TypeScript UIs",
-            "line2": "wired cleanly to FastAPI, Redis,",
-            "line3": "and deployed on Vercel & Render.",
-            "icon": (
-                '<path d="M4 17l6-6-6-6M12 19h8"/>'
-            ),
-        },
-        {
-            "num": "03",
-            "title": "Backend & Foundations",
-            "line1": "Dockerized microservices, RBAC,",
-            "line2": "Argon2/JWT auth, pytest suites,",
-            "line3": "and clean LLD / DSA discipline.",
-            "icon": (
-                '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>'
-                '<path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'
-            ),
-        },
-    ]
-
-    cards_svg = []
-    for i, p in enumerate(pillars):
-        cx = i * (card_w + gap)
-        cards_svg.append(
-            f"""
-    <g transform="translate({cx}, 0)">
-      <rect x="0.5" y="0.5" width="{card_w-1}" height="{h-1}" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1"/>
-      <rect x="20" y="20" width="32" height="32" rx="8" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="1"/>
-      <g transform="translate(26, 26) scale(0.833)" fill="none" stroke="{t['accent']}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p['icon']}</g>
-      <text x="{card_w-20}" y="40" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t['ink_subtle']}">{esc(p['num'])}</text>
-      <text x="20" y="76" font-family="{FONT_SANS}" font-size="14.5" font-weight="700" letter-spacing="-0.01em" fill="{t['ink']}">{esc(p['title'])}</text>
-      <text x="20" y="99" font-family="{FONT_SANS}" font-size="11.8" fill="{t['ink_muted']}">{esc(p['line1'])}</text>
-      <text x="20" y="116" font-family="{FONT_SANS}" font-size="11.8" fill="{t['ink_muted']}">{esc(p['line2'])}</text>
-      <text x="20" y="133" font-family="{FONT_SANS}" font-size="11.8" fill="{t['ink_muted']}">{esc(p['line3'])}</text>
-    </g>"""
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Engineering pillars: Applied AI, End-to-End Shipping, Backend and Foundations">
-  {"".join(cards_svg)}
-</svg>
-"""
-
-
-def render_experience(t: dict[str, str]) -> str:
-    w, h = 840, 264
-    left_w = 486
-    gap = 16
-    right_x = left_w + gap
-    right_w = w - right_x
-    uid = f"exp-{t['name']}"
-
+def render_bento_identity(t: dict[str, str]) -> str:
+    w, h = 860, 286
+    uid = f"id-{t['name']}"
+    lw = 492
+    rx = lw + 16
+    rw = w - rx
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Experience and Education">
-  <defs>
-    <linearGradient id="{uid}-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t['accent']}"/>
-      <stop offset="100%" stop-color="{t['accent_end']}"/>
-    </linearGradient>
-  </defs>
+  <defs>{common_defs(uid, t)}</defs>
 
-  <!-- Left Card: Experience -->
-  <rect x="0.5" y="0.5" width="{left_w-1}" height="{h-1}" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="24" y="31" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.09em" fill="{t['accent']}">EXPERIENCE</text>
-  <rect x="{left_w-128}" y="17" width="104" height="21" rx="10.5" fill="{t['live_soft']}" stroke="{t['live_border']}" stroke-width="1"/>
-  <circle cx="{left_w-116}" cy="27.5" r="2.8" fill="{t['live_dot']}"/>
-  <text x="{left_w-70}" y="31" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="600" fill="{t['live']}">CURRENT ROLE</text>
+  <!-- Left: Experience -->
+  <g filter="url(#{uid}-shadow)">
+    <rect x="0.5" y="0.5" width="{lw-1}" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+  </g>
+  <ellipse cx="140" cy="40" rx="140" ry="60" fill="{t['accent_b']}" opacity="0.06" filter="url(#{uid}-glow)"/>
 
-  <text x="24" y="64" font-family="{FONT_SANS}" font-size="17" font-weight="700" letter-spacing="-0.01em" fill="{t['ink']}">Magizh Technologies</text>
-  <text x="24" y="84" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{t['ink_secondary']}">AI &amp; Python Backend Developer Intern</text>
-  <text x="24" y="102" font-family="{FONT_MONO}" font-size="10.5" fill="{t['ink_muted']}">Dec 2025 – Present  ·  Coimbatore, Tamil Nadu</text>
+  <text x="28" y="34" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">EXPERIENCE</text>
+  <rect x="{lw-114}" y="19" width="88" height="22" rx="11" fill="{t['live_soft']}" stroke="{t['live_border']}" stroke-width="1"/>
+  {pulse_dot(lw - 101, 30, t['live'], 2.8)}
+  <text x="{lw-62}" y="33.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="600" fill="{t['live']}">ACTIVE</text>
 
-  <line x1="24" y1="117" x2="{left_w-24}" y2="117" stroke="{t['border']}" stroke-width="1"/>
+  <text x="28" y="70" font-family="{FONT_SANS}" font-size="22" font-weight="700" letter-spacing="-0.025em" fill="{t['ink']}">Magizh Technologies</text>
+  <text x="28" y="92" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="url(#{uid}-acc)">AI &amp; Python Backend Developer Intern</text>
+  <text x="28" y="111" font-family="{FONT_MONO}" font-size="10.2" fill="{t['ink_dim']}">Dec 2025 – Present  ·  Coimbatore, Tamil Nadu</text>
 
-  <!-- Bullet 1 -->
-  <circle cx="30" cy="138" r="2.5" fill="{t['accent']}"/>
-  <text x="42" y="142" font-family="{FONT_SANS}" font-size="11.8" fill="{t['ink_secondary']}">Built a tool-calling AI chatbot in <tspan font-weight="600" fill="{t['ink']}">fitness-coach</tspan> analyzing meal</text>
-  <text x="42" y="158" font-family="{FONT_SANS}" font-size="11.8" fill="{t['ink_secondary']}">&amp; workout photos/videos to log activities and personalize plans.</text>
+  <!-- Vertical timeline rail -->
+  <line x1="34" y1="138" x2="34" y2="246" stroke="{t['border_flat']}" stroke-width="1.5"/>
 
-  <!-- Bullet 2 -->
-  <circle cx="30" cy="180" r="2.5" fill="{t['accent']}"/>
-  <text x="42" y="184" font-family="{FONT_SANS}" font-size="11.8" fill="{t['ink_secondary']}">Shipped full-stack features &amp; fixed <tspan font-weight="600" fill="{t['ink']}">5+ integration bugs</tspan> across</text>
-  <text x="42" y="200" font-family="{FONT_SANS}" font-size="11.8" fill="{t['ink_secondary']}">Xamprepp: study modals, LaTeX auto-fix, speech-synthesis hooks.</text>
+  <circle cx="34" cy="144" r="4" fill="{t['accent_a']}"/>
+  <text x="50" y="147" font-family="{FONT_SANS}" font-size="12" fill="{t['ink_2']}">Built a <tspan font-weight="600" fill="{t['ink']}">tool-calling AI chatbot</tspan> in fitness-coach analyzing</text>
+  <text x="50" y="164" font-family="{FONT_SANS}" font-size="12" fill="{t['ink_muted']}">meal &amp; workout photos/videos for personalized activity logs.</text>
 
-  <!-- Bullet 3 -->
-  <circle cx="30" cy="222" r="2.5" fill="{t['accent']}"/>
-  <text x="42" y="226" font-family="{FONT_SANS}" font-size="11.8" fill="{t['ink_secondary']}">Developed &amp; containerized <tspan font-weight="600" fill="{t['ink']}">FastAPI microservices</tspan> with Docker</text>
-  <text x="42" y="242" font-family="{FONT_SANS}" font-size="11.8" fill="{t['ink_secondary']}">for scalable REST API delivery and clean Git/PR workflows.</text>
+  <circle cx="34" cy="193" r="4" fill="{t['accent_b']}"/>
+  <text x="50" y="196" font-family="{FONT_SANS}" font-size="12" fill="{t['ink_2']}">Shipped full-stack features &amp; fixed <tspan font-weight="600" fill="{t['ink']}">5+ integration bugs</tspan> on</text>
+  <text x="50" y="213" font-family="{FONT_SANS}" font-size="12" fill="{t['ink_muted']}">Xamprepp: study modals, LaTeX auto-fix &amp; speech-synthesis.</text>
 
-  <!-- Right Card: Education -->
-  <g transform="translate({right_x}, 0)">
-    <rect x="0.5" y="0.5" width="{right_w-1}" height="{h-1}" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1"/>
-    <text x="22" y="31" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.09em" fill="{t['accent']}">EDUCATION</text>
+  <circle cx="34" cy="242" r="4" fill="{t['accent_c']}"/>
+  <text x="50" y="245" font-family="{FONT_SANS}" font-size="12" fill="{t['ink_2']}">Containerized <tspan font-weight="600" fill="{t['ink']}">FastAPI microservices</tspan> with Docker for</text>
+  <text x="50" y="262" font-family="{FONT_SANS}" font-size="12" fill="{t['ink_muted']}">scalable REST delivery and clean Git/PR engineering workflows.</text>
 
+  <!-- Right stacked education bento -->
+  <g transform="translate({rx}, 0)">
     <!-- IIT Madras -->
-    <rect x="22" y="50" width="{right_w-44}" height="88" rx="10" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-    <rect x="22" y="50" width="3.5" height="88" rx="1.75" fill="url(#{uid}-grad)"/>
-    <text x="38" y="75" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t['ink']}">IIT Madras</text>
-    <text x="38" y="94" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="{t['ink_secondary']}">B.S. in Data Science &amp; Applications</text>
-    <rect x="38" y="106" width="76" height="20" rx="10" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="1"/>
-    <text x="76" y="119.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="{t['accent_ink']}">PURSUING</text>
+    <g filter="url(#{uid}-shadow)">
+      <rect x="0.5" y="0.5" width="{rw-1}" height="150" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+    </g>
+    <rect x="1" y="26" width="3.5" height="98" rx="1.75" fill="url(#{uid}-acc)"/>
+    <text x="26" y="34" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">EDUCATION  ·  01</text>
+    <text x="26" y="68" font-family="{FONT_SANS}" font-size="20" font-weight="700" letter-spacing="-0.025em" fill="{t['ink']}">IIT Madras</text>
+    <text x="26" y="90" font-family="{FONT_SANS}" font-size="12.5" font-weight="500" fill="{t['ink_2']}">B.S. in Data Science &amp; Applications</text>
+    <rect x="26" y="106" width="82" height="22" rx="11" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="1"/>
+    <text x="67" y="120.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="600" fill="{t['accent_a']}">PURSUING</text>
 
     <!-- CMS College -->
-    <rect x="22" y="152" width="{right_w-44}" height="88" rx="10" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-    <text x="38" y="177" font-family="{FONT_SANS}" font-size="13" font-weight="700" fill="{t['ink']}">CMS College of Science &amp; Commerce</text>
-    <text x="38" y="196" font-family="{FONT_SANS}" font-size="11.5" font-weight="500" fill="{t['ink_secondary']}">B.Sc. in Information Technology</text>
-    <text x="38" y="218" font-family="{FONT_MONO}" font-size="10.2" fill="{t['ink_muted']}">2023 – 2026  ·  Coimbatore</text>
+    <g transform="translate(0, 166)">
+      <g filter="url(#{uid}-shadow)">
+        <rect x="0.5" y="0.5" width="{rw-1}" height="119" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+      </g>
+      <text x="26" y="32" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['ink_dim']}">EDUCATION  ·  02</text>
+      <text x="26" y="62" font-family="{FONT_SANS}" font-size="15.5" font-weight="700" letter-spacing="-0.02em" fill="{t['ink']}">CMS College of Science &amp; Commerce</text>
+      <text x="26" y="82" font-family="{FONT_SANS}" font-size="12" fill="{t['ink_2']}">B.Sc. in Information Technology</text>
+      <text x="26" y="102" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_dim']}">2023 – 2026  ·  Coimbatore</text>
+    </g>
   </g>
 </svg>
 """
 
 
-def render_stats(t: dict[str, str], data: dict[str, Any]) -> str:
-    w, h = 840, 268
-    uid = f"stats-{t['name']}"
+def render_telemetry(t: dict[str, str], data: dict[str, Any]) -> str:
+    w, h = 860, 224
+    uid = f"tel-{t['name']}"
     kpis = [
-        ("PUBLIC REPOS", str(data.get("public_repos", 0)), f"{data.get('owned_repos', 0)} original builds"),
-        ("STARS EARNED", str(data.get("total_stars", 0)), f"across open repos"),
-        ("LIVE DEPLOYMENTS", str(data.get("live_deployments", 0)), "shipped on Vercel / web"),
-        (
-            "RECENT PUSHES",
-            str(data.get("recent_pushes", 0)),
-            f"{data.get('recent_active_days', 0)} active days (latest)",
-        ),
+        ("PUBLIC REPOS", str(data["public_repos"]), f"{data['owned_repos']} original builds", t["ink"]),
+        ("STARS EARNED", str(data["total_stars"]), "open-source impact", t["star"]),
+        ("LIVE DEPLOYS", str(data["live_deployments"]), "production URLs", t["accent_a"]),
+        ("RECENT PUSHES", str(data["recent_pushes"]), f"{data['recent_active_days']} active days", t["live"]),
     ]
 
-    kpi_w = 192
-    kpi_gap = 12
+    kw, kgap = 196, 12
     kpi_svgs = []
-    for i, (label, val, sub) in enumerate(kpis):
-        kx = 18 + i * (kpi_w + kpi_gap)
+    for i, (label, val, sub, color) in enumerate(kpis):
+        kx = 20 + i * (kw + kgap)
         kpi_svgs.append(
-            f"""
-    <rect x="{kx}" y="48" width="{kpi_w}" height="74" rx="10" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-    <text x="{kx+16}" y="69" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.06em" fill="{t['ink_subtle']}">{esc(label)}</text>
-    <text x="{kx+16}" y="96" font-family="{FONT_SANS}" font-size="25" font-weight="800" letter-spacing="-0.02em" fill="{t['ink']}">{esc(val)}</text>
-    <text x="{kx+16}" y="112" font-family="{FONT_SANS}" font-size="10.2" fill="{t['ink_muted']}">{esc(sub)}</text>"""
+            f'<rect x="{kx}" y="46" width="{kw}" height="68" rx="12" fill="{t["card_alt"]}" stroke="{t["border_flat"]}" stroke-width="1"/>'
+            f'<text x="{kx+16}" y="66" font-family="{FONT_MONO}" font-size="8.8" font-weight="600" letter-spacing="0.08em" fill="{t["ink_dim"]}">{esc(label)}</text>'
+            f'<text x="{kx+16}" y="92" font-family="{FONT_SANS}" font-size="24" font-weight="800" letter-spacing="-0.03em" fill="{color}">{esc(val)}</text>'
+            f'<text x="{kx+16}" y="106" font-family="{FONT_SANS}" font-size="10" fill="{t["ink_muted"]}">{esc(sub)}</text>'
         )
 
-    # Language bar
     langs = data.get("languages") or []
-    total_lang = sum(int(x.get("count", 0)) for x in langs) or 1
-    bar_x, bar_y, bar_w, bar_h = 34, 166, 366, 12
-    seg_svgs = []
-    cur_x = bar_x
+    total_lang = sum(int(x["count"]) for x in langs) or 1
+    bx, by, bw, bh = 36, 152, 376, 10
+    cur = bx
+    segs = []
     for idx, item in enumerate(langs):
-        cnt = int(item.get("count", 0))
-        seg_w = (cnt / total_lang) * bar_w
+        sw = (int(item["count"]) / total_lang) * bw
         if idx == len(langs) - 1:
-            seg_w = bar_x + bar_w - cur_x
-        color = LANG_COLORS.get(item.get("name", ""), t["ink_subtle"])
-        seg_svgs.append(
-            f'<rect x="{cur_x:.2f}" y="{bar_y}" width="{max(seg_w, 1):.2f}" height="{bar_h}" fill="{color}"/>'
-        )
-        cur_x += seg_w
+            sw = bx + bw - cur
+        col = LANG_COLORS.get(item["name"], "#64748B")
+        segs.append(f'<rect x="{cur:.2f}" y="{by}" width="{max(sw,1):.2f}" height="{bh}" fill="{col}"/>')
+        cur += sw
 
-    legend_svgs = []
+    legend = []
     for idx, item in enumerate(langs[:6]):
-        col = idx % 2
-        row = idx // 2
-        lx = 34 + col * 188
-        ly = 199 + row * 20
-        color = LANG_COLORS.get(item.get("name", ""), t["ink_subtle"])
-        pct = round((int(item.get("count", 0)) / total_lang) * 100)
-        legend_svgs.append(
-            f'<circle cx="{lx+4}" cy="{ly-3.5}" r="3.8" fill="{color}"/>'
-            f'<text x="{lx+14}" y="{ly}" font-family="{FONT_SANS}" font-size="11" font-weight="500" fill="{t["ink_secondary"]}">{esc(item["name"])}</text>'
-            f'<text x="{lx+174}" y="{ly}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" fill="{t["ink_muted"]}">{pct}% ({item["count"]})</text>'
+        c, r = idx % 3, idx // 3
+        lx = 36 + c * 128
+        ly = 180 + r * 18
+        col = LANG_COLORS.get(item["name"], "#64748B")
+        pct = round((int(item["count"]) / total_lang) * 100)
+        name = item["name"].replace("Jupyter Notebook", "Notebooks")
+        legend.append(
+            f'<circle cx="{lx+3}" cy="{ly-3.5}" r="3.2" fill="{col}"/>'
+            f'<text x="{lx+11}" y="{ly}" font-family="{FONT_SANS}" font-size="10.2" font-weight="500" fill="{t["ink_2"]}">{esc(name)}</text>'
+            f'<text x="{lx+118}" y="{ly}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t["ink_dim"]}">{pct}%</text>'
         )
 
-    # Recent active repos list
     recent = data.get("recent_repos") or []
-    recent_svgs = []
+    rsvgs = []
     for idx, r in enumerate(recent[:4]):
-        ry = 176 + idx * 21
-        color = LANG_COLORS.get(r.get("language", ""), t["ink_subtle"])
-        live_tag = (
-            f'<circle cx="716" cy="{ry-3.5}" r="2.8" fill="{t["live_dot"]}"/>'
-            f'<text x="723" y="{ry}" font-family="{FONT_MONO}" font-size="9" font-weight="600" fill="{t["live"]}">LIVE</text>'
+        ry = 148 + idx * 16.5
+        col = LANG_COLORS.get(r.get("language", ""), "#64748B")
+        rname = r["name"] if len(r["name"]) <= 22 else r["name"][:20] + "…"
+        live_el = (
+            f'<circle cx="728" cy="{ry-3}" r="2.5" fill="{t["live"]}"/>'
+            f'<text x="735" y="{ry}" font-family="{FONT_MONO}" font-size="8.4" font-weight="600" fill="{t["live"]}">LIVE</text>'
             if r.get("live")
             else ""
         )
-        rname = r.get("name", "")
-        if len(rname) > 22:
-            rname = rname[:20] + "…"
-        recent_svgs.append(
-            f'<circle cx="446" cy="{ry-3.5}" r="3.5" fill="{color}"/>'
-            f'<text x="456" y="{ry}" font-family="{FONT_MONO}" font-size="10.8" font-weight="500" fill="{t["ink"]}">{esc(rname)}</text>'
-            f'{live_tag}'
-            f'<text x="806" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{t["ink_muted"]}">{esc(fmt_short_date(r.get("pushed_at", "")))}</text>'
+        rsvgs.append(
+            f'<circle cx="462" cy="{ry-3}" r="3" fill="{col}"/>'
+            f'<text x="472" y="{ry}" font-family="{FONT_MONO}" font-size="10.2" fill="{t["ink"]}">{esc(rname)}</text>'
+            f'{live_el}'
+            f'<text x="824" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t["ink_dim"]}">{esc(fmt_date(r.get("pushed_at","")))}</text>'
         )
 
-    updated = data.get("updated_at", "")
-    sync_label = f"synced {updated}"
-    sync_dot_x = round(820 - estimate_width(sync_label, font_size=9.5, mono=True) - 8, 1)
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Live GitHub Engineering Snapshot">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Live GitHub Telemetry">
   <defs>
-    <clipPath id="{uid}-bar">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6"/>
-    </clipPath>
+    {common_defs(uid, t)}
+    <clipPath id="{uid}-bar"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="5"/></clipPath>
   </defs>
 
-  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="20" y="30" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.09em" fill="{t['accent']}">LIVE ENGINEERING SNAPSHOT</text>
-  <circle cx="{sync_dot_x}" cy="26.5" r="2.8" fill="{t['live_dot']}"/>
-  <text x="820" y="30" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['ink_muted']}">{esc(sync_label)}</text>
+  <g filter="url(#{uid}-shadow)">
+    <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+  </g>
+  <rect x="20" y="0" width="{w-40}" height="1.5" fill="url(#{uid}-beam)"/>
+
+  <text x="22" y="30" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">LIVE TELEMETRY</text>
+  {pulse_dot(732, 26.5, t['live'], 2.6)}
+  <text x="838" y="30" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['ink_dim']}">synced {esc(data['updated_at'])}</text>
 
   {"".join(kpi_svgs)}
 
-  <!-- Bottom left: Languages -->
-  <rect x="18" y="134" width="398" height="118" rx="10" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="34" y="155" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.07em" fill="{t['ink_subtle']}">PRIMARY LANGUAGES (BY REPO COUNT)</text>
+  <!-- Language spectrum -->
+  <rect x="20" y="124" width="408" height="84" rx="12" fill="{t['card_alt']}" stroke="{t['border_flat']}" stroke-width="1"/>
+  <text x="36" y="143" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{t['ink_dim']}">LANGUAGE SPECTRUM</text>
   <g clip-path="url(#{uid}-bar)">
-    <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="{t['surface_alt']}"/>
-    {"".join(seg_svgs)}
+    <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="{t['surface']}"/>
+    {"".join(segs)}
   </g>
-  {"".join(legend_svgs)}
+  {"".join(legend)}
 
-  <!-- Bottom right: Recently Active -->
-  <rect x="428" y="134" width="394" height="118" rx="10" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="444" y="155" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.07em" fill="{t['ink_subtle']}">RECENTLY ACTIVE REPOSITORIES</text>
-  {"".join(recent_svgs)}
+  <!-- Active deploys -->
+  <rect x="442" y="124" width="398" height="84" rx="12" fill="{t['card_alt']}" stroke="{t['border_flat']}" stroke-width="1"/>
+  {"".join(rsvgs)}
 </svg>
 """
 
 
-def render_project_card(
+def browser_frame(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    url_label: str,
+    inner_svg: str,
     t: dict[str, str],
-    *,
-    slug: str,
-    title: str,
-    badge: str,
-    badge_variant: str,
-    subtitle: str,
-    desc_lines: list[str],
-    tags: list[str],
-    meta: str,
-    stars: int = 0,
-    icon_svg: str,
+    uid: str,
 ) -> str:
-    w, h = 412, 224
-    uid = f"proj-{slug}-{t['name']}"
+    bar_h = 26
+    return f"""<g transform="translate({x},{y})">
+      <defs>
+        <clipPath id="{uid}-bclip"><rect x="0" y="{bar_h}" width="{w}" height="{h-bar_h}"/></clipPath>
+        <clipPath id="{uid}-wclip"><rect x="0" y="0" width="{w}" height="{h}" rx="12"/></clipPath>
+      </defs>
+      <g clip-path="url(#{uid}-wclip)">
+        <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card_alt']}"/>
+        <rect x="0" y="0" width="{w}" height="{bar_h}" fill="{t['browser_bar']}"/>
+        <circle cx="14" cy="13" r="3.2" fill="#EF4444" opacity="0.85"/>
+        <circle cx="25" cy="13" r="3.2" fill="#F59E0B" opacity="0.85"/>
+        <circle cx="36" cy="13" r="3.2" fill="#10B981" opacity="0.85"/>
+        <rect x="52" y="6" width="{w-64}" height="14" rx="5" fill="{t['surface']}"/>
+        <text x="{52 + (w-64)/2}" y="16" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.4" fill="{t['ink_dim']}">{esc(url_label)}</text>
+        <line x1="0" y1="{bar_h}" x2="{w}" y2="{bar_h}" stroke="{t['border_flat']}" stroke-width="1"/>
+        <g clip-path="url(#{uid}-bclip)">{inner_svg}</g>
+      </g>
+      <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="12" fill="none" stroke="url(#{uid}-rim)" stroke-width="1"/>
+    </g>"""
 
-    # Badge on top right
-    badge_w = round(estimate_width(badge, font_size=9.2, mono=True) + 18, 1)
-    if badge_variant == "live":
-        bf, bs, bi = t["live_soft"], t["live_border"], t["live"]
-    elif badge_variant == "accent":
-        bf, bs, bi = t["accent_soft"], t["accent_border"], t["accent_ink"]
-    else:
-        bf, bs, bi = t["surface_alt"], t["border"], t["ink_secondary"]
 
-    # Tags row
-    tx = 22.0
-    tag_svgs = []
-    for tag in tags:
-        psvg, pw = pill(tx, 148, tag, t, height=22, font_size=9.8, pad_x=8.5, mono=True)
-        if tx + pw > w - 20:
-            break
-        tag_svgs.append(psvg)
-        tx += pw + 6
+def render_spotlight_bugdrop(t: dict[str, str], data: dict[str, Any], media: dict[str, str]) -> str:
+    w, h = 860, 336
+    uid = f"sp-bug-{t['name']}"
+    stars = int(data.get("repo_stars", {}).get("bugdrop", 0))
+    tx = 32.0
+    tags_svg = []
+    for label, acc in [("TypeScript", True), ("Shadow DOM", False), ("React", False), ("npm", False)]:
+        csvg, cw = chip(tx, 224, label, t, accent=acc)
+        tags_svg.append(csvg)
+        tx += cw + 6
 
-    desc_svgs = []
-    for i, line in enumerate(desc_lines[:3]):
-        desc_svgs.append(
-            f'<text x="22" y="{98 + i*16.5}" font-family="{FONT_SANS}" font-size="11.6" fill="{t["ink_secondary"]}">{esc(line)}</text>'
-        )
+    shot = f'<image href="{media["bugdrop"]}" x="0" y="26" width="444" height="260" preserveAspectRatio="xMidYMin slice"/>'
+    browser = browser_frame(388, 25, 444, 286, "bugdrop-dashboard.vercel.app", shot, t, uid)
 
-    star_svg = ""
-    if stars > 0:
-        star_svg = (
-            f'<path d="M{w-124} 197.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" '
-            f'fill="{t["star"]}"/>'
-            f'<text x="{w-112}" y="206" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{t["ink_secondary"]}">{stars}</text>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)} project card">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="BugDrop — Featured Spotlight">
   <defs>
-    <linearGradient id="{uid}-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t['accent']}"/>
-      <stop offset="100%" stop-color="{t['accent_end']}"/>
-    </linearGradient>
-    <clipPath id="{uid}-clip">
-      <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="14"/>
-    </clipPath>
+    {common_defs(uid, t)}
+    <clipPath id="{uid}-clip"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20"/></clipPath>
   </defs>
 
   <g clip-path="url(#{uid}-clip)">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['bg']}"/>
-    <rect x="0" y="0" width="{w}" height="3" fill="url(#{uid}-grad)"/>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card']}"/>
+    <ellipse cx="640" cy="170" rx="220" ry="150" fill="{t['accent_b']}" opacity="0.10" filter="url(#{uid}-glow)"/>
+    <rect x="0" y="0" width="{w}" height="2" fill="url(#{uid}-beam)"/>
 
-    <!-- Icon -->
-    <rect x="22" y="20" width="36" height="36" rx="9" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="1"/>
-    <g transform="translate(30, 28) scale(0.833)" fill="none" stroke="{t['accent']}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{icon_svg}</g>
+    <!-- Left copy -->
+    <text x="32" y="48" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">01  /  FLAGSHIP SUITE</text>
+    <rect x="200" y="34" width="98" height="21" rx="10.5" fill="{t['live_soft']}" stroke="{t['live_border']}" stroke-width="1"/>
+    {pulse_dot(213, 44.5, t['live'], 2.5)}
+    <text x="256" y="47.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{t['live']}">NPM + LIVE</text>
 
-    <!-- Title & Subtitle -->
-    <text x="68" y="36" font-family="{FONT_SANS}" font-size="16" font-weight="700" letter-spacing="-0.015em" fill="{t['ink']}">{esc(title)}</text>
-    <text x="68" y="52" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_muted']}">{esc(subtitle)}</text>
+    <text x="32" y="96" font-family="{FONT_SANS}" font-size="34" font-weight="800" letter-spacing="-0.035em" fill="{t['ink']}">BugDrop</text>
+    <text x="32" y="118" font-family="{FONT_MONO}" font-size="11.2" fill="{t['accent_b']}">@bugdrop-js/react  ·  3-repo platform</text>
 
-    <!-- Badge -->
-    <rect x="{w - 22 - badge_w}" y="22" width="{badge_w}" height="21" rx="10.5" fill="{bf}" stroke="{bs}" stroke-width="1"/>
-    <text x="{w - 22 - badge_w/2}" y="35.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" fill="{bi}">{esc(badge)}</text>
+    <text x="32" y="152" font-family="{FONT_SANS}" font-size="12.6" fill="{t['ink_2']}">Lightweight Shadow DOM-isolated bug widget that captures</text>
+    <text x="32" y="170" font-family="{FONT_SANS}" font-size="12.6" fill="{t['ink_2']}">annotated screenshots, console errors &amp; failed requests</text>
+    <text x="32" y="188" font-family="{FONT_SANS}" font-size="12.6" fill="{t['ink_2']}">straight into private GitHub Issues — zero frontend tokens.</text>
 
-    <!-- Description -->
-    {"".join(desc_svgs)}
+    {"".join(tags_svg)}
 
-    <!-- Tags -->
-    {"".join(tag_svgs)}
+    <line x1="32" y1="268" x2="356" y2="268" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="32" y="294" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t['star']}">★ {stars}</text>
+    <text x="80" y="294" font-family="{FONT_MONO}" font-size="10.2" fill="{t['ink_dim']}">Vercel + npm registry</text>
+    <text x="356" y="294" text-anchor="end" font-family="{FONT_SANS}" font-size="11.8" font-weight="600" fill="{t['accent_a']}">Explore suite →</text>
 
-    <!-- Footer -->
-    <line x1="22" y1="184" x2="{w-22}" y2="184" stroke="{t['border']}" stroke-width="1"/>
-    <text x="22" y="206" font-family="{FONT_MONO}" font-size="10" fill="{t['ink_muted']}">{esc(meta)}</text>
-    {star_svg}
-    <text x="{w-22}" y="206" text-anchor="end" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{t['accent']}">View repo →</text>
+    {browser}
   </g>
-  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="14" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
+</svg>
+"""
+
+
+def render_spotlight_shopora(t: dict[str, str]) -> str:
+    w, h = 860, 314
+    uid = f"sp-shop-{t['name']}"
+    # Bespoke high-craft Shopora AI agent interface mockup inside browser window
+    inner = f"""
+      <rect x="0" y="26" width="446" height="240" fill="{t['card']}"/>
+      <!-- Sidebar -->
+      <rect x="0" y="26" width="112" height="240" fill="{t['card_alt']}"/>
+      <line x1="112" y1="26" x2="112" y2="266" stroke="{t['border_flat']}" stroke-width="1"/>
+      <text x="14" y="48" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="{t['ink']}">Shopora<tspan fill="{t['accent_a']}">.</tspan></text>
+      <rect x="12" y="60" width="88" height="22" rx="6" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="0.8"/>
+      <text x="22" y="74" font-family="{FONT_SANS}" font-size="9" font-weight="600" fill="{t['accent_a']}">AI Concierge</text>
+      <text x="22" y="98" font-family="{FONT_SANS}" font-size="8.8" fill="{t['ink_dim']}">Orders &amp; Cart</text>
+      <text x="22" y="116" font-family="{FONT_SANS}" font-size="8.8" fill="{t['ink_dim']}">Saved Items</text>
+      <text x="22" y="134" font-family="{FONT_SANS}" font-size="8.8" fill="{t['ink_dim']}">Embeddings</text>
+      <rect x="12" y="228" width="88" height="22" rx="6" fill="{t['live_soft']}"/>
+      {pulse_dot(22, 239, t['live'], 2.2)}
+      <text x="30" y="242" font-family="{FONT_MONO}" font-size="7.6" font-weight="600" fill="{t['live']}">pgvector OK</text>
+
+      <!-- User query bubble -->
+      <rect x="166" y="40" width="264" height="32" rx="10" fill="{t['surface']}" stroke="{t['border_flat']}" stroke-width="0.8"/>
+      <text x="178" y="59.5" font-family="{FONT_SANS}" font-size="9.2" fill="{t['ink']}">&quot;Best wireless ANC headphones under ₹10k?&quot;</text>
+
+      <!-- Tool trace chip -->
+      <rect x="128" y="82" width="224" height="20" rx="6" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="0.8"/>
+      <text x="138" y="95" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" fill="{t['accent_a']}">⚡ LangGraph → hybrid_search(k=3)</text>
+
+      <!-- Product comparison cards -->
+      <rect x="128" y="112" width="146" height="92" rx="10" fill="{t['card_alt']}" stroke="{t['border_flat']}" stroke-width="0.9"/>
+      <rect x="138" y="122" width="44" height="16" rx="8" fill="{t['live_soft']}"/>
+      <text x="160" y="133" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.4" font-weight="600" fill="{t['live']}">0.94 cos</text>
+      <text x="138" y="155" font-family="{FONT_SANS}" font-size="10.2" font-weight="700" fill="{t['ink']}">Sony WH-CH720N</text>
+      <text x="138" y="170" font-family="{FONT_SANS}" font-size="8.4" fill="{t['ink_muted']}">35h battery · Dual ANC</text>
+      <text x="138" y="191" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t['accent_a']}">₹8,990</text>
+      <rect x="220" y="180" width="44" height="16" rx="5" fill="{t['accent_soft']}"/>
+      <text x="242" y="191" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="600" fill="{t['accent_a']}">+ Cart</text>
+
+      <rect x="284" y="112" width="146" height="92" rx="10" fill="{t['card_alt']}" stroke="{t['border_flat']}" stroke-width="0.9"/>
+      <rect x="294" y="122" width="44" height="16" rx="8" fill="{t['accent_soft']}"/>
+      <text x="316" y="133" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.4" font-weight="600" fill="{t['accent_a']}">0.91 cos</text>
+      <text x="294" y="155" font-family="{FONT_SANS}" font-size="10.2" font-weight="700" fill="{t['ink']}">Soundcore Space Q45</text>
+      <text x="294" y="170" font-family="{FONT_SANS}" font-size="8.4" fill="{t['ink_muted']}">50h battery · LDAC</text>
+      <text x="294" y="191" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t['accent_a']}">₹9,499</text>
+      <rect x="376" y="180" width="44" height="16" rx="5" fill="{t['surface']}"/>
+      <text x="398" y="191" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" fill="{t['ink_2']}">Compare</text>
+
+      <!-- Bottom input bar -->
+      <rect x="128" y="218" width="302" height="32" rx="9" fill="{t['surface']}" stroke="{t['border_flat']}" stroke-width="0.8"/>
+      <text x="140" y="237.5" font-family="{FONT_SANS}" font-size="8.8" fill="{t['ink_dim']}">Ask Shopora to compare, filter, or checkout…</text>
+      <circle cx="414" cy="234" r="9" fill="url(#{uid}-acc)"/>
+      <path d="M411 234h6M414 231l3 3-3 3" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    """
+
+    browser = browser_frame(28, 24, 446, 266, "shopora-ai.vercel.app", inner, t, uid)
+
+    # Animated RAG pipeline strip on right column
+    pipe_svg = f"""
+      <path id="{uid}-p" d="M510 218 L814 218" fill="none" stroke="{t['border_flat']}" stroke-width="1.5"/>
+      <circle r="3" fill="{t['accent_a']}" filter="url(#{uid}-softglow)">
+        <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#{uid}-p"/></animateMotion>
+      </circle>
+      <circle r="2.2" fill="#FFFFFF">
+        <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#{uid}-p"/></animateMotion>
+      </circle>
+      <rect x="502" y="205" width="60" height="26" rx="7" fill="{t['surface']}" stroke="{t['border_flat']}" stroke-width="0.9"/>
+      <text x="532" y="221" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="600" fill="{t['ink']}">Query</text>
+      <rect x="578" y="205" width="70" height="26" rx="7" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="0.9"/>
+      <text x="613" y="221" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="600" fill="{t['accent_a']}">pgvector</text>
+      <rect x="664" y="205" width="78" height="26" rx="7" fill="{t['surface']}" stroke="{t['border_flat']}" stroke-width="0.9"/>
+      <text x="703" y="221" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="600" fill="{t['ink']}">LangGraph</text>
+      <rect x="758" y="205" width="66" height="26" rx="7" fill="{t['live_soft']}" stroke="{t['live_border']}" stroke-width="0.9"/>
+      <text x="791" y="221" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="600" fill="{t['live']}">Order</text>
+    """
+
+    tx = 502.0
+    tags_svg = []
+    for label, acc in [("FastAPI", True), ("Redis", False), ("Docker", False), ("pytest", False)]:
+        csvg, cw = chip(tx, 246, label, t, h=20, size=9.2, accent=acc)
+        tags_svg.append(csvg)
+        tx += cw + 5
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Shopora AI — Agentic Commerce Spotlight">
+  <defs>
+    {common_defs(uid, t)}
+    <clipPath id="{uid}-clip"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#{uid}-clip)">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card']}"/>
+    <ellipse cx="220" cy="150" rx="220" ry="150" fill="{t['accent_a']}" opacity="0.09" filter="url(#{uid}-glow)"/>
+
+    {browser}
+
+    <!-- Right editorial -->
+    <text x="502" y="48" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">02  /  AGENTIC COMMERCE</text>
+    <text x="502" y="92" font-family="{FONT_SANS}" font-size="32" font-weight="800" letter-spacing="-0.035em" fill="{t['ink']}">Shopora AI</text>
+    <text x="502" y="114" font-family="{FONT_MONO}" font-size="10.8" fill="{t['accent_b']}">Hybrid RAG  ·  Argon2 + rotating JWT</text>
+
+    <text x="502" y="146" font-family="{FONT_SANS}" font-size="12.2" fill="{t['ink_2']}">Conversational shopping assistant fusing lexical +</text>
+    <text x="502" y="164" font-family="{FONT_SANS}" font-size="12.2" fill="{t['ink_2']}">pgvector semantic search with LangGraph tool-calling</text>
+    <text x="502" y="182" font-family="{FONT_SANS}" font-size="12.2" fill="{t['ink_2']}">across cart, checkout, orders, and shipments.</text>
+
+    {pipe_svg}
+    {"".join(tags_svg)}
+
+    <text x="824" y="294" text-anchor="end" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="{t['accent_a']}">View repository →</text>
+  </g>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
+</svg>
+"""
+
+
+def render_showcase_jarvis(t: dict[str, str]) -> str:
+    w, h = 422, 330
+    uid = f"sh-jar-{t['name']}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="JARVIS and DAYMARK — Local-First AI Assistant">
+  <defs>
+    {common_defs(uid, t)}
+    <clipPath id="{uid}-clip"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#{uid}-clip)">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card']}"/>
+    <ellipse cx="211" cy="95" rx="170" ry="90" fill="{t['accent_c']}" opacity="0.10" filter="url(#{uid}-glow)"/>
+
+    <!-- Stylized desktop chat + tool-trace mockup -->
+    <rect x="20" y="18" width="382" height="176" rx="12" fill="{t['card_alt']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+    <rect x="20" y="18" width="382" height="24" rx="12" fill="{t['browser_bar']}"/>
+    <rect x="20" y="32" width="382" height="10" fill="{t['browser_bar']}"/>
+    <line x1="20" y1="42" x2="402" y2="42" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="34" y="34" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{t['ink']}">JARVIS  //  local-runtime</text>
+    {pulse_dot(336, 30, t['live'], 2.4)}
+    <text x="346" y="33.5" font-family="{FONT_MONO}" font-size="7.8" fill="{t['live']}">ollama</text>
+
+    <!-- User prompt -->
+    <rect x="122" y="54" width="266" height="26" rx="8" fill="{t['surface']}" stroke="{t['border_flat']}" stroke-width="0.8"/>
+    <text x="134" y="70.5" font-family="{FONT_SANS}" font-size="9.4" fill="{t['ink']}">&quot;What&apos;s on my DAYMARK schedule today?&quot;</text>
+
+    <!-- Tool trace -->
+    <rect x="34" y="90" width="252" height="20" rx="6" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="0.8"/>
+    <text x="44" y="103" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" fill="{t['accent_a']}">&gt; daymark_list_tasks(today)  ·  3 found</text>
+
+    <!-- Agent response -->
+    <rect x="34" y="118" width="354" height="62" rx="9" fill="{t['card']}" stroke="{t['border_flat']}" stroke-width="0.8"/>
+    <text x="46" y="136" font-family="{FONT_MONO}" font-size="8.6" fill="{t['ink_2']}">09:30  Ship BugDrop dashboard telemetry PR</text>
+    <text x="46" y="152" font-family="{FONT_MONO}" font-size="8.6" fill="{t['ink_2']}">14:00  Benchmark hybrid pgvector recall</text>
+    <text x="46" y="168" font-family="{FONT_MONO}" font-size="8.6" fill="{t['accent_a']}">17:30  Review IITM ML notes</text>
+    <rect x="192" y="159" width="5.5" height="11" rx="1" fill="{t['accent_a']}">
+      <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Editorial bottom -->
+    <text x="24" y="220" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.11em" fill="{t['accent_b']}">03  /  LOCAL-FIRST AI</text>
+    <text x="24" y="250" font-family="{FONT_SANS}" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="{t['ink']}">JARVIS + DAYMARK</text>
+    <text x="24" y="272" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">Ollama streaming agent with Argon2id/CSRF security</text>
+    <text x="24" y="288" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">&amp; encrypted read-only link to your productivity tracker.</text>
+
+    <line x1="24" y1="302" x2="398" y2="302" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.2" fill="{t['ink_dim']}">Python · FastAPI · PostgreSQL · TS</text>
+    <text x="398" y="319" text-anchor="end" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{t['accent_a']}">2 repos →</text>
+  </g>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
+</svg>
+"""
+
+
+def render_showcase_waste(t: dict[str, str], data: dict[str, Any], media: dict[str, str]) -> str:
+    w, h = 422, 330
+    uid = f"sh-was-{t['name']}"
+    stars = int(data.get("repo_stars", {}).get("waste-to-resource-ml", 0))
+    ix, iy, iw, ih = 20, 18, 382, 176
+
+    def bbox(bx: float, by: float, bw: float, bh: float, label: str, col: str) -> str:
+        L = 9
+        return f"""
+        <path d="M{bx} {by+L}V{by}H{bx+L} M{bx+bw-L} {by}H{bx+bw}V{by+L} M{bx} {by+bh-L}V{by+bh}H{bx+L} M{bx+bw-L} {by+bh}H{bx+bw}V{by+bh-L}" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="{bx}" y="{by-16}" width="{round(est_w(label, 7.6, mono=True)+10,1)}" height="14" rx="4" fill="{col}"/>
+        <text x="{bx+5}" y="{by-6.2}" font-family="{FONT_MONO}" font-size="7.6" font-weight="700" fill="#050507">{esc(label)}</text>"""
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Waste-to-Resource ML — Computer Vision">
+  <defs>
+    {common_defs(uid, t)}
+    <clipPath id="{uid}-clip"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20"/></clipPath>
+    <clipPath id="{uid}-img"><rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" rx="12"/></clipPath>
+    <linearGradient id="{uid}-scan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="80%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#{uid}-clip)">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card']}"/>
+    <g clip-path="url(#{uid}-img)">
+      <image href="{media['waste']}" x="{ix}" y="{iy}" width="{iw}" height="{ih}" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" fill="#050507" opacity="0.16"/>
+      {bbox(90, 44, 54, 114, "GLASS 0.98", "#38BDF8")}
+      {bbox(182, 78, 56, 82, "METAL 0.96", "#34D399")}
+      {bbox(272, 66, 70, 96, "PAPER 0.97", "#A78BFA")}
+
+      <!-- Animated laser scan beam -->
+      <rect x="{ix}" y="{iy}" width="{iw}" height="28" fill="url(#{uid}-scan)">
+        <animateTransform attributeName="transform" type="translate" values="0 -28; 0 {ih}; 0 -28" dur="4.8s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <rect x="{ix+0.5}" y="{iy+0.5}" width="{iw-1}" height="{ih-1}" rx="12" fill="none" stroke="url(#{uid}-rim)" stroke-width="1"/>
+
+    <!-- Editorial bottom -->
+    <text x="24" y="220" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.11em" fill="{t['accent_a']}">04  /  COMPUTER VISION  ·  PINNED</text>
+    <text x="24" y="250" font-family="{FONT_SANS}" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="{t['ink']}">Waste-to-Resource</text>
+    <text x="24" y="272" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">EfficientNet CNN classification &amp; reuse advisor</text>
+    <text x="24" y="288" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">built with TensorFlow, OpenCV &amp; Flask for sustainability.</text>
+
+    <line x1="24" y1="302" x2="398" y2="302" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.2" fill="{t['star']}">★ {stars}  <tspan fill="{t['ink_dim']}">·  EfficientNet · OpenCV · Flask</tspan></text>
+    <text x="398" y="319" text-anchor="end" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{t['accent_a']}">Repo →</text>
+  </g>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
+</svg>
+"""
+
+
+def render_edtech_gallery(t: dict[str, str], media: dict[str, str]) -> str:
+    w, h = 860, 272
+    uid = f"edt-{t['name']}"
+
+    magizh_shot = f'<image href="{media["magizh"]}" x="0" y="26" width="384" height="150" preserveAspectRatio="xMidYMin slice"/>'
+    magizh_browser = browser_frame(20, 44, 384, 174, "sslc-10-english.vercel.app", magizh_shot, t, f"{uid}-m")
+
+    # Padikkalam 12 sleek bilingual Study Mode + FastAPI preview mockup
+    pad_inner = f"""
+      <rect x="0" y="26" width="384" height="148" fill="{t['card']}"/>
+      <rect x="14" y="38" width="170" height="122" rx="9" fill="{t['card_alt']}" stroke="{t['border_flat']}" stroke-width="0.9"/>
+      <text x="26" y="57" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" fill="{t['accent_a']}">STUDY MODE · BILINGUAL</text>
+      <text x="26" y="76" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="{t['ink']}">Two Gentlemen of Verona</text>
+      <text x="26" y="92" font-family="{FONT_SANS}" font-size="8.4" fill="{t['ink_muted']}">Simple English + Tamil rationale</text>
+      <rect x="26" y="102" width="146" height="22" rx="6" fill="{t['live_soft']}" stroke="{t['live_border']}" stroke-width="0.8"/>
+      <text x="34" y="116" font-family="{FONT_MONO}" font-size="7.6" font-weight="600" fill="{t['live']}">✓ AI Question Gen ready</text>
+      <text x="26" y="144" font-family="{FONT_MONO}" font-size="7.4" fill="{t['ink_dim']}">Supabase OAuth · RBAC · Admin CMS</text>
+
+      <rect x="196" y="38" width="174" height="122" rx="9" fill="{t['card_alt']}" stroke="{t['border_flat']}" stroke-width="0.9"/>
+      <text x="208" y="57" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" fill="{t['accent_b']}">FASTAPI  /api/v1</text>
+      <text x="208" y="77" font-family="{FONT_MONO}" font-size="8" fill="{t['live']}">GET  /health         200</text>
+      <text x="208" y="94" font-family="{FONT_MONO}" font-size="8" fill="{t['ink_2']}">GET  /chapters       200</text>
+      <text x="208" y="111" font-family="{FONT_MONO}" font-size="8" fill="{t['ink_2']}">POST /ai/generate    202</text>
+      <text x="208" y="128" font-family="{FONT_MONO}" font-size="8" fill="{t['ink_2']}">GET  /tests/submit   200</text>
+      <rect x="208" y="138" width="148" height="12" rx="4" fill="{t['accent_soft']}"/>
+      <text x="282" y="147" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.9" font-weight="600" fill="{t['accent_a']}">SQLAlchemy · Alembic · Worker</text>
+    """
+    pad_browser = browser_frame(456, 44, 384, 174, "12-english-webapp · api + spa", pad_inner, t, f"{uid}-p")
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Live Shipped EdTech Apps">
+  <defs>{common_defs(uid, t)}</defs>
+
+  <rect x="0.5" y="0.5" width="422" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+  <text x="22" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['live']}">LIVE EDTECH  ·  SSLC 2027</text>
+  <text x="402" y="29" text-anchor="end" font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="{t['ink']}">Magizh English</text>
+  {magizh_browser}
+  <text x="22" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">React + Vite + FastAPI + Neon PostgreSQL</text>
+  <text x="402" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['accent_a']}">Live →</text>
+  <text x="22" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Free exam-prep companion for Tamil Nadu Class 10 students</text>
+
+  <rect x="437.5" y="0.5" width="422" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+  <text x="458" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['accent_a']}">FULL-STACK LMS  ·  CLASS 12</text>
+  <text x="838" y="29" text-anchor="end" font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="{t['ink']}">Padikkalam 12</text>
+  {pad_browser}
+  <text x="458" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">Modular Monolith · AI Quiz Generation · CMS</text>
+  <text x="838" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['accent_a']}">Repo →</text>
+  <text x="458" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Bilingual English + Tamil lessons with RBAC &amp; worker jobs</text>
 </svg>
 """
 
 
 def render_stack(t: dict[str, str]) -> str:
-    w, h = 840, 232
-    categories = [
-        (
-            "AI & LLM ENGINEERING",
-            [
-                "LangGraph",
-                "LangChain",
-                "RAG",
-                "Tool Calling",
-                "Google GenAI",
-                "Ollama",
-                "pgvector",
-                "Embeddings",
-                "TensorFlow",
-                "OpenCV",
-                "Scikit-learn",
-            ],
-            "accent",
-        ),
-        (
-            "BACKEND & ARCHITECTURE",
-            [
-                "Python",
-                "FastAPI",
-                "REST APIs",
-                "Microservices",
-                "BackgroundTasks",
-                "SQLAlchemy",
-                "Tortoise-ORM",
-                "Flask",
-                "Argon2 / JWT",
-            ],
-            "neutral",
-        ),
-        (
-            "FRONTEND & PRODUCT",
-            [
-                "TypeScript",
-                "JavaScript",
-                "React",
-                "Next.js",
-                "Vite",
-                "Tailwind CSS",
-                "Shadow DOM",
-                "TanStack Query",
-                "npm Packages",
-            ],
-            "neutral",
-        ),
-        (
-            "DATA, DEVOPS & TOOLS",
-            [
-                "PostgreSQL",
-                "Neon",
-                "MySQL",
-                "Redis",
-                "ChromaDB",
-                "Docker",
-                "Kubernetes",
-                "pytest",
-                "Git / GitHub",
-                "Linux",
-                "Vercel / Render",
-            ],
-            "neutral",
-        ),
+    """Crisp 6×3 Keynote glass showroom with authentic vector brand marks."""
+    w, h = 860, 272
+    uid = f"stk-{t['name']}"
+
+    # (name, subtitle, brand_color, svg_icon_24x24)
+    items = [
+        ("Python", "Core AI / API", "#38BDF8", '<path d="M12 2C9 2 8 3.5 8 5.5V8h4v1H6.5C4.5 9 3 10.5 3 13s1.5 4 3.5 4H8v-2c0-2 1.5-3.5 3.5-3.5h4c1.5 0 2.5-1 2.5-2.5V5.5C18 3.5 16 2 12 2zm-1.5 2.5a1 1 0 110 2 1 1 0 010-2zM12 22c3 0 4-1.5 4-3.5V16h-4v-1h5.5c2 0 3.5-1.5 3.5-4s-1.5-4-3.5-4H16v2c0 2-1.5 3.5-3.5 3.5h-4C7 12.5 6 13.5 6 15v3.5C6 20.5 8 22 12 22zm1.5-2.5a1 1 0 110-2 1 1 0 010 2z"/>'),
+        ("TypeScript", "Typed UI & SDK", "#3B82F6", '<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10h6M10 10v7M17 11.5c-.5-.5-1.5-.8-2.2-.3-.7.5-.7 1.4 0 1.8l1.6.9c.7.4.7 1.4 0 1.9-.7.5-1.8.2-2.4-.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
+        ("React", "Frontend UI", "#38BDF8", '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/>'),
+        ("Next.js", "SSR / Full-Stack", t["ink"], '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 16V8l7 10M15 8v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'),
+        ("FastAPI", "Async Backend", "#10B981", '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 6l-5 7h4l-1 5 5-7h-4l1-5z" fill="currentColor"/>'),
+        ("PostgreSQL", "pgvector / SQL", "#60A5FA", '<ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" fill="none" stroke="currentColor" stroke-width="1.7"/>'),
+        ("LangGraph", "Agentic Flows", "#818CF8", '<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 6h8M7 8l4 8M17 8l-4 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
+        ("LangChain", "RAG & Tools", "#34D399", '<path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'),
+        ("Ollama", "Local LLMs", t["ink"], '<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="11" r="1"/><path d="M9.5 15c1.5 1 3.5 1 5 0M7 6L6 3M17 6l1-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'),
+        ("Redis", "Cache / Queues", "#F43F5E", '<path d="M12 4l8 3.5-8 3.5-8-3.5L12 4zM4 12l8 3.5 8-3.5M4 16.5L12 20l8-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'),
+        ("Docker", "Containers", "#0EA5E9", '<rect x="5" y="10" width="3" height="3" fill="currentColor"/><rect x="9" y="10" width="3" height="3" fill="currentColor"/><rect x="13" y="10" width="3" height="3" fill="currentColor"/><rect x="9" y="6" width="3" height="3" fill="currentColor"/><path d="M3 14h16c-.5 4-3 6-8 6-4.5 0-8-2.5-8-6z" fill="none" stroke="currentColor" stroke-width="1.6"/>'),
+        ("Kubernetes", "Orchestration", "#60A5FA", '<polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v6.5M20 7.5l-5.8 3.2M4 7.5l5.8 3.2M12 14.5V21" stroke="currentColor" stroke-width="1.3"/>'),
+        ("TensorFlow", "Deep Learning", "#FB923C", '<path d="M4 8l8-4 8 4v3l-4-2v11l-4 2-4-2V9l-4 2V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'),
+        ("OpenCV", "Vision / CNN", "#22D3EE", '<circle cx="12" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>'),
+        ("Tailwind", "Design System", "#38BDF8", '<path d="M12 6c-2.5 0-4 1.3-4.5 3.8 1-.8 2-1.1 3-.8.6.2 1 .6 1.5 1.1.8.8 1.7 1.7 3.7 1.7 2.5 0 4-1.3 4.5-3.8-1 .8-2 1.1-3 .8-.6-.2-1-.6-1.5-1.1C14.9 6.9 14 6 12 6zM7.5 12.2c-2.5 0-4 1.3-4.5 3.8 1-.8 2-1.1 3-.8.6.2 1 .6 1.5 1.1.8.8 1.7 1.7 3.7 1.7 2.5 0 4-1.3 4.5-3.8-1 .8-2 1.1-3 .8-.6-.2-1-.6-1.5-1.1-.8-.8-1.7-1.7-3.7-1.7z" fill="currentColor"/>'),
+        ("pytest", "Test Suites", "#A78BFA", '<path d="M9 3h6M10 3v6l-5 9a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.5"/>'),
+        ("Git & Linux", "CI / Workflows", "#F97316", '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M18 8c0 5-6 4-12 8" fill="none" stroke="currentColor" stroke-width="1.7"/>'),
+        ("Vercel", "Edge Deploy", t["ink"], '<path d="M12 4l9 15H3L12 4z" fill="currentColor"/>'),
     ]
 
-    box_w, box_h = 396, 86
-    gap_x, gap_y = 14, 12
-    boxes_svg = []
-    for idx, (label, items, variant) in enumerate(categories):
-        col = idx % 2
-        row = idx // 2
-        bx = 17 + col * (box_w + gap_x)
-        by = 46 + row * (box_h + gap_y)
-
-        # Wrap pills cleanly inside box across up to 2 lines
-        px = bx + 14.0
-        py = by + 30.0
-        line_num = 0
-        pill_svgs = []
-        for item in items:
-            psvg, pw = pill(
-                px,
-                py,
-                item,
-                t,
-                height=21,
-                font_size=9.4,
-                pad_x=6.6,
-                mono=False,
-                variant=variant if idx == 0 else "neutral",
-            )
-            if px + pw > bx + box_w - 12:
-                if line_num == 0:
-                    line_num = 1
-                    px = bx + 14.0
-                    py += 27.0
-                    psvg, pw = pill(
-                        px,
-                        py,
-                        item,
-                        t,
-                        height=21,
-                        font_size=9.4,
-                        pad_x=6.6,
-                        mono=False,
-                        variant=variant if idx == 0 else "neutral",
-                    )
-                else:
-                    continue
-            pill_svgs.append(psvg)
-            px += pw + 4.5
-
-        boxes_svg.append(
-            f"""
-    <rect x="{bx}" y="{by}" width="{box_w}" height="{box_h}" rx="10" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-    <text x="{bx+14}" y="{by+20}" font-family="{FONT_MONO}" font-size="9.4" font-weight="600" letter-spacing="0.07em" fill="{t['ink_subtle']}">{esc(label)}</text>
-    {"".join(pill_svgs)}"""
+    cols = 6
+    tw, th = 128, 60
+    gx, gy = 10, 10
+    tiles = []
+    for i, (name, sub, color, icon) in enumerate(items):
+        c, r = i % cols, i // cols
+        tx = 21 + c * (tw + gx)
+        ty = 52 + r * (th + gy)
+        tiles.append(
+            f'<g transform="translate({tx},{ty})">'
+            f'<rect x="0" y="0" width="{tw}" height="{th}" rx="12" fill="{t["card_alt"]}" stroke="{t["border_flat"]}" stroke-width="1"/>'
+            f'<g transform="translate(11, 18) scale(0.95)" color="{color}" fill="{color}">{icon}</g>'
+            f'<text x="41" y="27" font-family="{FONT_SANS}" font-size="11.2" font-weight="700" fill="{t["ink"]}">{esc(name)}</text>'
+            f'<text x="41" y="42" font-family="{FONT_MONO}" font-size="8.2" fill="{t["ink_dim"]}">{esc(sub)}</text>'
+            f'</g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Technical Stack">
-  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="20" y="30" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.09em" fill="{t['accent']}">TECHNICAL STACK</text>
-  <text x="{w-20}" y="30" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['ink_muted']}">production-tested across shipped projects &amp; internship</text>
-  {"".join(boxes_svg)}
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Technical Stack Showroom">
+  <defs>{common_defs(uid, t)}</defs>
+  <g filter="url(#{uid}-shadow)">
+    <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+  </g>
+  <text x="24" y="32" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">TECHNICAL STACK</text>
+  <text x="{w-24}" y="32" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" fill="{t['ink_dim']}">production-tested across shipped apps &amp; internship</text>
+  {"".join(tiles)}
 </svg>
 """
 
 
 def render_footer(t: dict[str, str], data: dict[str, Any]) -> str:
-    w, h = 840, 118
-    uid = f"footer-{t['name']}"
-    updated = data.get("updated_at", "")
+    w, h = 860, 158
+    uid = f"ftr-{t['name']}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Connect with Hari Prasath S">
   <defs>
-    <linearGradient id="{uid}-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t['accent']}"/>
-      <stop offset="100%" stop-color="{t['accent_end']}"/>
-    </linearGradient>
-    <clipPath id="{uid}-clip">
-      <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="14"/>
-    </clipPath>
+    {common_defs(uid, t)}
+    <clipPath id="{uid}-clip"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20"/></clipPath>
   </defs>
 
   <g clip-path="url(#{uid}-clip)">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['bg']}"/>
-    <rect x="0" y="0" width="{w}" height="3" fill="url(#{uid}-grad)"/>
-    <text x="32" y="47" font-family="{FONT_SANS}" font-size="18.5" font-weight="700" letter-spacing="-0.02em" fill="{t['ink']}">Let&apos;s build production AI &amp; full-stack products together.</text>
-    <text x="32" y="70" font-family="{FONT_SANS}" font-size="12.5" fill="{t['ink_muted']}">Open to full-time AI / GenAI / Full-Stack Engineering roles — Remote &amp; India.</text>
-    <line x1="32" y1="86" x2="{w-32}" y2="86" stroke="{t['border']}" stroke-width="1"/>
-    <text x="32" y="105" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_subtle']}">hariprasathai07@gmail.com  ·  linkedin.com/in/hariprasath-ai</text>
-    <text x="{w-32}" y="105" text-anchor="end" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_subtle']}">Auto-updated {esc(updated)} via GitHub Actions</text>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['canvas']}"/>
+    <ellipse cx="430" cy="140" rx="280" ry="70" fill="{t['accent_b']}" opacity="0.14" filter="url(#{uid}-glow)">
+      <animate attributeName="rx" values="250;310;250" dur="12s" repeatCount="indefinite"/>
+    </ellipse>
+    <rect x="0" y="0" width="{w}" height="2" fill="url(#{uid}-beam)"/>
+
+    {hp_monogram(36, 32, 36, t, uid)}
+    <text x="88" y="49" font-family="{FONT_SANS}" font-size="23" font-weight="800" letter-spacing="-0.03em" fill="{t['ink']}">Let&apos;s build intelligent software together.</text>
+    <text x="88" y="72" font-family="{FONT_SANS}" font-size="12.6" fill="{t['ink_muted']}">Open to full-time AI, GenAI &amp; Full-Stack Engineering roles — Remote &amp; India.</text>
+
+    <rect x="{w-170}" y="42" width="134" height="32" rx="16" fill="url(#{uid}-acc)"/>
+    <text x="{w-103}" y="62" text-anchor="middle" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="#FFFFFF">Say hello →</text>
+
+    <line x1="36" y1="104" x2="{w-36}" y2="104" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="36" y="131" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_dim']}">hariprasathai07@gmail.com   ·   linkedin.com/in/hariprasath-ai</text>
+    <text x="{w-36}" y="131" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['ink_dim']}">Auto-synced {esc(data['updated_at'])} via GitHub Actions</text>
   </g>
-  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="14" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.2"/>
 </svg>
 """
 
 
 def write_svg(filename: str, content: str) -> None:
-    path = ASSETS_DIR / filename
-    path.write_text(content.strip() + "\n", encoding="utf-8")
+    (ASSETS_DIR / filename).write_text(content.strip() + "\n", encoding="utf-8")
 
 
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     data = fetch_github_data()
-    stars = data.get("repo_stars", {})
+    media = {
+        "hero_dark": b64_media("hero-art-dark.jpg"),
+        "hero_light": b64_media("hero-art-light.jpg"),
+        "waste": b64_media("waste-sample.jpg"),
+        "bugdrop": b64_media("bugdrop-shot.jpg"),
+        "magizh": b64_media("magizh-shot.jpg"),
+    }
 
-    projects = [
-        {
-            "slug": "bugdrop",
-            "title": "BugDrop",
-            "badge": "NPM + LIVE",
-            "badge_variant": "live",
-            "subtitle": "@bugdrop-js/react",
-            "desc_lines": [
-                "Shadow DOM-isolated embeddable bug widget that turns",
-                "annotated screenshots, console errors & network failures",
-                "straight into private GitHub Issues via bugdrop-server.",
-            ],
-            "tags": ["TypeScript", "Shadow DOM", "React", "GitHub API"],
-            "meta": "3-repo suite · Vercel hosted",
-            "stars": int(stars.get("bugdrop", 0)),
-            "icon_svg": '<path d="M8 2l1.5 2M16 2l-1.5 2"/><rect x="6" y="7" width="12" height="12" rx="6"/><path d="M3 13h3M18 13h3M4.5 7.5L7 9M19.5 7.5L17 9M4.5 18.5L7 17M19.5 18.5L17 17M12 7v12"/>',
-        },
-        {
-            "slug": "shopora",
-            "title": "Shopora AI",
-            "badge": "FLAGSHIP AI",
-            "badge_variant": "accent",
-            "subtitle": "Agentic commerce",
-            "desc_lines": [
-                "Production-oriented AI shopping assistant with hybrid",
-                "lexical + pgvector semantic search, LangGraph tool-calling",
-                "agents, Argon2/JWT auth, and full cart-to-shipment flows.",
-            ],
-            "tags": ["FastAPI", "LangGraph", "pgvector", "Redis", "React"],
-            "meta": "Docker · pytest · Render + Vercel",
-            "stars": int(stars.get("shopora-ai", 0)),
-            "icon_svg": '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
-        },
-        {
-            "slug": "jarvis",
-            "title": "JARVIS + DAYMARK",
-            "badge": "LOCAL-FIRST",
-            "badge_variant": "accent",
-            "subtitle": "Agent + tracker",
-            "desc_lines": [
-                "Open-source personal AI assistant with Ollama streaming,",
-                "auditable tool runtime & Argon2id/CSRF auth, paired with",
-                "DAYMARK — a FastAPI + PostgreSQL productivity platform.",
-            ],
-            "tags": ["Python", "Ollama", "FastAPI", "PostgreSQL", "TS"],
-            "meta": "2 connected repos · encrypted API",
-            "stars": int(stars.get("jarvis", 0)),
-            "icon_svg": '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M9 15c1.5 1.5 4.5 1.5 6 0"/>',
-        },
-        {
-            "slug": "waste",
-            "title": "Waste-to-Resource",
-            "badge": "PINNED CV",
-            "badge_variant": "neutral",
-            "subtitle": "Computer vision",
-            "desc_lines": [
-                "Deep-learning waste classification and smart reuse",
-                "recommendation system powered by EfficientNet CNN,",
-                "OpenCV, and Flask for circular-economy sustainability.",
-            ],
-            "tags": ["EfficientNet", "TensorFlow", "OpenCV", "Flask"],
-            "meta": "Python · deep learning pipeline",
-            "stars": int(stars.get("waste-to-resource-ml", 0)),
-            "icon_svg": '<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89l.63-1.08a1.8 1.8 0 0 0-.02-1.82L17 9"/><path d="M9.5 4.5L11 7l2.5-1.5"/>',
-        },
-    ]
+    # Remove superseded v1 SVGs cleanly
+    for stale in ASSETS_DIR.glob("*.svg"):
+        stale.unlink()
 
-    for theme_name, theme in THEMES.items():
-        write_svg(f"hero-{theme_name}.svg", render_hero(theme, data))
-        write_svg(f"pillars-{theme_name}.svg", render_pillars(theme))
-        write_svg(f"experience-{theme_name}.svg", render_experience(theme))
-        write_svg(f"stats-{theme_name}.svg", render_stats(theme, data))
-        write_svg(f"stack-{theme_name}.svg", render_stack(theme))
-        write_svg(f"footer-{theme_name}.svg", render_footer(theme, data))
-        for p in projects:
-            write_svg(
-                f"project-{p['slug']}-{theme_name}.svg",
-                render_project_card(theme, **p),
-            )
+    for name, theme in THEMES.items():
+        write_svg(f"hero-{name}.svg", render_hero(theme, data, media))
+        write_svg(f"bento-identity-{name}.svg", render_bento_identity(theme))
+        write_svg(f"telemetry-{name}.svg", render_telemetry(theme, data))
+        write_svg(f"spotlight-bugdrop-{name}.svg", render_spotlight_bugdrop(theme, data, media))
+        write_svg(f"spotlight-shopora-{name}.svg", render_spotlight_shopora(theme))
+        write_svg(f"showcase-jarvis-{name}.svg", render_showcase_jarvis(theme))
+        write_svg(f"showcase-waste-{name}.svg", render_showcase_waste(theme, data, media))
+        write_svg(f"gallery-edtech-{name}.svg", render_edtech_gallery(theme, media))
+        write_svg(f"stack-{name}.svg", render_stack(theme))
+        write_svg(f"footer-{name}.svg", render_footer(theme, data))
 
     print(
-        f"[ok] Generated 20 SVGs in {ASSETS_DIR} "
-        f"(repos={data['public_repos']}, owned={data['owned_repos']}, "
-        f"stars={data['total_stars']}, live={data['live_deployments']})"
+        f"[ok] Generated 20 v2 Keynote SVGs "
+        f"(repos={data['public_repos']}, stars={data['total_stars']}, live={data['live_deployments']})"
     )
 
 

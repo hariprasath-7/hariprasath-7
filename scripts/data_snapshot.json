@@ -1,8 +1,8 @@
 {
   "updated_at": "2026-12-30",
-  "public_repos": 64,
-  "owned_repos": 61,
-  "followers": 8,
+  "public_repos": 65,
+  "owned_repos": 62,
+  "followers": 9,
   "total_stars": 5,
   "total_forks": 0,
   "live_deployments": 14,
@@ -44,6 +44,13 @@
       "stars": 0
     },
     {
+      "name": "trainer_prep",
+      "language": "Code",
+      "pushed_at": "2026-12-30",
+      "live": false,
+      "stars": 0
+    },
+    {
       "name": "bugdrop-dashboard-",
       "language": "TypeScript",
       "pushed_at": "2026-12-30",
@@ -54,13 +61,6 @@
       "name": "bugdrop-server",
       "language": "TypeScript",
       "pushed_at": "2026-12-30",
-      "live": true,
-      "stars": 0
-    },
-    {
-      "name": "sslc_10_english",
-      "language": "TypeScript",
-      "pushed_at": "2026-12-29",
       "live": true,
       "stars": 0
     }
