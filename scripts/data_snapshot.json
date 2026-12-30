@@ -1,0 +1,74 @@
+{
+  "updated_at": "2026-12-30",
+  "public_repos": 64,
+  "owned_repos": 61,
+  "followers": 8,
+  "total_stars": 5,
+  "total_forks": 0,
+  "live_deployments": 14,
+  "joined_year": "2024",
+  "recent_pushes": 94,
+  "recent_active_days": 5,
+  "languages": [
+    {
+      "name": "Python",
+      "count": 22
+    },
+    {
+      "name": "Jupyter Notebook",
+      "count": 10
+    },
+    {
+      "name": "JavaScript",
+      "count": 9
+    },
+    {
+      "name": "TypeScript",
+      "count": 7
+    },
+    {
+      "name": "HTML",
+      "count": 3
+    },
+    {
+      "name": "Other",
+      "count": 1
+    }
+  ],
+  "recent_repos": [
+    {
+      "name": "12-english-webapp",
+      "language": "JavaScript",
+      "pushed_at": "2026-12-30",
+      "live": true,
+      "stars": 0
+    },
+    {
+      "name": "bugdrop-dashboard-",
+      "language": "TypeScript",
+      "pushed_at": "2026-12-30",
+      "live": true,
+      "stars": 0
+    },
+    {
+      "name": "bugdrop-server",
+      "language": "TypeScript",
+      "pushed_at": "2026-12-30",
+      "live": true,
+      "stars": 0
+    },
+    {
+      "name": "sslc_10_english",
+      "language": "TypeScript",
+      "pushed_at": "2026-12-29",
+      "live": true,
+      "stars": 0
+    }
+  ],
+  "repo_stars": {
+    "bugdrop": 4,
+    "shopora-ai": 0,
+    "jarvis": 0,
+    "waste-to-resource-ml": 1
+  }
+}

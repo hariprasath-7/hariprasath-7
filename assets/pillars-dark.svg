@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="152" viewBox="0 0 840 152" role="img" aria-label="Engineering pillars: Applied AI, End-to-End Shipping, Backend and Foundations">
+  
+    <g transform="translate(0, 0)">
+      <rect x="0.5" y="0.5" width="269" height="151" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="1"/>
+      <rect x="20" y="20" width="32" height="32" rx="8" fill="#1E1B4B" stroke="#3730A3" stroke-width="1"/>
+      <g transform="translate(26, 26) scale(0.833)" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M10.9 8L7.1 16M13.1 8l3.8 8M8.2 18h7.6"/></g>
+      <text x="250" y="40" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#64748B">01</text>
+      <text x="20" y="76" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.01em" fill="#F8FAFC">Applied AI &amp; Agents</text>
+      <text x="20" y="99" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" fill="#94A3B8">LangGraph workflows, hybrid RAG,</text>
+      <text x="20" y="116" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" fill="#94A3B8">pgvector retrieval, tool-calling,</text>
+      <text x="20" y="133" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" fill="#94A3B8">and local-first Ollama runtimes.</text>
+    </g>
+    <g transform="translate(285, 0)">
+      <rect x="0.5" y="0.5" width="269" height="151" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="1"/>
+      <rect x="20" y="20" width="32" height="32" rx="8" fill="#1E1B4B" stroke="#3730A3" stroke-width="1"/>
+      <g transform="translate(26, 26) scale(0.833)" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></g>
+      <text x="250" y="40" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#64748B">02</text>
+      <text x="20" y="76" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.01em" fill="#F8FAFC">End-to-End Shipping</text>
+      <text x="20" y="99" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" fill="#94A3B8">React, Next.js &amp; TypeScript UIs</text>
+      <text x="20" y="116" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" fill="#94A3B8">wired cleanly to FastAPI, Redis,</text>
+      <text x="20" y="133" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" fill="#94A3B8">and deployed on Vercel &amp; Render.</text>
+    </g>
+    <g transform="translate(570, 0)">
+      <rect x="0.5" y="0.5" width="269" height="151" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="1"/>
+      <rect x="20" y="20" width="32" height="32" rx="8" fill="#1E1B4B" stroke="#3730A3" stroke-width="1"/>
+      <g transform="translate(26, 26) scale(0.833)" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></g>
+      <text x="250" y="40" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#64748B">03</text>
+      <text x="20" y="76" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.01em" fill="#F8FAFC">Backend &amp; Foundations</text>
+      <text x="20" y="99" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" fill="#94A3B8">Dockerized microservices, RBAC,</text>
+      <text x="20" y="116" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" fill="#94A3B8">Argon2/JWT auth, pytest suites,</text>
+      <text x="20" y="133" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" fill="#94A3B8">and clean LLD / DSA discipline.</text>
+    </g>
+</svg>
