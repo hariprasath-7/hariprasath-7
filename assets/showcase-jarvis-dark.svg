@@ -2,27 +2,27 @@
   <defs>
     
     <linearGradient id="sh-jar-dark-acc" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="52%" stop-color="#818CF8"/>
-      <stop offset="100%" stop-color="#A78BFA"/>
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="52%" stop-color="#E5B763"/>
+      <stop offset="100%" stop-color="#B8832E"/>
     </linearGradient>
     <linearGradient id="sh-jar-dark-rim" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="rgba(255,255,255,0.18)"/>
-      <stop offset="45%" stop-color="rgba(255,255,255,0.08)"/>
-      <stop offset="100%" stop-color="rgba(255,255,255,0.04)"/>
+      <stop offset="0%" stop-color="rgba(245,208,138,0.24)"/>
+      <stop offset="45%" stop-color="rgba(255,255,255,0.07)"/>
+      <stop offset="100%" stop-color="rgba(184,131,46,0.09)"/>
     </linearGradient>
     <linearGradient id="sh-jar-dark-beam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FCE7B2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FCE7B2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B8832E" stop-opacity="0"/>
       <animate attributeName="x1" values="-100%;120%" dur="6.5s" repeatCount="indefinite"/>
       <animate attributeName="x2" values="0%;220%" dur="6.5s" repeatCount="indefinite"/>
     </linearGradient>
     <linearGradient id="sh-jar-dark-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="45%" stop-color="#818CF8"/>
-      <stop offset="70%" stop-color="#A78BFA"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="45%" stop-color="#E5B763"/>
+      <stop offset="70%" stop-color="#B8832E"/>
+      <stop offset="100%" stop-color="#FCE7B2"/>
       <animate attributeName="x1" values="-60%;40%;-60%" dur="9s" repeatCount="indefinite"/>
       <animate attributeName="x2" values="80%;180%;80%" dur="9s" repeatCount="indefinite"/>
     </linearGradient>
@@ -33,50 +33,50 @@
       <feGaussianBlur stdDeviation="6"/>
     </filter>
     <filter id="sh-jar-dark-shadow" x="-6%" y="-6%" width="112%" height="118%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.55"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.62"/>
     </filter>
     <clipPath id="sh-jar-dark-clip"><rect x="1" y="1" width="420" height="328" rx="20"/></clipPath>
   </defs>
 
   <g clip-path="url(#sh-jar-dark-clip)">
-    <rect x="0" y="0" width="422" height="330" fill="#0B0C11"/>
-    <ellipse cx="211" cy="95" rx="170" ry="90" fill="#A78BFA" opacity="0.10" filter="url(#sh-jar-dark-glow)"/>
+    <rect x="0" y="0" width="422" height="330" fill="#0D0C10"/>
+    <ellipse cx="211" cy="95" rx="170" ry="90" fill="#C084FC" opacity="0.11" filter="url(#sh-jar-dark-glow)"/>
 
     <!-- Stylized desktop chat + tool-trace mockup -->
-    <rect x="20" y="18" width="382" height="176" rx="12" fill="#11131B" stroke="url(#sh-jar-dark-rim)" stroke-width="1"/>
-    <rect x="20" y="18" width="382" height="24" rx="12" fill="#141722"/>
-    <rect x="20" y="32" width="382" height="10" fill="#141722"/>
-    <line x1="20" y1="42" x2="402" y2="42" stroke="#1E2230" stroke-width="1"/>
-    <text x="34" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="600" fill="#F8FAFC">JARVIS  //  local-runtime</text>
+    <rect x="20" y="18" width="382" height="176" rx="12" fill="#141218" stroke="url(#sh-jar-dark-rim)" stroke-width="1"/>
+    <rect x="20" y="18" width="382" height="24" rx="12" fill="#17141C"/>
+    <rect x="20" y="32" width="382" height="10" fill="#17141C"/>
+    <line x1="20" y1="42" x2="402" y2="42" stroke="#242029" stroke-width="1"/>
+    <text x="34" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="600" fill="#FAF8F4">JARVIS  //  local-runtime</text>
     <circle cx="336" cy="30" r="2.4" fill="#34D399" opacity="0.5"><animate attributeName="r" values="2.4;5.8;2.4" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.55;0;0.55" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="336" cy="30" r="2.4" fill="#34D399"/>
     <text x="346" y="33.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.8" fill="#34D399">ollama</text>
 
     <!-- User prompt -->
-    <rect x="122" y="54" width="266" height="26" rx="8" fill="#151822" stroke="#1E2230" stroke-width="0.8"/>
-    <text x="134" y="70.5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="9.4" fill="#F8FAFC">&quot;What&apos;s on my DAYMARK schedule today?&quot;</text>
+    <rect x="122" y="54" width="266" height="26" rx="8" fill="#1B1820" stroke="#242029" stroke-width="0.8"/>
+    <text x="134" y="70.5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="9.4" fill="#FAF8F4">&quot;What&apos;s on my DAYMARK schedule today?&quot;</text>
 
     <!-- Tool trace -->
-    <rect x="34" y="90" width="252" height="20" rx="6" fill="rgba(56,189,248,0.10)" stroke="rgba(129,140,248,0.32)" stroke-width="0.8"/>
-    <text x="44" y="103" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.8" font-weight="600" fill="#38BDF8">&gt; daymark_list_tasks(today)  ·  3 found</text>
+    <rect x="34" y="90" width="252" height="20" rx="6" fill="rgba(192,132,252,0.12)" stroke="rgba(192,132,252,0.34)" stroke-width="0.8"/>
+    <text x="44" y="103" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.8" font-weight="600" fill="#C084FC">&gt; daymark_list_tasks(today)  ·  3 found</text>
 
     <!-- Agent response -->
-    <rect x="34" y="118" width="354" height="62" rx="9" fill="#0B0C11" stroke="#1E2230" stroke-width="0.8"/>
-    <text x="46" y="136" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" fill="#CBD5E1">09:30  Ship BugDrop dashboard telemetry PR</text>
-    <text x="46" y="152" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" fill="#CBD5E1">14:00  Benchmark hybrid pgvector recall</text>
-    <text x="46" y="168" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" fill="#38BDF8">17:30  Review IITM ML notes</text>
-    <rect x="192" y="159" width="5.5" height="11" rx="1" fill="#38BDF8">
+    <rect x="34" y="118" width="354" height="62" rx="9" fill="#0D0C10" stroke="#242029" stroke-width="0.8"/>
+    <text x="46" y="136" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" fill="#E7E2D8">09:30  Ship BugDrop dashboard telemetry PR</text>
+    <text x="46" y="152" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" fill="#E7E2D8">14:00  Benchmark hybrid pgvector recall</text>
+    <text x="46" y="168" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" fill="#FCE7B2">17:30  Review IITM ML notes</text>
+    <rect x="192" y="159" width="5.5" height="11" rx="1" fill="#FCE7B2">
       <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
     </rect>
 
     <!-- Editorial bottom -->
-    <text x="24" y="220" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" font-weight="600" letter-spacing="0.11em" fill="#818CF8">03  /  LOCAL-FIRST AI</text>
-    <text x="24" y="250" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="#F8FAFC">JARVIS + DAYMARK</text>
-    <text x="24" y="272" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#94A3B8">Ollama streaming agent with Argon2id/CSRF security</text>
-    <text x="24" y="288" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#94A3B8">&amp; encrypted read-only link to your productivity tracker.</text>
+    <text x="24" y="220" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" font-weight="600" letter-spacing="0.11em" fill="#C084FC">03  /  LOCAL-FIRST AI</text>
+    <text x="24" y="250" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="#FAF8F4">JARVIS + DAYMARK</text>
+    <text x="24" y="272" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#A8A29E">Ollama streaming agent with Argon2id/CSRF security</text>
+    <text x="24" y="288" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#A8A29E">&amp; encrypted read-only link to your productivity tracker.</text>
 
-    <line x1="24" y1="302" x2="398" y2="302" stroke="#1E2230" stroke-width="1"/>
-    <text x="24" y="319" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" fill="#64748B">Python · FastAPI · PostgreSQL · TS</text>
-    <text x="398" y="319" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#38BDF8">2 repos →</text>
+    <line x1="24" y1="302" x2="398" y2="302" stroke="#242029" stroke-width="1"/>
+    <text x="24" y="319" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" fill="#78716C">Python · FastAPI · PostgreSQL · TS</text>
+    <text x="398" y="319" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#FCE7B2">2 repos →</text>
   </g>
   <rect x="0.5" y="0.5" width="421" height="329" rx="20" fill="none" stroke="url(#sh-jar-dark-rim)" stroke-width="1.1"/>
 </svg>

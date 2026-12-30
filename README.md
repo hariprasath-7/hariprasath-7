@@ -14,16 +14,16 @@
 <!-- SLEEK CTA STRIP -->
 <p align="center">
   <a href="https://www.linkedin.com/in/hariprasath-ai/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0284C7?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-B8832E?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>&nbsp;
   <a href="mailto:hariprasathai07@gmail.com">
-    <img src="https://img.shields.io/badge/Email-hariprasathai07%40gmail.com-09090B?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-hariprasathai07%40gmail.com-141210?style=for-the-badge&logo=gmail&logoColor=F5D08A" alt="Email" />
   </a>&nbsp;
   <a href="https://bugdrop-dashboard.vercel.app">
     <img src="https://img.shields.io/badge/BugDrop-Live_Suite-059669?style=for-the-badge&logo=vercel&logoColor=white" alt="BugDrop Live" />
   </a>&nbsp;
   <a href="https://shopora-ai.vercel.app">
-    <img src="https://img.shields.io/badge/Shopora_AI-Live_App-4F46E5?style=for-the-badge&logo=vercel&logoColor=white" alt="Shopora AI Live" />
+    <img src="https://img.shields.io/badge/Shopora_AI-Live_App-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Shopora AI Live" />
   </a>
 </p>
 

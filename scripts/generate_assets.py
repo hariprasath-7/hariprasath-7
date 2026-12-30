@@ -38,74 +38,102 @@ FONT_MONO = (
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
         "name": "dark",
-        "canvas": "#050507",
-        "card": "#0B0C11",
-        "card_alt": "#11131B",
-        "surface": "#151822",
-        "surface_hi": "#1B1F2C",
-        "border_top": "rgba(255,255,255,0.18)",
-        "border_mid": "rgba(255,255,255,0.08)",
-        "border_bot": "rgba(255,255,255,0.04)",
-        "border_flat": "#1E2230",
-        "ink": "#F8FAFC",
-        "ink_2": "#CBD5E1",
-        "ink_muted": "#94A3B8",
-        "ink_dim": "#64748B",
-        "accent_a": "#38BDF8",  # electric ice-blue
-        "accent_b": "#818CF8",  # soft iris
-        "accent_c": "#A78BFA",  # orchid violet
-        "accent_soft": "rgba(56,189,248,0.10)",
-        "accent_border": "rgba(129,140,248,0.32)",
-        "live": "#34D399",
-        "live_soft": "rgba(16,185,129,0.12)",
+        "canvas": "#060608",
+        "card": "#0D0C10",
+        "card_alt": "#141218",
+        "surface": "#1B1820",
+        "surface_hi": "#231F29",
+        "border_top": "rgba(245,208,138,0.24)",
+        "border_mid": "rgba(255,255,255,0.07)",
+        "border_bot": "rgba(184,131,46,0.09)",
+        "border_flat": "#242029",
+        "ink": "#FAF8F4",
+        "ink_2": "#E7E2D8",
+        "ink_muted": "#A8A29E",
+        "ink_dim": "#78716C",
+        "accent_a": "#FCE7B2",   # luminous champagne
+        "accent_b": "#E5B763",   # brushed gold
+        "accent_c": "#B8832E",   # burnished amber
+        "accent_soft": "rgba(229,183,99,0.11)",
+        "accent_border": "rgba(245,208,138,0.34)",
+        "cta_ink": "#0D0C10",
+        "live": "#34D399",       # emerald jade
+        "live_soft": "rgba(16,185,129,0.11)",
         "live_border": "rgba(52,211,153,0.34)",
-        "browser_bar": "#141722",
-        "star": "#FBBF24",
+        "jade": "#34D399",
+        "jade_soft": "rgba(52,211,153,0.12)",
+        "jade_border": "rgba(52,211,153,0.34)",
+        "sapphire": "#60A5FA",
+        "sapphire_soft": "rgba(96,165,250,0.12)",
+        "sapphire_border": "rgba(96,165,250,0.34)",
+        "amethyst": "#C084FC",
+        "amethyst_soft": "rgba(192,132,252,0.12)",
+        "amethyst_border": "rgba(192,132,252,0.34)",
+        "teal": "#2DD4BF",
+        "bronze": "#FDBA74",
+        "bronze_soft": "rgba(253,186,116,0.11)",
+        "bronze_border": "rgba(253,186,116,0.32)",
+        "browser_bar": "#17141C",
+        "star": "#F5D08A",
         "shadow_color": "#000000",
-        "shadow_op": "0.55",
-        "grid_dot": "#FFFFFF",
+        "shadow_op": "0.62",
+        "grid_dot": "#F5D08A",
         "grid_op": "0.06",
     },
     "light": {
         "name": "light",
-        "canvas": "#F6F7FA",
+        "canvas": "#FAF7F2",
         "card": "#FFFFFF",
-        "card_alt": "#F9FAFC",
-        "surface": "#F2F4F8",
-        "surface_hi": "#EBEEF4",
-        "border_top": "rgba(15,23,42,0.10)",
-        "border_mid": "rgba(15,23,42,0.07)",
-        "border_bot": "rgba(15,23,42,0.09)",
-        "border_flat": "#E4E7EC",
-        "ink": "#09090B",
-        "ink_2": "#334155",
-        "ink_muted": "#52525B",
-        "ink_dim": "#71717A",
-        "accent_a": "#0284C7",  # sapphire-ice
-        "accent_b": "#4F46E5",  # iris
-        "accent_c": "#7C3AED",  # violet
-        "accent_soft": "rgba(2,132,199,0.08)",
-        "accent_border": "rgba(79,70,229,0.22)",
-        "live": "#059669",
+        "card_alt": "#F7F3EC",
+        "surface": "#F1ECE3",
+        "surface_hi": "#EAE3D7",
+        "border_top": "rgba(138,93,22,0.18)",
+        "border_mid": "rgba(120,113,108,0.10)",
+        "border_bot": "rgba(184,131,46,0.14)",
+        "border_flat": "#E7E0D4",
+        "ink": "#141210",
+        "ink_2": "#3F3A34",
+        "ink_muted": "#57534E",
+        "ink_dim": "#78716C",
+        "accent_a": "#9E6E1E",   # deep brushed gold
+        "accent_b": "#C9953B",   # warm honey gold
+        "accent_c": "#7C5312",   # antique bronze
+        "accent_soft": "rgba(201,149,59,0.10)",
+        "accent_border": "rgba(158,110,30,0.26)",
+        "cta_ink": "#FFFFFF",
+        "live": "#047857",
         "live_soft": "rgba(5,150,105,0.09)",
-        "live_border": "rgba(5,150,105,0.26)",
-        "browser_bar": "#F1F3F7",
-        "star": "#D97706",
-        "shadow_color": "#0F172A",
-        "shadow_op": "0.06",
-        "grid_dot": "#0F172A",
-        "grid_op": "0.05",
+        "live_border": "rgba(5,150,105,0.28)",
+        "jade": "#059669",
+        "jade_soft": "rgba(5,150,105,0.09)",
+        "jade_border": "rgba(5,150,105,0.28)",
+        "sapphire": "#2563EB",
+        "sapphire_soft": "rgba(37,99,235,0.08)",
+        "sapphire_border": "rgba(37,99,235,0.25)",
+        "amethyst": "#7E22CE",
+        "amethyst_soft": "rgba(126,34,206,0.08)",
+        "amethyst_border": "rgba(126,34,206,0.24)",
+        "teal": "#0D9488",
+        "bronze": "#B45309",
+        "bronze_soft": "rgba(180,83,9,0.08)",
+        "bronze_border": "rgba(180,83,9,0.24)",
+        "browser_bar": "#F3EFE7",
+        "star": "#B8832E",
+        "shadow_color": "#5C4018",
+        "shadow_op": "0.07",
+        "grid_dot": "#8A5D16",
+        "grid_op": "0.06",
     },
 }
 
 LANG_COLORS: dict[str, str] = {
-    "Python": "#38BDF8",
-    "TypeScript": "#6366F1",
+    "Python": "#D4A14D",
+    "TypeScript": "#3B82F6",
     "JavaScript": "#F59E0B",
     "Jupyter Notebook": "#FB923C",
     "HTML": "#F43F5E",
-    "CSS": "#A78BFA",
-    "Other": "#64748B",
+    "CSS": "#A855F7",
+    "Other": "#78716C",
 }
 
 
@@ -656,14 +684,14 @@ def render_spotlight_bugdrop(t: dict[str, str], data: dict[str, Any], media: dic
 
   <g clip-path="url(#{uid}-clip)">
     <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card']}"/>
-    <ellipse cx="640" cy="170" rx="220" ry="150" fill="{t['accent_b']}" opacity="0.10" filter="url(#{uid}-glow)"/>
+    <ellipse cx="640" cy="170" rx="220" ry="150" fill="{t['jade']}" opacity="0.11" filter="url(#{uid}-glow)"/>
     <rect x="0" y="0" width="{w}" height="2" fill="url(#{uid}-beam)"/>
 
     <!-- Left copy -->
-    <text x="32" y="48" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">01  /  FLAGSHIP SUITE</text>
-    <rect x="200" y="34" width="98" height="21" rx="10.5" fill="{t['live_soft']}" stroke="{t['live_border']}" stroke-width="1"/>
-    {pulse_dot(213, 44.5, t['live'], 2.5)}
-    <text x="256" y="47.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{t['live']}">NPM + LIVE</text>
+    <text x="32" y="48" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['jade']}">01  /  FLAGSHIP SUITE</text>
+    <rect x="200" y="34" width="98" height="21" rx="10.5" fill="{t['jade_soft']}" stroke="{t['jade_border']}" stroke-width="1"/>
+    {pulse_dot(213, 44.5, t['jade'], 2.5)}
+    <text x="256" y="47.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{t['jade']}">NPM + LIVE</text>
 
     <text x="32" y="96" font-family="{FONT_SANS}" font-size="34" font-weight="800" letter-spacing="-0.035em" fill="{t['ink']}">BugDrop</text>
     <text x="32" y="118" font-family="{FONT_MONO}" font-size="11.2" fill="{t['accent_b']}">@bugdrop-js/react  ·  3-repo platform</text>
@@ -696,8 +724,8 @@ def render_spotlight_shopora(t: dict[str, str]) -> str:
       <rect x="0" y="26" width="112" height="240" fill="{t['card_alt']}"/>
       <line x1="112" y1="26" x2="112" y2="266" stroke="{t['border_flat']}" stroke-width="1"/>
       <text x="14" y="48" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="{t['ink']}">Shopora<tspan fill="{t['accent_a']}">.</tspan></text>
-      <rect x="12" y="60" width="88" height="22" rx="6" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="0.8"/>
-      <text x="22" y="74" font-family="{FONT_SANS}" font-size="9" font-weight="600" fill="{t['accent_a']}">AI Concierge</text>
+      <rect x="12" y="60" width="88" height="22" rx="6" fill="{t['sapphire_soft']}" stroke="{t['sapphire_border']}" stroke-width="0.8"/>
+      <text x="22" y="74" font-family="{FONT_SANS}" font-size="9" font-weight="600" fill="{t['sapphire']}">AI Concierge</text>
       <text x="22" y="98" font-family="{FONT_SANS}" font-size="8.8" fill="{t['ink_dim']}">Orders &amp; Cart</text>
       <text x="22" y="116" font-family="{FONT_SANS}" font-size="8.8" fill="{t['ink_dim']}">Saved Items</text>
       <text x="22" y="134" font-family="{FONT_SANS}" font-size="8.8" fill="{t['ink_dim']}">Embeddings</text>
@@ -775,12 +803,12 @@ def render_spotlight_shopora(t: dict[str, str]) -> str:
 
   <g clip-path="url(#{uid}-clip)">
     <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card']}"/>
-    <ellipse cx="220" cy="150" rx="220" ry="150" fill="{t['accent_a']}" opacity="0.09" filter="url(#{uid}-glow)"/>
+    <ellipse cx="220" cy="150" rx="220" ry="150" fill="{t['sapphire']}" opacity="0.11" filter="url(#{uid}-glow)"/>
 
     {browser}
 
     <!-- Right editorial -->
-    <text x="502" y="48" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">02  /  AGENTIC COMMERCE</text>
+    <text x="502" y="48" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['sapphire']}">02  /  AGENTIC COMMERCE</text>
     <text x="502" y="92" font-family="{FONT_SANS}" font-size="32" font-weight="800" letter-spacing="-0.035em" fill="{t['ink']}">Shopora AI</text>
     <text x="502" y="114" font-family="{FONT_MONO}" font-size="10.8" fill="{t['accent_b']}">Hybrid RAG  ·  Argon2 + rotating JWT</text>
 
@@ -809,7 +837,7 @@ def render_showcase_jarvis(t: dict[str, str]) -> str:
 
   <g clip-path="url(#{uid}-clip)">
     <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card']}"/>
-    <ellipse cx="211" cy="95" rx="170" ry="90" fill="{t['accent_c']}" opacity="0.10" filter="url(#{uid}-glow)"/>
+    <ellipse cx="211" cy="95" rx="170" ry="90" fill="{t['amethyst']}" opacity="0.11" filter="url(#{uid}-glow)"/>
 
     <!-- Stylized desktop chat + tool-trace mockup -->
     <rect x="20" y="18" width="382" height="176" rx="12" fill="{t['card_alt']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
@@ -825,8 +853,8 @@ def render_showcase_jarvis(t: dict[str, str]) -> str:
     <text x="134" y="70.5" font-family="{FONT_SANS}" font-size="9.4" fill="{t['ink']}">&quot;What&apos;s on my DAYMARK schedule today?&quot;</text>
 
     <!-- Tool trace -->
-    <rect x="34" y="90" width="252" height="20" rx="6" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="0.8"/>
-    <text x="44" y="103" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" fill="{t['accent_a']}">&gt; daymark_list_tasks(today)  ·  3 found</text>
+    <rect x="34" y="90" width="252" height="20" rx="6" fill="{t['amethyst_soft']}" stroke="{t['amethyst_border']}" stroke-width="0.8"/>
+    <text x="44" y="103" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" fill="{t['amethyst']}">&gt; daymark_list_tasks(today)  ·  3 found</text>
 
     <!-- Agent response -->
     <rect x="34" y="118" width="354" height="62" rx="9" fill="{t['card']}" stroke="{t['border_flat']}" stroke-width="0.8"/>
@@ -838,7 +866,7 @@ def render_showcase_jarvis(t: dict[str, str]) -> str:
     </rect>
 
     <!-- Editorial bottom -->
-    <text x="24" y="220" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.11em" fill="{t['accent_b']}">03  /  LOCAL-FIRST AI</text>
+    <text x="24" y="220" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.11em" fill="{t['amethyst']}">03  /  LOCAL-FIRST AI</text>
     <text x="24" y="250" font-family="{FONT_SANS}" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="{t['ink']}">JARVIS + DAYMARK</text>
     <text x="24" y="272" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">Ollama streaming agent with Argon2id/CSRF security</text>
     <text x="24" y="288" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">&amp; encrypted read-only link to your productivity tracker.</text>
@@ -871,9 +899,9 @@ def render_showcase_waste(t: dict[str, str], data: dict[str, Any], media: dict[s
     <clipPath id="{uid}-clip"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20"/></clipPath>
     <clipPath id="{uid}-img"><rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" rx="12"/></clipPath>
     <linearGradient id="{uid}-scan" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="80%" stop-color="#38BDF8" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#2DD4BF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F5D08A" stop-opacity="0.95"/>
     </linearGradient>
   </defs>
 
@@ -882,9 +910,9 @@ def render_showcase_waste(t: dict[str, str], data: dict[str, Any], media: dict[s
     <g clip-path="url(#{uid}-img)">
       <image href="{media['waste']}" x="{ix}" y="{iy}" width="{iw}" height="{ih}" preserveAspectRatio="xMidYMid slice"/>
       <rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" fill="#050507" opacity="0.16"/>
-      {bbox(90, 44, 54, 114, "GLASS 0.98", "#38BDF8")}
-      {bbox(182, 78, 56, 82, "METAL 0.96", "#34D399")}
-      {bbox(272, 66, 70, 96, "PAPER 0.97", "#A78BFA")}
+      {bbox(90, 44, 54, 114, "GLASS 0.98", "#2DD4BF")}
+      {bbox(182, 78, 56, 82, "METAL 0.96", "#F5D08A")}
+      {bbox(272, 66, 70, 96, "PAPER 0.97", "#FB923C")}
 
       <!-- Animated laser scan beam -->
       <rect x="{ix}" y="{iy}" width="{iw}" height="28" fill="url(#{uid}-scan)">
@@ -894,7 +922,7 @@ def render_showcase_waste(t: dict[str, str], data: dict[str, Any], media: dict[s
     <rect x="{ix+0.5}" y="{iy+0.5}" width="{iw-1}" height="{ih-1}" rx="12" fill="none" stroke="url(#{uid}-rim)" stroke-width="1"/>
 
     <!-- Editorial bottom -->
-    <text x="24" y="220" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.11em" fill="{t['accent_a']}">04  /  COMPUTER VISION  ·  PINNED</text>
+    <text x="24" y="220" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.11em" fill="{t['teal']}">04  /  COMPUTER VISION  ·  PINNED</text>
     <text x="24" y="250" font-family="{FONT_SANS}" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="{t['ink']}">Waste-to-Resource</text>
     <text x="24" y="272" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">EfficientNet CNN classification &amp; reuse advisor</text>
     <text x="24" y="288" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">built with TensorFlow, OpenCV &amp; Flask for sustainability.</text>
@@ -941,19 +969,19 @@ def render_edtech_gallery(t: dict[str, str], media: dict[str, str]) -> str:
   <defs>{common_defs(uid, t)}</defs>
 
   <rect x="0.5" y="0.5" width="422" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
-  <text x="22" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['live']}">LIVE EDTECH  ·  SSLC 2027</text>
+  <text x="22" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['bronze']}">LIVE EDTECH  ·  SSLC 2027</text>
   <text x="402" y="29" text-anchor="end" font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="{t['ink']}">Magizh English</text>
   {magizh_browser}
   <text x="22" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">React + Vite + FastAPI + Neon PostgreSQL</text>
-  <text x="402" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['accent_a']}">Live →</text>
+  <text x="402" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['bronze']}">Live →</text>
   <text x="22" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Free exam-prep companion for Tamil Nadu Class 10 students</text>
 
   <rect x="437.5" y="0.5" width="422" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
-  <text x="458" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['accent_a']}">FULL-STACK LMS  ·  CLASS 12</text>
+  <text x="458" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['bronze']}">FULL-STACK LMS  ·  CLASS 12</text>
   <text x="838" y="29" text-anchor="end" font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="{t['ink']}">Padikkalam 12</text>
   {pad_browser}
   <text x="458" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">Modular Monolith · AI Quiz Generation · CMS</text>
-  <text x="838" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['accent_a']}">Repo →</text>
+  <text x="838" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['bronze']}">Repo →</text>
   <text x="458" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Bilingual English + Tamil lessons with RBAC &amp; worker jobs</text>
 </svg>
 """
@@ -1036,7 +1064,7 @@ def render_footer(t: dict[str, str], data: dict[str, Any]) -> str:
     <text x="88" y="72" font-family="{FONT_SANS}" font-size="12.6" fill="{t['ink_muted']}">Open to full-time AI, GenAI &amp; Full-Stack Engineering roles — Remote &amp; India.</text>
 
     <rect x="{w-170}" y="42" width="134" height="32" rx="16" fill="url(#{uid}-acc)"/>
-    <text x="{w-103}" y="62" text-anchor="middle" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="#FFFFFF">Say hello →</text>
+    <text x="{w-103}" y="62" text-anchor="middle" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="{t['cta_ink']}">Say hello →</text>
 
     <line x1="36" y1="104" x2="{w-36}" y2="104" stroke="{t['border_flat']}" stroke-width="1"/>
     <text x="36" y="131" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_dim']}">hariprasathai07@gmail.com   ·   linkedin.com/in/hariprasath-ai</text>

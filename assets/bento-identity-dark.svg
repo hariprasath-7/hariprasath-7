@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="286" viewBox="0 0 860 286" role="img" aria-label="Experience and Education">
   <defs>
     <linearGradient id="id-dark-acc" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="52%" stop-color="#818CF8"/>
-      <stop offset="100%" stop-color="#A78BFA"/>
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="52%" stop-color="#E5B763"/>
+      <stop offset="100%" stop-color="#B8832E"/>
     </linearGradient>
     <linearGradient id="id-dark-rim" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="rgba(255,255,255,0.18)"/>
-      <stop offset="45%" stop-color="rgba(255,255,255,0.08)"/>
-      <stop offset="100%" stop-color="rgba(255,255,255,0.04)"/>
+      <stop offset="0%" stop-color="rgba(245,208,138,0.24)"/>
+      <stop offset="45%" stop-color="rgba(255,255,255,0.07)"/>
+      <stop offset="100%" stop-color="rgba(184,131,46,0.09)"/>
     </linearGradient>
     <linearGradient id="id-dark-beam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FCE7B2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FCE7B2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B8832E" stop-opacity="0"/>
       <animate attributeName="x1" values="-100%;120%" dur="6.5s" repeatCount="indefinite"/>
       <animate attributeName="x2" values="0%;220%" dur="6.5s" repeatCount="indefinite"/>
     </linearGradient>
     <linearGradient id="id-dark-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="45%" stop-color="#818CF8"/>
-      <stop offset="70%" stop-color="#A78BFA"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="45%" stop-color="#E5B763"/>
+      <stop offset="70%" stop-color="#B8832E"/>
+      <stop offset="100%" stop-color="#FCE7B2"/>
       <animate attributeName="x1" values="-60%;40%;-60%" dur="9s" repeatCount="indefinite"/>
       <animate attributeName="x2" values="80%;180%;80%" dur="9s" repeatCount="indefinite"/>
     </linearGradient>
@@ -32,61 +32,61 @@
       <feGaussianBlur stdDeviation="6"/>
     </filter>
     <filter id="id-dark-shadow" x="-6%" y="-6%" width="112%" height="118%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.55"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.62"/>
     </filter></defs>
 
   <!-- Left: Experience -->
   <g filter="url(#id-dark-shadow)">
-    <rect x="0.5" y="0.5" width="491" height="285" rx="18" fill="#0B0C11" stroke="url(#id-dark-rim)" stroke-width="1"/>
+    <rect x="0.5" y="0.5" width="491" height="285" rx="18" fill="#0D0C10" stroke="url(#id-dark-rim)" stroke-width="1"/>
   </g>
-  <ellipse cx="140" cy="40" rx="140" ry="60" fill="#818CF8" opacity="0.06" filter="url(#id-dark-glow)"/>
+  <ellipse cx="140" cy="40" rx="140" ry="60" fill="#E5B763" opacity="0.06" filter="url(#id-dark-glow)"/>
 
-  <text x="28" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="#38BDF8">EXPERIENCE</text>
-  <rect x="378" y="19" width="88" height="22" rx="11" fill="rgba(16,185,129,0.12)" stroke="rgba(52,211,153,0.34)" stroke-width="1"/>
+  <text x="28" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="#FCE7B2">EXPERIENCE</text>
+  <rect x="378" y="19" width="88" height="22" rx="11" fill="rgba(16,185,129,0.11)" stroke="rgba(52,211,153,0.34)" stroke-width="1"/>
   <circle cx="391" cy="30" r="2.8" fill="#34D399" opacity="0.5"><animate attributeName="r" values="2.8;6.7;2.8" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.55;0;0.55" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="391" cy="30" r="2.8" fill="#34D399"/>
   <text x="430" y="33.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" font-weight="600" fill="#34D399">ACTIVE</text>
 
-  <text x="28" y="70" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.025em" fill="#F8FAFC">Magizh Technologies</text>
+  <text x="28" y="70" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.025em" fill="#FAF8F4">Magizh Technologies</text>
   <text x="28" y="92" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="url(#id-dark-acc)">AI &amp; Python Backend Developer Intern</text>
-  <text x="28" y="111" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#64748B">Dec 2025 – Present  ·  Coimbatore, Tamil Nadu</text>
+  <text x="28" y="111" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#78716C">Dec 2025 – Present  ·  Coimbatore, Tamil Nadu</text>
 
   <!-- Vertical timeline rail -->
-  <line x1="34" y1="138" x2="34" y2="246" stroke="#1E2230" stroke-width="1.5"/>
+  <line x1="34" y1="138" x2="34" y2="246" stroke="#242029" stroke-width="1.5"/>
 
-  <circle cx="34" cy="144" r="4" fill="#38BDF8"/>
-  <text x="50" y="147" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">Built a <tspan font-weight="600" fill="#F8FAFC">tool-calling AI chatbot</tspan> in fitness-coach analyzing</text>
-  <text x="50" y="164" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">meal &amp; workout photos/videos for personalized activity logs.</text>
+  <circle cx="34" cy="144" r="4" fill="#FCE7B2"/>
+  <text x="50" y="147" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#E7E2D8">Built a <tspan font-weight="600" fill="#FAF8F4">tool-calling AI chatbot</tspan> in fitness-coach analyzing</text>
+  <text x="50" y="164" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#A8A29E">meal &amp; workout photos/videos for personalized activity logs.</text>
 
-  <circle cx="34" cy="193" r="4" fill="#818CF8"/>
-  <text x="50" y="196" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">Shipped full-stack features &amp; fixed <tspan font-weight="600" fill="#F8FAFC">5+ integration bugs</tspan> on</text>
-  <text x="50" y="213" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">Xamprepp: study modals, LaTeX auto-fix &amp; speech-synthesis.</text>
+  <circle cx="34" cy="193" r="4" fill="#E5B763"/>
+  <text x="50" y="196" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#E7E2D8">Shipped full-stack features &amp; fixed <tspan font-weight="600" fill="#FAF8F4">5+ integration bugs</tspan> on</text>
+  <text x="50" y="213" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#A8A29E">Xamprepp: study modals, LaTeX auto-fix &amp; speech-synthesis.</text>
 
-  <circle cx="34" cy="242" r="4" fill="#A78BFA"/>
-  <text x="50" y="245" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">Containerized <tspan font-weight="600" fill="#F8FAFC">FastAPI microservices</tspan> with Docker for</text>
-  <text x="50" y="262" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">scalable REST delivery and clean Git/PR engineering workflows.</text>
+  <circle cx="34" cy="242" r="4" fill="#B8832E"/>
+  <text x="50" y="245" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#E7E2D8">Containerized <tspan font-weight="600" fill="#FAF8F4">FastAPI microservices</tspan> with Docker for</text>
+  <text x="50" y="262" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#A8A29E">scalable REST delivery and clean Git/PR engineering workflows.</text>
 
   <!-- Right stacked education bento -->
   <g transform="translate(508, 0)">
     <!-- IIT Madras -->
     <g filter="url(#id-dark-shadow)">
-      <rect x="0.5" y="0.5" width="351" height="150" rx="18" fill="#0B0C11" stroke="url(#id-dark-rim)" stroke-width="1"/>
+      <rect x="0.5" y="0.5" width="351" height="150" rx="18" fill="#0D0C10" stroke="url(#id-dark-rim)" stroke-width="1"/>
     </g>
     <rect x="1" y="26" width="3.5" height="98" rx="1.75" fill="url(#id-dark-acc)"/>
-    <text x="26" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="#38BDF8">EDUCATION  ·  01</text>
-    <text x="26" y="68" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.025em" fill="#F8FAFC">IIT Madras</text>
-    <text x="26" y="90" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#CBD5E1">B.S. in Data Science &amp; Applications</text>
-    <rect x="26" y="106" width="82" height="22" rx="11" fill="rgba(56,189,248,0.10)" stroke="rgba(129,140,248,0.32)" stroke-width="1"/>
-    <text x="67" y="120.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="600" fill="#38BDF8">PURSUING</text>
+    <text x="26" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="#FCE7B2">EDUCATION  ·  01</text>
+    <text x="26" y="68" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.025em" fill="#FAF8F4">IIT Madras</text>
+    <text x="26" y="90" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#E7E2D8">B.S. in Data Science &amp; Applications</text>
+    <rect x="26" y="106" width="82" height="22" rx="11" fill="rgba(229,183,99,0.11)" stroke="rgba(245,208,138,0.34)" stroke-width="1"/>
+    <text x="67" y="120.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="600" fill="#FCE7B2">PURSUING</text>
 
     <!-- CMS College -->
     <g transform="translate(0, 166)">
       <g filter="url(#id-dark-shadow)">
-        <rect x="0.5" y="0.5" width="351" height="119" rx="18" fill="#0B0C11" stroke="url(#id-dark-rim)" stroke-width="1"/>
+        <rect x="0.5" y="0.5" width="351" height="119" rx="18" fill="#0D0C10" stroke="url(#id-dark-rim)" stroke-width="1"/>
       </g>
-      <text x="26" y="32" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="#64748B">EDUCATION  ·  02</text>
-      <text x="26" y="62" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="-0.02em" fill="#F8FAFC">CMS College of Science &amp; Commerce</text>
-      <text x="26" y="82" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">B.Sc. in Information Technology</text>
-      <text x="26" y="102" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#64748B">2023 – 2026  ·  Coimbatore</text>
+      <text x="26" y="32" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="#78716C">EDUCATION  ·  02</text>
+      <text x="26" y="62" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="-0.02em" fill="#FAF8F4">CMS College of Science &amp; Commerce</text>
+      <text x="26" y="82" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#E7E2D8">B.Sc. in Information Technology</text>
+      <text x="26" y="102" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#78716C">2023 – 2026  ·  Coimbatore</text>
     </g>
   </g>
 </svg>
