@@ -372,7 +372,7 @@ def chip(x: float, y: float, label: str, t: dict[str, str], *, h: float = 22, si
 
 
 def render_hero(t: dict[str, str], data: dict[str, Any], media: dict[str, str]) -> str:
-    w, h = 860, 396
+    w, h = 860, 314
     uid = f"hero-{t['name']}"
     art_uri = media["hero_dark"] if t["name"] == "dark" else media["hero_light"]
     bg_fade = t["canvas"]
@@ -404,60 +404,47 @@ def render_hero(t: dict[str, str], data: dict[str, Any], media: dict[str, str]) 
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-dots)"/>
 
     <!-- Ambient drifting aurora orbs -->
-    <ellipse cx="260" cy="120" rx="220" ry="110" fill="{t['accent_b']}" opacity="0.10" filter="url(#{uid}-glow)">
+    <ellipse cx="260" cy="110" rx="220" ry="100" fill="{t['accent_b']}" opacity="0.10" filter="url(#{uid}-glow)">
       <animate attributeName="cx" values="230;310;230" dur="16s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="100;150;100" dur="13s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="90;135;90" dur="13s" repeatCount="indefinite"/>
     </ellipse>
-    <ellipse cx="690" cy="220" rx="190" ry="140" fill="{t['accent_a']}" opacity="0.12" filter="url(#{uid}-glow)">
+    <ellipse cx="690" cy="175" rx="180" ry="120" fill="{t['accent_a']}" opacity="0.12" filter="url(#{uid}-glow)">
       <animate attributeName="cx" values="670;720;670" dur="18s" repeatCount="indefinite"/>
     </ellipse>
 
     <!-- Bespoke 3D sculpture art seamlessly feathered into canvas -->
-    <g transform="translate(476, 36)">
-      <image href="{art_uri}" x="0" y="0" width="386" height="364" preserveAspectRatio="xMidYMid slice"/>
-      <rect x="0" y="0" width="165" height="364" fill="url(#{uid}-fade-l)"/>
-      <rect x="0" y="0" width="386" height="364" fill="url(#{uid}-fade-tb)"/>
+    <g transform="translate(508, 30)">
+      <image href="{art_uri}" x="0" y="0" width="352" height="284" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="0" width="150" height="284" fill="url(#{uid}-fade-l)"/>
+      <rect x="0" y="0" width="352" height="284" fill="url(#{uid}-fade-tb)"/>
     </g>
 
     <!-- Animated top specular beam -->
     <rect x="0" y="0" width="{w}" height="2" fill="url(#{uid}-beam)"/>
 
     <!-- Top header row: Monogram + Identity + Live status -->
-    {hp_monogram(40, 32, 34, t, uid)}
-    <text x="86" y="47" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="0.1em" fill="{t['ink']}">HARI PRASATH</text>
-    <text x="86" y="61" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.06em" fill="{t['ink_dim']}">github.com/hariprasath-7</text>
+    {hp_monogram(40, 28, 34, t, uid)}
+    <text x="86" y="43" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="0.1em" fill="{t['ink']}">HARI PRASATH</text>
+    <text x="86" y="57" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.06em" fill="{t['ink_dim']}">github.com/hariprasath-7</text>
 
-    <rect x="{w - 38 - badge_w}" y="34" width="{badge_w}" height="26" rx="13" fill="{'#071E18' if t['name']=='dark' else '#ECFDF5'}" stroke="{t['live_border']}" stroke-width="1"/>
-    {pulse_dot(w - 38 - badge_w + 15, 47, t['live'], 3.2)}
-    <text x="{w - 38 - badge_w + 26}" y="50.5" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.05em" fill="{t['live']}">{esc(badge_label)}</text>
+    <rect x="{w - 38 - badge_w}" y="30" width="{badge_w}" height="26" rx="13" fill="{'#071E18' if t['name']=='dark' else '#ECFDF5'}" stroke="{t['live_border']}" stroke-width="1"/>
+    {pulse_dot(w - 38 - badge_w + 15, 43, t['live'], 3.2)}
+    <text x="{w - 38 - badge_w + 26}" y="46.5" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.05em" fill="{t['live']}">{esc(badge_label)}</text>
 
     <!-- Eyebrow -->
-    <text x="42" y="128" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="0.14em" fill="{t['accent_a']}">KEYNOTE PORTFOLIO  ·  2026</text>
+    <text x="42" y="106" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.14em" fill="{t['accent_a']}">ENGINEERING DOSSIER  ·  2026</text>
 
-    <!-- Oversized Apple Keynote display typography -->
-    <text x="40" y="185" font-family="{FONT_SANS}" font-size="52" font-weight="800" letter-spacing="-0.04em" fill="{t['ink']}">Hari Prasath S</text>
-    <text x="42" y="220" font-family="{FONT_SANS}" font-size="22" font-weight="600" letter-spacing="-0.015em" fill="url(#{uid}-shimmer)">AI &amp; Full-Stack Engineer</text>
+    <!-- Oversized display typography -->
+    <text x="40" y="160" font-family="{FONT_SANS}" font-size="50" font-weight="800" letter-spacing="-0.04em" fill="{t['ink']}">Hari Prasath S</text>
+    <text x="42" y="192" font-family="{FONT_SANS}" font-size="21" font-weight="600" letter-spacing="-0.015em" fill="url(#{uid}-shimmer)">AI &amp; Full-Stack Engineer</text>
 
     <!-- Value proposition -->
-    <text x="42" y="256" font-family="{FONT_SANS}" font-size="13.8" fill="{t['ink_2']}">Architecting production LLM systems, hybrid RAG pipelines,</text>
-    <text x="42" y="276" font-family="{FONT_SANS}" font-size="13.8" fill="{t['ink_2']}">and containerized FastAPI microservices with React &amp; TypeScript.</text>
+    <text x="42" y="226" font-family="{FONT_SANS}" font-size="13.5" fill="{t['ink_2']}">Architecting production LLM systems, hybrid RAG pipelines,</text>
+    <text x="42" y="245" font-family="{FONT_SANS}" font-size="13.5" fill="{t['ink_2']}">and containerized FastAPI microservices with React &amp; TypeScript.</text>
 
-    <!-- Floating frosted telemetry strip -->
-    <rect x="40" y="302" width="460" height="58" rx="14" fill="{t['card']}" opacity="0.88" stroke="url(#{uid}-rim)" stroke-width="1"/>
-    <text x="60" y="325" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{t['ink_dim']}">REPOS</text>
-    <text x="60" y="346" font-family="{FONT_SANS}" font-size="17" font-weight="700" fill="{t['ink']}">{data['public_repos']}</text>
-
-    <line x1="126" y1="316" x2="126" y2="346" stroke="{t['border_flat']}" stroke-width="1"/>
-    <text x="142" y="325" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{t['ink_dim']}">LIVE APPS</text>
-    <text x="142" y="346" font-family="{FONT_SANS}" font-size="17" font-weight="700" fill="{t['accent_a']}">{data['live_deployments']}</text>
-
-    <line x1="224" y1="316" x2="224" y2="346" stroke="{t['border_flat']}" stroke-width="1"/>
-    <text x="240" y="325" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{t['ink_dim']}">LOCATION</text>
-    <text x="240" y="345" font-family="{FONT_SANS}" font-size="12.8" font-weight="600" fill="{t['ink']}">Coimbatore, IN</text>
-
-    <line x1="354" y1="316" x2="354" y2="346" stroke="{t['border_flat']}" stroke-width="1"/>
-    <text x="370" y="325" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{t['ink_dim']}">EDUCATION</text>
-    <text x="370" y="345" font-family="{FONT_SANS}" font-size="12.8" font-weight="600" fill="{t['ink']}">IIT Madras (B.S.)</text>
+    <!-- Single crisp metadata line (no duplicate stats!) -->
+    <line x1="42" y1="266" x2="500" y2="266" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="42" y="288" font-family="{FONT_MONO}" font-size="10.2" font-weight="500" fill="{t['ink_muted']}">Coimbatore, India   ·   B.S. Data Science, IIT Madras   ·   Intern @ Magizh Tech</text>
   </g>
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.2"/>
 </svg>
@@ -703,9 +690,9 @@ def render_spotlight_bugdrop(t: dict[str, str], data: dict[str, Any], media: dic
     {"".join(tags_svg)}
 
     <line x1="32" y1="268" x2="356" y2="268" stroke="{t['border_flat']}" stroke-width="1"/>
-    <text x="32" y="294" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t['star']}">★ {stars}</text>
-    <text x="80" y="294" font-family="{FONT_MONO}" font-size="10.2" fill="{t['ink_dim']}">Vercel + npm registry</text>
-    <text x="356" y="294" text-anchor="end" font-family="{FONT_SANS}" font-size="11.8" font-weight="600" fill="{t['accent_a']}">Explore suite →</text>
+    <text x="32" y="294" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{t['star']}">★ {stars}</text>
+    <text x="72" y="294" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_dim']}">125 files · 79 TS/JS · 9 tests · 2 SQL</text>
+    <text x="356" y="294" text-anchor="end" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['jade']}">Suite →</text>
 
     {browser}
   </g>
@@ -819,7 +806,8 @@ def render_spotlight_shopora(t: dict[str, str]) -> str:
     {pipe_svg}
     {"".join(tags_svg)}
 
-    <text x="824" y="294" text-anchor="end" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="{t['accent_a']}">View repository →</text>
+    <text x="502" y="294" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_dim']}">68 files · 33 Py · 8 tests · hybrid RAG</text>
+    <text x="824" y="294" text-anchor="end" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['sapphire']}">View repo →</text>
   </g>
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
 </svg>
@@ -872,8 +860,8 @@ def render_showcase_jarvis(t: dict[str, str]) -> str:
     <text x="24" y="288" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">&amp; encrypted read-only link to your productivity tracker.</text>
 
     <line x1="24" y1="302" x2="398" y2="302" stroke="{t['border_flat']}" stroke-width="1"/>
-    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.2" fill="{t['ink_dim']}">Python · FastAPI · PostgreSQL · TS</text>
-    <text x="398" y="319" text-anchor="end" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{t['accent_a']}">2 repos →</text>
+    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.1" fill="{t['ink_dim']}">309 files · 104 Py / 107 TS · 58 tests</text>
+    <text x="398" y="319" text-anchor="end" font-family="{FONT_SANS}" font-size="10.6" font-weight="600" fill="{t['amethyst']}">2 repos →</text>
   </g>
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
 </svg>
@@ -928,8 +916,8 @@ def render_showcase_waste(t: dict[str, str], data: dict[str, Any], media: dict[s
     <text x="24" y="288" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">built with TensorFlow, OpenCV &amp; Flask for sustainability.</text>
 
     <line x1="24" y1="302" x2="398" y2="302" stroke="{t['border_flat']}" stroke-width="1"/>
-    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.2" fill="{t['star']}">★ {stars}  <tspan fill="{t['ink_dim']}">·  EfficientNet · OpenCV · Flask</tspan></text>
-    <text x="398" y="319" text-anchor="end" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{t['accent_a']}">Repo →</text>
+    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.1" fill="{t['star']}">★ {stars}  <tspan fill="{t['ink_dim']}">·  15 files · EfficientNet · OpenCV</tspan></text>
+    <text x="398" y="319" text-anchor="end" font-family="{FONT_SANS}" font-size="10.6" font-weight="600" fill="{t['teal']}">Repo →</text>
   </g>
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
 </svg>
@@ -972,17 +960,17 @@ def render_edtech_gallery(t: dict[str, str], media: dict[str, str]) -> str:
   <text x="22" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['bronze']}">LIVE EDTECH  ·  SSLC 2027</text>
   <text x="402" y="29" text-anchor="end" font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="{t['ink']}">Magizh English</text>
   {magizh_browser}
-  <text x="22" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">React + Vite + FastAPI + Neon PostgreSQL</text>
+  <text x="22" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">76 files · 43 TS/JS + 8 Py · Neon PostgreSQL</text>
   <text x="402" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['bronze']}">Live →</text>
-  <text x="22" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Free exam-prep companion for Tamil Nadu Class 10 students</text>
+  <text x="22" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Free SSLC Class 10 exam-prep platform (React + FastAPI)</text>
 
   <rect x="437.5" y="0.5" width="422" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
   <text x="458" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['bronze']}">FULL-STACK LMS  ·  CLASS 12</text>
   <text x="838" y="29" text-anchor="end" font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="{t['ink']}">Padikkalam 12</text>
   {pad_browser}
-  <text x="458" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">Modular Monolith · AI Quiz Generation · CMS</text>
+  <text x="458" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">137 Py / 121 TS source · 60 tests · 3 SQL</text>
   <text x="838" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['bronze']}">Repo →</text>
-  <text x="458" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Bilingual English + Tamil lessons with RBAC &amp; worker jobs</text>
+  <text x="458" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Modular monolith LMS · AI question gen · RBAC &amp; CMS</text>
 </svg>
 """
 
@@ -1215,12 +1203,9 @@ def main() -> None:
         write_svg(f"gallery-edtech-{name}.svg", render_edtech_gallery(theme, media))
         write_svg(f"stack-{name}.svg", render_stack(theme))
         write_svg(f"footer-{name}.svg", render_footer(theme, data))
-        write_svg(f"typing-{name}.svg", render_typing(theme))
-        write_svg(f"journey-{name}.svg", render_journey(theme))
-        write_svg(f"quote-{name}.svg", render_quote(theme))
 
     print(
-        f"[ok] Generated 26 v3 Keynote SVGs "
+        f"[ok] Generated 20 v4 Engineering Dossier SVGs "
         f"(repos={data['public_repos']}, stars={data['total_stars']}, live={data['live_deployments']})"
     )
 
