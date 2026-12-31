@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- KEYNOTE HERO -->
+<!-- HERO — ENGINEERING DOSSIER -->
 <a href="https://www.linkedin.com/in/hariprasath-ai/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
@@ -9,27 +9,13 @@
   </picture>
 </a>
 
-<br />
-
-<!-- ANIMATED CYCLING ROLE TAGLINE (LOCAL SVG — ZERO 3RD-PARTY DOWNTIME) -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/typing-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/typing-light.svg" />
-  <img alt="AI & Full-Stack Engineer — Architecting LangGraph & Hybrid RAG Systems" src="./assets/typing-light.svg" width="860" />
-</picture>
-
-<br />
-
-<!-- CTA + LIVE PROFILE VIEWS STRIP -->
+<!-- QUICK-JUMP NAV & ACTION BAR -->
 <p align="center">
-  <a href="https://github.com/hariprasath-7">
-    <img src="https://komarev.com/ghpvc/?username=hariprasath-7&style=for-the-badge&color=B8832E&label=PROFILE+VIEWS" alt="Profile Views" />
-  </a>&nbsp;
   <a href="https://www.linkedin.com/in/hariprasath-ai/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-141210?style=for-the-badge&logo=linkedin&logoColor=F5D08A" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-B8832E?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>&nbsp;
   <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact-141210?style=for-the-badge&logo=gmail&logoColor=F5D08A" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-Gmail-141210?style=for-the-badge&logo=gmail&logoColor=F5D08A" alt="Email via Gmail" />
   </a>&nbsp;
   <a href="https://bugdrop-dashboard.vercel.app">
     <img src="https://img.shields.io/badge/BugDrop-Live_Suite-059669?style=for-the-badge&logo=vercel&logoColor=white" alt="BugDrop Live" />
@@ -39,55 +25,23 @@
   </a>
 </p>
 
+<p align="center">
+  <sub>
+    <a href="#selected-work"><strong>Work</strong></a> &nbsp;·&nbsp;
+    <a href="#experience--education"><strong>Experience</strong></a> &nbsp;·&nbsp;
+    <a href="#technical-stack"><strong>Stack</strong></a> &nbsp;·&nbsp;
+    <a href="#live-telemetry"><strong>Telemetry</strong></a> &nbsp;·&nbsp;
+    <a href="#connect"><strong>Connect</strong></a>
+  </sub>
+</p>
+
 <br />
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- CHAPTER 01: ABOUT & JOURNEY                 -->
+<!-- 01. SELECTED PRODUCTION WORK                -->
 <!-- ═══════════════════════════════════════════ -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-01-journey-dark.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-01-journey-light.gif" />
-  <img src="./assets/chapter-01-journey-dark.gif" alt="Chapter 01 — About and Journey" width="860" />
-</picture>
+<a id="selected-work"></a>
 
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-identity-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-identity-light.svg" />
-  <img alt="Experience at Magizh Technologies and Education at IIT Madras and CMS College" src="./assets/bento-identity-light.svg" width="860" />
-</picture>
-
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/journey-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/journey-light.svg" />
-  <img alt="Engineering Journey Timeline" src="./assets/journey-light.svg" width="860" />
-</picture>
-
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/build-loop-dark.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/build-loop-light.gif" />
-  <img src="./assets/build-loop-dark.gif" alt="Engineering Build Loop: Idea, Architect, Build, Evaluate, Ship, Iterate" width="860" />
-</picture>
-
-<br /><br />
-
-<!-- ═══════════════════════════════════════════ -->
-<!-- CHAPTER 02: FEATURED WORK                   -->
-<!-- ═══════════════════════════════════════════ -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-02-projects-dark.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-02-projects-light.gif" />
-  <img src="./assets/chapter-02-projects-dark.gif" alt="Chapter 02 — Featured Work" width="860" />
-</picture>
-
-<br />
-
-<!-- SPOTLIGHT 01 — BUGDROP (FULL-WIDTH) -->
 <a href="https://github.com/hariprasath-7/bugdrop">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/spotlight-bugdrop-dark.svg" />
@@ -104,9 +58,6 @@
   </sub>
 </p>
 
-<br />
-
-<!-- SPOTLIGHT 02 — SHOPORA AI (ASYMMETRIC SPLIT) -->
 <a href="https://github.com/hariprasath-7/shopora-ai">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/spotlight-shopora-dark.svg" />
@@ -122,9 +73,6 @@
   </sub>
 </p>
 
-<br />
-
-<!-- SHOWCASE 03 & 04 — JARVIS + DAYMARK  |  WASTE-TO-RESOURCE ML -->
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
@@ -158,13 +106,10 @@
   </tr>
 </table>
 
-<br />
-
-<!-- LIVE EDTECH GALLERY STRIP -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/gallery-edtech-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/gallery-edtech-light.svg" />
-  <img alt="Live Shipped EdTech Apps: Magizh English and Padikkalam 12" src="./assets/gallery-edtech-light.svg" width="860" />
+  <img alt="Shipped EdTech Systems: Magizh English and Padikkalam 12" src="./assets/gallery-edtech-light.svg" width="860" />
 </picture>
 <p align="center">
   <sub>
@@ -173,41 +118,39 @@
     &nbsp;&nbsp;|&nbsp;&nbsp;
     <a href="https://github.com/hariprasath-7/12-english-webapp"><strong>Padikkalam 12 (Source)</strong></a> ·
     <a href="https://github.com/hariprasath-7/skillflow-lms">SkillFlow LMS</a>
+    <br />
+    <strong>Labs:</strong>
+    <a href="https://github.com/hariprasath-7/multimodal-blood-report-analyzer-">Blood Report Analyzer</a> ·
+    <a href="https://github.com/hariprasath-7/Telecom-ragchatbot">Telecom RAG</a> ·
+    <a href="https://github.com/hariprasath-7/ai-agents-">AI Agents</a> ·
+    <a href="https://github.com/hariprasath-7/mcp-learning">MCP</a> ·
+    <a href="https://github.com/hariprasath-7/simple_microservices_fastapi">Microservices</a> ·
+    <a href="https://github.com/hariprasath-7/k8s-mongodb-mongo-express">K8s</a> ·
+    <a href="https://github.com/hariprasath-7/Redis_learnings">Redis</a> ·
+    <a href="https://github.com/hariprasath-7/parkinglot_lld">LLD</a> ·
+    <a href="https://github.com/hariprasath-7/dsa-neetcode-python">DSA</a>
   </sub>
 </p>
 
 <br />
 
-<!-- LABS & SYSTEMS INDEX -->
-<p align="center">
-  <sub>
-    <strong>GenAI &amp; RAG Lab:</strong>&nbsp;
-    <a href="https://github.com/hariprasath-7/multimodal-blood-report-analyzer-">Blood Report Analyzer</a> ·
-    <a href="https://github.com/hariprasath-7/Telecom-ragchatbot">Telecom RAG</a> ·
-    <a href="https://github.com/hariprasath-7/ai-agents-">AI Agents</a> ·
-    <a href="https://github.com/hariprasath-7/mcp-learning">MCP Lab</a>
-    <br />
-    <strong>Backend, DevOps &amp; LLD:</strong>&nbsp;
-    <a href="https://github.com/hariprasath-7/simple_microservices_fastapi">FastAPI Microservices</a> ·
-    <a href="https://github.com/hariprasath-7/k8s-mongodb-mongo-express">K8s + MongoDB</a> ·
-    <a href="https://github.com/hariprasath-7/Redis_learnings">Redis</a> ·
-    <a href="https://github.com/hariprasath-7/parkinglot_lld">Parking Lot LLD</a> ·
-    <a href="https://github.com/hariprasath-7/dsa-neetcode-python">NeetCode DSA</a>
-  </sub>
-</p>
+<!-- ═══════════════════════════════════════════ -->
+<!-- 02. EXPERIENCE & EDUCATION                  -->
+<!-- ═══════════════════════════════════════════ -->
+<a id="experience--education"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-identity-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-identity-light.svg" />
+  <img alt="Experience at Magizh Technologies and Education at IIT Madras and CMS College" src="./assets/bento-identity-light.svg" width="860" />
+</picture>
 
 <br /><br />
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- CHAPTER 03: TECH ARSENAL                    -->
+<!-- 03. TECHNICAL STACK                         -->
 <!-- ═══════════════════════════════════════════ -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-03-stack-dark.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-03-stack-light.gif" />
-  <img src="./assets/chapter-03-stack-dark.gif" alt="Chapter 03 — Tech Arsenal" width="860" />
-</picture>
-
-<br />
+<a id="technical-stack"></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
@@ -218,15 +161,9 @@
 <br /><br />
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- CHAPTER 04: LIVE TELEMETRY                  -->
+<!-- 04. LIVE TELEMETRY                          -->
 <!-- ═══════════════════════════════════════════ -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-04-telemetry-dark.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-04-telemetry-light.gif" />
-  <img src="./assets/chapter-04-telemetry-dark.gif" alt="Chapter 04 — Live Telemetry" width="860" />
-</picture>
-
-<br />
+<a id="live-telemetry"></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
@@ -237,15 +174,9 @@
 <br /><br />
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- CHAPTER 05: CONNECT                         -->
+<!-- 05. DIRECT CONNECT                          -->
 <!-- ═══════════════════════════════════════════ -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-05-connect-dark.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-05-connect-light.gif" />
-  <img src="./assets/chapter-05-connect-dark.gif" alt="Chapter 05 — Connect" width="860" />
-</picture>
-
-<br />
+<a id="connect"></a>
 
 <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com">
   <picture>
@@ -269,14 +200,5 @@
     <img src="https://img.shields.io/badge/GitHub-hariprasath--7-141210?style=for-the-badge&logo=github&logoColor=F5D08A" alt="GitHub" />
   </a>
 </p>
-
-<br />
-
-<!-- CLOSING CREDO QUOTE -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/quote-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/quote-light.svg" />
-  <img alt="First, make it work. Then make it resilient. Then ship it to real users." src="./assets/quote-light.svg" width="860" />
-</picture>
 
 </div>
