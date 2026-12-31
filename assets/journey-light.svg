@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="178" viewBox="0 0 860 178" role="img" aria-label="Engineering Journey Timeline">
+  <defs>
+    <linearGradient id="jrn-light-acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9E6E1E"/>
+      <stop offset="52%" stop-color="#C9953B"/>
+      <stop offset="100%" stop-color="#7C5312"/>
+    </linearGradient>
+    <linearGradient id="jrn-light-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(138,93,22,0.18)"/>
+      <stop offset="45%" stop-color="rgba(120,113,108,0.10)"/>
+      <stop offset="100%" stop-color="rgba(184,131,46,0.14)"/>
+    </linearGradient>
+    <linearGradient id="jrn-light-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9E6E1E" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#9E6E1E" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7C5312" stop-opacity="0"/>
+      <animate attributeName="x1" values="-100%;120%" dur="6.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;220%" dur="6.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="jrn-light-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9E6E1E"/>
+      <stop offset="45%" stop-color="#C9953B"/>
+      <stop offset="70%" stop-color="#7C5312"/>
+      <stop offset="100%" stop-color="#9E6E1E"/>
+      <animate attributeName="x1" values="-60%;40%;-60%" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="80%;180%;80%" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="jrn-light-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="jrn-light-softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="jrn-light-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#5C4018" flood-opacity="0.07"/>
+    </filter></defs>
+  <g filter="url(#jrn-light-shadow)">
+    <rect x="0.5" y="0.5" width="859" height="177" rx="18" fill="#FFFFFF" stroke="url(#jrn-light-rim)" stroke-width="1"/>
+  </g>
+  <text x="24" y="26" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" font-weight="600" letter-spacing="0.12em" fill="#C9953B">THE JOURNEY</text>
+  <text x="836" y="26" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" fill="#78716C">Coimbatore → Production AI Engineering</text>
+
+  <path id="jrn-light-rail" d="M112 66 L748 66" fill="none" stroke="#E7E0D4" stroke-width="2.5"/>
+  <circle r="4.5" fill="#9E6E1E" filter="url(#jrn-light-softglow)">
+    <animateMotion dur="5.5s" repeatCount="indefinite"><mpath href="#jrn-light-rail"/></animateMotion>
+  </circle>
+  <circle r="2.6" fill="#FFFFFF">
+    <animateMotion dur="5.5s" repeatCount="indefinite"><mpath href="#jrn-light-rail"/></animateMotion>
+  </circle>
+
+  <circle cx="112" cy="66" r="8" fill="#B45309" opacity="0.22"><animate attributeName="r" values="7;14;7" begin="0.0s" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.32;0;0.32" begin="0.0s" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="112" cy="66" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2"/><text x="112" y="44" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="#B45309">2023 – 2026</text><rect x="20" y="86" width="184" height="72" rx="11" fill="#F7F3EC" stroke="#E7E0D4" stroke-width="1"/><text x="112" y="109" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#141210">CMS College</text><text x="112" y="127" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#3F3A34">B.Sc. Information Tech</text><text x="112" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" fill="#78716C">Foundations in CS &amp; Python</text><circle cx="324" cy="66" r="8" fill="#2563EB" opacity="0.22"><animate attributeName="r" values="7;14;7" begin="0.6s" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.32;0;0.32" begin="0.6s" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="324" cy="66" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/><text x="324" y="44" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="#2563EB">PURSUING</text><rect x="232" y="86" width="184" height="72" rx="11" fill="#F7F3EC" stroke="#E7E0D4" stroke-width="1"/><text x="324" y="109" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#141210">IIT Madras</text><text x="324" y="127" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#3F3A34">B.S. Data Science</text><text x="324" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" fill="#78716C">ML, stats &amp; applied AI</text><circle cx="536" cy="66" r="8" fill="#059669" opacity="0.22"><animate attributeName="r" values="7;14;7" begin="1.2s" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.32;0;0.32" begin="1.2s" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="536" cy="66" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/><text x="536" y="44" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="#059669">DEC 2025 – NOW</text><rect x="444" y="86" width="184" height="72" rx="11" fill="#F7F3EC" stroke="#E7E0D4" stroke-width="1"/><text x="536" y="109" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#141210">Magizh Tech</text><text x="536" y="127" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#3F3A34">AI &amp; Backend Intern</text><text x="536" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" fill="#78716C">Multimodal bots &amp; FastAPI</text><circle cx="748" cy="66" r="8" fill="#C9953B" opacity="0.22"><animate attributeName="r" values="7;14;7" begin="1.8s" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.32;0;0.32" begin="1.8s" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="748" cy="66" r="5.5" fill="#C9953B" stroke="#FFFFFF" stroke-width="2"/><text x="748" y="44" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="#C9953B">2026 &amp; BEYOND</text><rect x="656" y="86" width="184" height="72" rx="11" fill="#F7F3EC" stroke="#E7E0D4" stroke-width="1"/><text x="748" y="109" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#141210">Production AI</text><text x="748" y="127" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#3F3A34">14+ Live Deployments</text><text x="748" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" fill="#78716C">BugDrop, Shopora &amp; JARVIS</text>
+</svg>

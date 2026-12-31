@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="106" viewBox="0 0 860 106" role="img" aria-label="Engineering Credo">
+  <defs>
+    <linearGradient id="qt-dark-acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="52%" stop-color="#E5B763"/>
+      <stop offset="100%" stop-color="#B8832E"/>
+    </linearGradient>
+    <linearGradient id="qt-dark-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(245,208,138,0.24)"/>
+      <stop offset="45%" stop-color="rgba(255,255,255,0.07)"/>
+      <stop offset="100%" stop-color="rgba(184,131,46,0.09)"/>
+    </linearGradient>
+    <linearGradient id="qt-dark-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FCE7B2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B8832E" stop-opacity="0"/>
+      <animate attributeName="x1" values="-100%;120%" dur="6.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;220%" dur="6.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="qt-dark-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="45%" stop-color="#E5B763"/>
+      <stop offset="70%" stop-color="#B8832E"/>
+      <stop offset="100%" stop-color="#FCE7B2"/>
+      <animate attributeName="x1" values="-60%;40%;-60%" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="80%;180%;80%" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="qt-dark-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="qt-dark-softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="qt-dark-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.62"/>
+    </filter></defs>
+  <g filter="url(#qt-dark-shadow)">
+    <rect x="0.5" y="0.5" width="859" height="105" rx="16" fill="#0D0C10" stroke="url(#qt-dark-rim)" stroke-width="1"/>
+  </g>
+  <rect x="24" y="0" width="812" height="1.5" fill="url(#qt-dark-beam)"/>
+  <text x="42" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="url(#qt-dark-acc)" opacity="0.65">&#x201C;</text>
+  <text x="430.0" y="52" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="18.5" fill="#FAF8F4">First, make it work. Then make it resilient. Then ship it to real users.</text>
+  <line x1="340" y1="68" x2="520" y2="68" stroke="#242029" stroke-width="1"/>
+  <text x="430.0" y="86" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="600" letter-spacing="0.14em" fill="#E5B763">HARI PRASATH S  ·  ENGINEERING CREDO</text>
+</svg>

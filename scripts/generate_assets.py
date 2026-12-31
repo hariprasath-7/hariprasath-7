@@ -1075,6 +1075,116 @@ def render_footer(t: dict[str, str], data: dict[str, Any]) -> str:
 """
 
 
+def render_typing(t: dict[str, str]) -> str:
+    """Pure local animated typing/cycling tagline SVG — zero 3rd-party dependency."""
+    w, h = 860, 44
+    uid = f"typ-{t['name']}"
+    lines = [
+        "AI &amp; Full-Stack Engineer  ·  Building Systems That Ship",
+        "Architecting LangGraph Workflows &amp; Hybrid pgvector RAG",
+        "Production FastAPI Microservices + React &amp; TypeScript",
+        "B.S. Data Science @ IIT Madras  ·  Intern @ Magizh Tech",
+    ]
+    dur = 16.0  # 4s per line
+    anim_lines = []
+    for idx, text in enumerate(lines):
+        if idx == 0:
+            vals = "1;1;0;0;1"
+            kts = "0;0.210;0.250;0.960;1"
+        else:
+            t0 = idx / len(lines)
+            t_in = min(1.0, t0 + 0.035)
+            t_hold = min(1.0, t0 + 0.215)
+            t_out = min(1.0, t0 + 0.250)
+            vals = "0;0;1;1;0;0"
+            kts = f"0;{t0:.3f};{t_in:.3f};{t_hold:.3f};{t_out:.3f};1"
+        anim_lines.append(
+            f'<text x="{w/2}" y="27" text-anchor="middle" font-family="{FONT_MONO}" '
+            f'font-size="13.5" font-weight="600" letter-spacing="0.03em" fill="url(#{uid}-acc)" opacity="{1 if idx==0 else 0}">'
+            f'{text}'
+            f'<animate attributeName="opacity" values="{vals}" keyTimes="{kts}" dur="{dur}s" repeatCount="indefinite"/>'
+            f'</text>'
+        )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Role tagline">
+  <defs>{common_defs(uid, t)}</defs>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="12" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+  <rect x="18" y="0" width="{w-36}" height="1.5" fill="url(#{uid}-beam)"/>
+  {pulse_dot(26, 22, t['accent_b'], 2.8)}
+  {"".join(anim_lines)}
+  <rect x="{w-30}" y="15" width="4.5" height="14" rx="1" fill="{t['accent_a']}">
+    <animate attributeName="opacity" values="1;0;1" dur="1.0s" repeatCount="indefinite"/>
+  </rect>
+</svg>
+"""
+
+
+def render_journey(t: dict[str, str]) -> str:
+    """Horizontal animated Journey Arc SVG: CMS College -> IIT Madras -> Magizh Tech -> Production AI."""
+    w, h = 860, 178
+    uid = f"jrn-{t['name']}"
+    stops = [
+        ("2023 – 2026", "CMS College", "B.Sc. Information Tech", "Foundations in CS & Python", t["bronze"]),
+        ("PURSUING", "IIT Madras", "B.S. Data Science", "ML, stats & applied AI", t["sapphire"]),
+        ("DEC 2025 – NOW", "Magizh Tech", "AI & Backend Intern", "Multimodal bots & FastAPI", t["jade"]),
+        ("2026 & BEYOND", "Production AI", "14+ Live Deployments", "BugDrop, Shopora & JARVIS", t["accent_b"]),
+    ]
+    xs = [112, 324, 536, 748]
+    rail_y = 66
+    cards = []
+    for i, (yr, title, role, note, col) in enumerate(stops):
+        cx = xs[i]
+        cards.append(
+            f'<circle cx="{cx}" cy="{rail_y}" r="8" fill="{col}" opacity="0.22">'
+            f'<animate attributeName="r" values="7;14;7" begin="{i*0.6:.1f}s" dur="3.2s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0.32;0;0.32" begin="{i*0.6:.1f}s" dur="3.2s" repeatCount="indefinite"/>'
+            f'</circle>'
+            f'<circle cx="{cx}" cy="{rail_y}" r="5.5" fill="{col}" stroke="{t["card"]}" stroke-width="2"/>'
+            f'<text x="{cx}" y="44" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.08em" fill="{col}">{esc(yr)}</text>'
+            f'<rect x="{cx-92}" y="86" width="184" height="72" rx="11" fill="{t["card_alt"]}" stroke="{t["border_flat"]}" stroke-width="1"/>'
+            f'<text x="{cx}" y="109" text-anchor="middle" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">{esc(title)}</text>'
+            f'<text x="{cx}" y="127" text-anchor="middle" font-family="{FONT_SANS}" font-size="10.8" font-weight="500" fill="{t["ink_2"]}">{esc(role)}</text>'
+            f'<text x="{cx}" y="144" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" fill="{t["ink_dim"]}">{esc(note)}</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Engineering Journey Timeline">
+  <defs>{common_defs(uid, t)}</defs>
+  <g filter="url(#{uid}-shadow)">
+    <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+  </g>
+  <text x="24" y="26" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.12em" fill="{t['accent_b']}">THE JOURNEY</text>
+  <text x="{w-24}" y="26" text-anchor="end" font-family="{FONT_MONO}" font-size="8.8" fill="{t['ink_dim']}">Coimbatore → Production AI Engineering</text>
+
+  <path id="{uid}-rail" d="M{xs[0]} {rail_y} L{xs[-1]} {rail_y}" fill="none" stroke="{t['border_flat']}" stroke-width="2.5"/>
+  <circle r="4.5" fill="{t['accent_a']}" filter="url(#{uid}-softglow)">
+    <animateMotion dur="5.5s" repeatCount="indefinite"><mpath href="#{uid}-rail"/></animateMotion>
+  </circle>
+  <circle r="2.6" fill="#FFFFFF">
+    <animateMotion dur="5.5s" repeatCount="indefinite"><mpath href="#{uid}-rail"/></animateMotion>
+  </circle>
+
+  {"".join(cards)}
+</svg>
+"""
+
+
+def render_quote(t: dict[str, str]) -> str:
+    """Museum-grade closing credo card."""
+    w, h = 860, 106
+    uid = f"qt-{t['name']}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Engineering Credo">
+  <defs>{common_defs(uid, t)}</defs>
+  <g filter="url(#{uid}-shadow)">
+    <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="16" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+  </g>
+  <rect x="24" y="0" width="{w-48}" height="1.5" fill="url(#{uid}-beam)"/>
+  <text x="42" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="url(#{uid}-acc)" opacity="0.65">&#x201C;</text>
+  <text x="{w/2}" y="52" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="18.5" fill="{t['ink']}">First, make it work. Then make it resilient. Then ship it to real users.</text>
+  <line x1="340" y1="68" x2="520" y2="68" stroke="{t['border_flat']}" stroke-width="1"/>
+  <text x="{w/2}" y="86" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="600" letter-spacing="0.14em" fill="{t['accent_b']}">HARI PRASATH S  ·  ENGINEERING CREDO</text>
+</svg>
+"""
+
+
 def write_svg(filename: str, content: str) -> None:
     (ASSETS_DIR / filename).write_text(content.strip() + "\n", encoding="utf-8")
 
@@ -1105,9 +1215,12 @@ def main() -> None:
         write_svg(f"gallery-edtech-{name}.svg", render_edtech_gallery(theme, media))
         write_svg(f"stack-{name}.svg", render_stack(theme))
         write_svg(f"footer-{name}.svg", render_footer(theme, data))
+        write_svg(f"typing-{name}.svg", render_typing(theme))
+        write_svg(f"journey-{name}.svg", render_journey(theme))
+        write_svg(f"quote-{name}.svg", render_quote(theme))
 
     print(
-        f"[ok] Generated 20 v2 Keynote SVGs "
+        f"[ok] Generated 26 v3 Keynote SVGs "
         f"(repos={data['public_repos']}, stars={data['total_stars']}, live={data['live_deployments']})"
     )
 

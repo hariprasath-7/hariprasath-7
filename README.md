@@ -11,13 +11,25 @@
 
 <br />
 
-<!-- SLEEK CTA STRIP -->
+<!-- ANIMATED CYCLING ROLE TAGLINE (LOCAL SVG — ZERO 3RD-PARTY DOWNTIME) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/typing-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/typing-light.svg" />
+  <img alt="AI & Full-Stack Engineer — Architecting LangGraph & Hybrid RAG Systems" src="./assets/typing-light.svg" width="860" />
+</picture>
+
+<br />
+
+<!-- CTA + LIVE PROFILE VIEWS STRIP -->
 <p align="center">
+  <a href="https://github.com/hariprasath-7">
+    <img src="https://komarev.com/ghpvc/?username=hariprasath-7&style=for-the-badge&color=B8832E&label=PROFILE+VIEWS" alt="Profile Views" />
+  </a>&nbsp;
   <a href="https://www.linkedin.com/in/hariprasath-ai/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-B8832E?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-141210?style=for-the-badge&logo=linkedin&logoColor=F5D08A" alt="LinkedIn" />
   </a>&nbsp;
   <a href="mailto:hariprasathai07@gmail.com">
-    <img src="https://img.shields.io/badge/Email-hariprasathai07%40gmail.com-141210?style=for-the-badge&logo=gmail&logoColor=F5D08A" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-Contact-141210?style=for-the-badge&logo=gmail&logoColor=F5D08A" alt="Email" />
   </a>&nbsp;
   <a href="https://bugdrop-dashboard.vercel.app">
     <img src="https://img.shields.io/badge/BugDrop-Live_Suite-059669?style=for-the-badge&logo=vercel&logoColor=white" alt="BugDrop Live" />
@@ -29,23 +41,51 @@
 
 <br />
 
-<!-- ASYMMETRIC EXPERIENCE & EDUCATION BENTO -->
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 01: ABOUT & JOURNEY                 -->
+<!-- ═══════════════════════════════════════════ -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-01-journey-dark.gif" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-01-journey-light.gif" />
+  <img src="./assets/chapter-01-journey-dark.gif" alt="Chapter 01 — About and Journey" width="860" />
+</picture>
+
+<br />
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-identity-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/bento-identity-light.svg" />
   <img alt="Experience at Magizh Technologies and Education at IIT Madras and CMS College" src="./assets/bento-identity-light.svg" width="860" />
 </picture>
 
-<br /><br />
+<br />
 
-<!-- LIVE GITHUB TELEMETRY -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
-  <img alt="Live GitHub Telemetry" src="./assets/telemetry-light.svg" width="860" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/journey-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/journey-light.svg" />
+  <img alt="Engineering Journey Timeline" src="./assets/journey-light.svg" width="860" />
+</picture>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/build-loop-dark.gif" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/build-loop-light.gif" />
+  <img src="./assets/build-loop-dark.gif" alt="Engineering Build Loop: Idea, Architect, Build, Evaluate, Ship, Iterate" width="860" />
 </picture>
 
 <br /><br />
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 02: FEATURED WORK                   -->
+<!-- ═══════════════════════════════════════════ -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-02-projects-dark.gif" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-02-projects-light.gif" />
+  <img src="./assets/chapter-02-projects-dark.gif" alt="Chapter 02 — Featured Work" width="860" />
+</picture>
+
+<br />
 
 <!-- SPOTLIGHT 01 — BUGDROP (FULL-WIDTH) -->
 <a href="https://github.com/hariprasath-7/bugdrop">
@@ -156,9 +196,19 @@
   </sub>
 </p>
 
+<br /><br />
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 03: TECH ARSENAL                    -->
+<!-- ═══════════════════════════════════════════ -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-03-stack-dark.gif" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-03-stack-light.gif" />
+  <img src="./assets/chapter-03-stack-dark.gif" alt="Chapter 03 — Tech Arsenal" width="860" />
+</picture>
+
 <br />
 
-<!-- TECH STACK SHOWROOM -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
@@ -167,7 +217,36 @@
 
 <br /><br />
 
-<!-- KEYNOTE FINALE FOOTER -->
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 04: LIVE TELEMETRY                  -->
+<!-- ═══════════════════════════════════════════ -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-04-telemetry-dark.gif" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-04-telemetry-light.gif" />
+  <img src="./assets/chapter-04-telemetry-dark.gif" alt="Chapter 04 — Live Telemetry" width="860" />
+</picture>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
+  <img alt="Live GitHub Telemetry" src="./assets/telemetry-light.svg" width="860" />
+</picture>
+
+<br /><br />
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 05: CONNECT                         -->
+<!-- ═══════════════════════════════════════════ -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/chapter-05-connect-dark.gif" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/chapter-05-connect-light.gif" />
+  <img src="./assets/chapter-05-connect-dark.gif" alt="Chapter 05 — Connect" width="860" />
+</picture>
+
+<br />
+
 <a href="mailto:hariprasathai07@gmail.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
@@ -175,5 +254,14 @@
     <img alt="Connect with Hari Prasath S" src="./assets/footer-light.svg" width="860" />
   </picture>
 </a>
+
+<br />
+
+<!-- CLOSING CREDO QUOTE -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/quote-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/quote-light.svg" />
+  <img alt="First, make it work. Then make it resilient. Then ship it to real users." src="./assets/quote-light.svg" width="860" />
+</picture>
 
 </div>
