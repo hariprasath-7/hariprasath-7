@@ -9,8 +9,15 @@
 
 <br />
 
-<!-- SINGLE-ROW CUSTOM ACTION BAR (NO WRAPPING, NO DUPLICATES, NO BLUE DASHES) -->
-<p align="center"><a href="https://raw.githubusercontent.com/hariprasath-7/hariprasath-7/main/Hari_Prasath_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg" /><img alt="Download Resume PDF" src="./assets/btn-resume-light.svg" height="36" /></picture></a> <a href="https://www.linkedin.com/in/hariprasath-ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/btn-linkedin-light.svg" height="36" /></picture></a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email via Gmail" src="./assets/btn-email-light.svg" height="36" /></picture></a> <a href="#selected-work"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-work-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-work-light.svg" /><img alt="Selected Work" src="./assets/btn-work-light.svg" height="36" /></picture></a></p>
+<!-- FLUSH 860PX PRECISION ACTION BAR -->
+<table width="100%">
+  <tr>
+    <td width="25%"><a href="https://raw.githubusercontent.com/hariprasath-7/hariprasath-7/main/Hari_Prasath_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg" /><img alt="Resume" src="./assets/btn-resume-light.svg" width="100%" /></picture></a></td>
+    <td width="25%"><a href="https://www.linkedin.com/in/hariprasath-ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/btn-linkedin-light.svg" width="100%" /></picture></a></td>
+    <td width="25%"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email" src="./assets/btn-email-light.svg" width="100%" /></picture></a></td>
+    <td width="25%"><a href="#selected-work"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-work-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-work-light.svg" /><img alt="Work" src="./assets/btn-work-light.svg" width="100%" /></picture></a></td>
+  </tr>
+</table>
 
 <p align="center">
   <sub>
@@ -187,6 +194,13 @@
   </picture>
 </a>
 
-<p align="center"><a href="https://raw.githubusercontent.com/hariprasath-7/hariprasath-7/main/Hari_Prasath_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg" /><img alt="Download Resume PDF" src="./assets/btn-resume-light.svg" height="34" /></picture></a> <a href="https://github.com/hariprasath-7/hariprasath-7/blob/main/Hari_Prasath_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-view-pdf-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-view-pdf-light.svg" /><img alt="View Resume PDF" src="./assets/btn-view-pdf-light.svg" height="34" /></picture></a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email via Gmail" src="./assets/btn-email-light.svg" height="34" /></picture></a> <a href="mailto:hariprasathai07@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-mailto-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-mailto-light.svg" /><img alt="Mail App" src="./assets/btn-mailto-light.svg" height="34" /></picture></a> <a href="https://www.linkedin.com/in/hariprasath-ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/btn-linkedin-light.svg" height="34" /></picture></a></p>
+<table width="100%">
+  <tr>
+    <td width="25%"><a href="https://raw.githubusercontent.com/hariprasath-7/hariprasath-7/main/Hari_Prasath_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg" /><img alt="Resume" src="./assets/btn-resume-light.svg" width="100%" /></picture></a></td>
+    <td width="25%"><a href="https://github.com/hariprasath-7/hariprasath-7/blob/main/Hari_Prasath_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-view-pdf-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-view-pdf-light.svg" /><img alt="View PDF" src="./assets/btn-view-pdf-light.svg" width="100%" /></picture></a></td>
+    <td width="25%"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email" src="./assets/btn-email-light.svg" width="100%" /></picture></a></td>
+    <td width="25%"><a href="https://www.linkedin.com/in/hariprasath-ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/btn-linkedin-light.svg" width="100%" /></picture></a></td>
+  </tr>
+</table>
 
 </div>

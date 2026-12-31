@@ -1326,40 +1326,41 @@ def render_schematic(t: dict[str, str]) -> str:
 """
 
 
-def render_pill_btn(
+def render_action_slot(
     t: dict[str, str],
     slug: str,
     label: str,
     icon_svg: str,
     *,
-    width: int = 160,
-    height: int = 36,
-    variant: str = "glass",
+    width: int = 208,
+    height: int = 42,
+    primary: bool = False,
 ) -> str:
-    """Custom dual-theme Noir Gold / Warm Pearl SVG pill button — replaces shields.io."""
-    uid = f"btn-{slug}-{t['name']}"
-    rx = height / 2
-    if variant == "gold":
-        fill = f"url(#{uid}-acc)"
-        stroke = "none"
-        ink = t["cta_ink"]
-        icon_col = t["cta_ink"]
-    elif variant == "outlined":
-        fill = t["card"]
-        stroke = t["accent_border"]
-        ink = t["accent_a"]
-        icon_col = t["accent_b"]
-    else:
-        fill = t["card"]
-        stroke = f"url(#{uid}-rim)"
-        ink = t["ink"]
-        icon_col = t["accent_b"]
+    """Architectural low-radius action slot (rx=10) aligned flush in an 860px 4-column bar."""
+    uid = f"act-{slug}-{t['name']}"
+    fill = t["surface"] if (primary and t["name"] == "dark") else (t["card_alt"] if primary else t["card"])
+    stroke = t["accent_border"] if primary else f"url(#{uid}-rim)"
+    ink = t["accent_a"] if primary else t["ink"]
+    icon_col = t["accent_b"] if primary else t["ink_muted"]
+    top_gleam = (
+        f'<line x1="16" y1="1.2" x2="{width-16}" y2="1.2" stroke="url(#{uid}-acc)" stroke-width="1.4" opacity="0.85"/>'
+        if primary
+        else ""
+    )
+    # Center icon + text as one balanced visual unit
+    text_w = est_w(label, 12.2, mono=False)
+    icon_sz = 14.5
+    gap = 7.5
+    group_w = icon_sz + gap + text_w
+    gx = (width - group_w) / 2.0
+    tx = gx + icon_sz + gap + text_w / 2.0
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(label)}">
   <defs>{common_defs(uid, t)}</defs>
-  <rect x="0.75" y="0.75" width="{width-1.5}" height="{height-1.5}" rx="{rx-0.75:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1"/>
-  <g transform="translate(15, {(height-15)/2:.1f}) scale(0.625)" color="{icon_col}" fill="none" stroke="{icon_col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{icon_svg}</g>
-  <text x="{(width+18)/2:.1f}" y="{height/2+4.1:.1f}" text-anchor="middle" font-family="{FONT_SANS}" font-size="11.8" font-weight="600" letter-spacing="0.01em" fill="{ink}">{esc(label)}</text>
+  <rect x="0.75" y="0.75" width="{width-1.5}" height="{height-1.5}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1"/>
+  {top_gleam}
+  <g transform="translate({gx:.1f}, {(height-icon_sz)/2:.1f}) scale({icon_sz/24:.4f})" fill="none" stroke="{icon_col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{icon_svg}</g>
+  <text x="{tx:.1f}" y="{height/2+4.2:.1f}" text-anchor="middle" font-family="{FONT_SANS}" font-size="12.2" font-weight="600" letter-spacing="0.015em" fill="{ink}">{esc(label)}</text>
 </svg>
 """
 
@@ -1383,13 +1384,12 @@ def main() -> None:
     for stale in ASSETS_DIR.glob("*.svg"):
         stale.unlink()
 
-    pill_specs = [
-        ("resume", "Download Resume", '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 178, 36, "gold"),
-        ("linkedin", "LinkedIn  ↗", '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/>', 138, 36, "glass"),
-        ("email", "Email  ↗", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', 118, 36, "glass"),
-        ("work", "Selected Work", '<path d="M12 5v14M7 14l5 5 5-5"/>', 150, 36, "outlined"),
-        ("view-pdf", "View PDF", '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>', 118, 34, "glass"),
-        ("mailto", "Mail App", '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/>', 114, 34, "glass"),
+    action_specs = [
+        ("resume", "Resume", '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', True),
+        ("linkedin", "LinkedIn", '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/>', False),
+        ("email", "Email", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', False),
+        ("work", "Work", '<path d="M12 5v14M7 14l5 5 5-5"/>', False),
+        ("view-pdf", "View PDF", '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>', False),
     ]
 
     for name, theme in THEMES.items():
@@ -1404,11 +1404,11 @@ def main() -> None:
         write_svg(f"stack-{name}.svg", render_stack(theme))
         write_svg(f"schematic-{name}.svg", render_schematic(theme))
         write_svg(f"footer-{name}.svg", render_footer(theme, data))
-        for slug, label, icon_svg, bw, bh, var in pill_specs:
-            write_svg(f"btn-{slug}-{name}.svg", render_pill_btn(theme, slug, label, icon_svg, width=bw, height=bh, variant=var))
+        for slug, label, icon_svg, primary in action_specs:
+            write_svg(f"btn-{slug}-{name}.svg", render_action_slot(theme, slug, label, icon_svg, primary=primary))
 
     print(
-        f"[ok] Generated {22 + len(pill_specs)*2} v5.1 Stark Lab SVGs "
+        f"[ok] Generated {22 + len(action_specs)*2} v5.2 Stark Lab SVGs "
         f"(repos={data['public_repos']}, stars={data['total_stars']}, live={data['live_deployments']})"
     )
 
