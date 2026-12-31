@@ -28,6 +28,7 @@
 <p align="center">
   <sub>
     <a href="#selected-work"><strong>Work</strong></a> &nbsp;·&nbsp;
+    <a href="#system-schematic"><strong>Architecture</strong></a> &nbsp;·&nbsp;
     <a href="#experience--education"><strong>Experience</strong></a> &nbsp;·&nbsp;
     <a href="#technical-stack"><strong>Stack</strong></a> &nbsp;·&nbsp;
     <a href="#live-telemetry"><strong>Telemetry</strong></a> &nbsp;·&nbsp;
@@ -135,7 +136,20 @@
 <br />
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- 02. EXPERIENCE & EDUCATION                  -->
+<!-- 02. SYSTEM SCHEMATIC (STARK LAB BLUEPRINT)  -->
+<!-- ═══════════════════════════════════════════ -->
+<a id="system-schematic"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/schematic-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/schematic-light.svg" />
+  <img alt="Production AI System Schematic: Client, FastAPI Gateway, LangGraph Core, pgvector Memory, and Ollama Inference" src="./assets/schematic-light.svg" width="860" />
+</picture>
+
+<br /><br />
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 03. EXPERIENCE & EDUCATION                  -->
 <!-- ═══════════════════════════════════════════ -->
 <a id="experience--education"></a>
 
