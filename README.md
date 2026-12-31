@@ -22,6 +22,9 @@
   </a>&nbsp;
   <a href="https://shopora-ai.vercel.app">
     <img src="https://img.shields.io/badge/Shopora_AI-Live_App-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Shopora AI Live" />
+  </a>&nbsp;
+  <a href="https://github.com/hariprasath-7/hariprasath-7/blob/main/Hari_Prasath_Resume.pdf">
+    <img src="https://img.shields.io/badge/Resume-PDF-7C5312?style=for-the-badge&logo=adobeacrobatreader&logoColor=FCE7B2" alt="Resume PDF" />
   </a>
 </p>
 
@@ -212,6 +215,9 @@
   </a>&nbsp;
   <a href="https://github.com/hariprasath-7">
     <img src="https://img.shields.io/badge/GitHub-hariprasath--7-141210?style=for-the-badge&logo=github&logoColor=F5D08A" alt="GitHub" />
+  </a>&nbsp;
+  <a href="https://github.com/hariprasath-7/hariprasath-7/blob/main/Hari_Prasath_Resume.pdf">
+    <img src="https://img.shields.io/badge/Resume-View_PDF-7C5312?style=for-the-badge&logo=adobeacrobatreader&logoColor=FCE7B2" alt="Resume PDF" />
   </a>
 </p>
 
