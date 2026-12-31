@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "public_repos": 65,
   "owned_repos": 62,
   "followers": 9,
@@ -7,8 +7,8 @@
   "total_forks": 0,
   "live_deployments": 14,
   "joined_year": "2024",
-  "recent_pushes": 94,
-  "recent_active_days": 5,
+  "recent_pushes": 97,
+  "recent_active_days": 6,
   "languages": [
     {
       "name": "Python",
@@ -37,17 +37,17 @@
   ],
   "recent_repos": [
     {
+      "name": "trainer_prep",
+      "language": "Code",
+      "pushed_at": "2026-12-31",
+      "live": false,
+      "stars": 0
+    },
+    {
       "name": "12-english-webapp",
       "language": "JavaScript",
       "pushed_at": "2026-12-30",
       "live": true,
-      "stars": 0
-    },
-    {
-      "name": "trainer_prep",
-      "language": "Code",
-      "pushed_at": "2026-12-30",
-      "live": false,
       "stars": 0
     },
     {
