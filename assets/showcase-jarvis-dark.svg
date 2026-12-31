@@ -75,8 +75,8 @@
     <text x="24" y="288" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#A8A29E">&amp; encrypted read-only link to your productivity tracker.</text>
 
     <line x1="24" y1="302" x2="398" y2="302" stroke="#242029" stroke-width="1"/>
-    <text x="24" y="319" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" fill="#78716C">Python · FastAPI · PostgreSQL · TS</text>
-    <text x="398" y="319" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#FCE7B2">2 repos →</text>
+    <text x="24" y="319" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.1" fill="#78716C">309 files · 104 Py / 107 TS · 58 tests</text>
+    <text x="398" y="319" text-anchor="end" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.6" font-weight="600" fill="#C084FC">2 repos →</text>
   </g>
   <rect x="0.5" y="0.5" width="421" height="329" rx="20" fill="none" stroke="url(#sh-jar-dark-rim)" stroke-width="1.1"/>
 </svg>

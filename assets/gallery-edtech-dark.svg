@@ -56,9 +56,9 @@
       </g>
       <rect x="0.5" y="0.5" width="383" height="173" rx="12" fill="none" stroke="url(#edt-dark-m-rim)" stroke-width="1"/>
     </g>
-  <text x="22" y="242" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#FAF8F4">React + Vite + FastAPI + Neon PostgreSQL</text>
+  <text x="22" y="242" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#FAF8F4">76 files · 43 TS/JS + 8 Py · Neon PostgreSQL</text>
   <text x="402" y="242" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" fill="#FDBA74">Live →</text>
-  <text x="22" y="257" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.1" fill="#78716C">Free exam-prep companion for Tamil Nadu Class 10 students</text>
+  <text x="22" y="257" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.1" fill="#78716C">Free SSLC Class 10 exam-prep platform (React + FastAPI)</text>
 
   <rect x="437.5" y="0.5" width="422" height="271" rx="18" fill="#0D0C10" stroke="url(#edt-dark-rim)" stroke-width="1"/>
   <text x="458" y="29" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="#FDBA74">FULL-STACK LMS  ·  CLASS 12</text>
@@ -99,7 +99,7 @@
       </g>
       <rect x="0.5" y="0.5" width="383" height="173" rx="12" fill="none" stroke="url(#edt-dark-p-rim)" stroke-width="1"/>
     </g>
-  <text x="458" y="242" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#FAF8F4">Modular Monolith · AI Quiz Generation · CMS</text>
+  <text x="458" y="242" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#FAF8F4">137 Py / 121 TS source · 60 tests · 3 SQL</text>
   <text x="838" y="242" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" fill="#FDBA74">Repo →</text>
-  <text x="458" y="257" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.1" fill="#78716C">Bilingual English + Tamil lessons with RBAC &amp; worker jobs</text>
+  <text x="458" y="257" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10.1" fill="#78716C">Modular monolith LMS · AI question gen · RBAC &amp; CMS</text>
 </svg>
