@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="298" viewBox="0 0 860 298" role="img" aria-label="Production AI System Schematic">
+  <defs>
+    
+    <linearGradient id="sch-dark-acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="52%" stop-color="#E5B763"/>
+      <stop offset="100%" stop-color="#B8832E"/>
+    </linearGradient>
+    <linearGradient id="sch-dark-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(245,208,138,0.24)"/>
+      <stop offset="45%" stop-color="rgba(255,255,255,0.07)"/>
+      <stop offset="100%" stop-color="rgba(184,131,46,0.09)"/>
+    </linearGradient>
+    <linearGradient id="sch-dark-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FCE7B2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B8832E" stop-opacity="0"/>
+      <animate attributeName="x1" values="-100%;120%" dur="6.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;220%" dur="6.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="sch-dark-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="45%" stop-color="#E5B763"/>
+      <stop offset="70%" stop-color="#B8832E"/>
+      <stop offset="100%" stop-color="#FCE7B2"/>
+      <animate attributeName="x1" values="-60%;40%;-60%" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="80%;180%;80%" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="sch-dark-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="sch-dark-softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="sch-dark-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.62"/>
+    </filter>
+    <clipPath id="sch-dark-clip"><rect x="1" y="1" width="858" height="296" rx="20"/></clipPath>
+    <pattern id="sch-dark-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0 H0 V24" fill="none" stroke="#38BDF8" stroke-width="0.6" opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#sch-dark-clip)">
+    <rect x="0" y="0" width="860" height="298" fill="#0D0C10"/>
+    <rect x="0" y="0" width="860" height="298" fill="url(#sch-dark-grid)"/>
+    <ellipse cx="456" cy="144" rx="180" ry="110" fill="#38BDF8" opacity="0.08" filter="url(#sch-dark-glow)"/>
+    <rect x="0" y="0" width="860" height="1.8" fill="url(#sch-dark-beam)"/>
+
+    <!-- Calibration corner brackets -->
+    <path d="M16 30 V16 H30 M830 16 H844 V30 M16 268 V282 H30 M830 282 H844 V268" fill="none" stroke="#E5B763" stroke-width="1.3" opacity="0.5"/>
+
+    <!-- Header telemetry -->
+    <text x="28" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" font-weight="600" letter-spacing="0.14em" fill="#38BDF8">SYSTEM SCHEMATIC  //  MK-IV</text>
+    <text x="832" y="34" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" letter-spacing="0.08em" fill="#78716C">LIVE REFERENCE ARCHITECTURE  ·  END-TO-END AI STACK</text>
+
+    <!-- Bus paths -->
+    <path id="sch-dark-pt" d="M176 92 C210 92, 206 144, 240 144" fill="none" stroke="#242029" stroke-width="1.5"/>
+    <path id="sch-dark-pb" d="M176 196 C210 196, 206 144, 240 144" fill="none" stroke="#242029" stroke-width="1.5"/>
+    <path id="sch-dark-pg" d="M366 144 L388 144" fill="none" stroke="#E5B763" stroke-width="1.3" opacity="0.45"/>
+    <path id="sch-dark-pm" d="M524 144 C562 144, 566 92, 608 92" fill="none" stroke="#38BDF8" stroke-width="1.3" opacity="0.38"/>
+    <path id="sch-dark-pi" d="M524 144 C562 144, 566 196, 608 196" fill="none" stroke="#E5B763" stroke-width="1.3" opacity="0.38"/>
+    <path d="M608 92 L608 196" fill="none" stroke="#242029" stroke-width="1" stroke-dasharray="3 4"/>
+
+    <!-- Flowing signal packets -->
+    <circle r="2.6" fill="#38BDF8" filter="url(#sch-dark-softglow)"><animateMotion dur="2.8s" begin="0.0s" repeatCount="indefinite"><mpath href="#sch-dark-pt"/></animateMotion></circle><circle r="1.4" fill="#FFFFFF"><animateMotion dur="2.8s" begin="0.0s" repeatCount="indefinite"><mpath href="#sch-dark-pt"/></animateMotion></circle>
+    <circle r="2.6" fill="#FCE7B2" filter="url(#sch-dark-softglow)"><animateMotion dur="3.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#sch-dark-pb"/></animateMotion></circle><circle r="1.4" fill="#FFFFFF"><animateMotion dur="3.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#sch-dark-pb"/></animateMotion></circle>
+    <circle r="2.6" fill="#38BDF8" filter="url(#sch-dark-softglow)"><animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite"><mpath href="#sch-dark-pm"/></animateMotion></circle><circle r="1.4" fill="#FFFFFF"><animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite"><mpath href="#sch-dark-pm"/></animateMotion></circle>
+    <circle r="2.6" fill="#FCE7B2" filter="url(#sch-dark-softglow)"><animateMotion dur="2.9s" begin="1.4s" repeatCount="indefinite"><mpath href="#sch-dark-pi"/></animateMotion></circle><circle r="1.4" fill="#FFFFFF"><animateMotion dur="2.9s" begin="1.4s" repeatCount="indefinite"><mpath href="#sch-dark-pi"/></animateMotion></circle>
+
+    <!-- Left input nodes -->
+    <rect x="32" y="58" width="144" height="68" rx="10" fill="#141218" stroke="#242029" stroke-width="1"/><path d="M33 68 V59 H42 M166 59 H175 V68" fill="none" stroke="#E5B763" stroke-width="1.2" opacity="0.7"/><text x="46" y="78" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.8" font-weight="600" letter-spacing="0.09em" fill="#E5B763">01 · CLIENT</text><text x="46" y="97" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">React &amp; Next.js</text><text x="46" y="113" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.2" fill="#78716C">TypeScript · Tailwind</text>
+    <rect x="32" y="162" width="144" height="68" rx="10" fill="#141218" stroke="#242029" stroke-width="1"/><path d="M33 172 V163 H42 M166 163 H175 V172" fill="none" stroke="#34D399" stroke-width="1.2" opacity="0.7"/><text x="46" y="182" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.8" font-weight="600" letter-spacing="0.09em" fill="#34D399">02 · EDGE SDK</text><text x="46" y="201" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">Shadow DOM</text><text x="46" y="217" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.2" fill="#78716C">BugDrop · Vercel CDN</text>
+
+    <!-- Gateway node -->
+    <rect x="240" y="110" width="126" height="68" rx="10" fill="#141218" stroke="#242029" stroke-width="1"/><path d="M241 120 V111 H250 M356 111 H365 V120" fill="none" stroke="#60A5FA" stroke-width="1.2" opacity="0.7"/><text x="254" y="130" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.8" font-weight="600" letter-spacing="0.09em" fill="#60A5FA">03 · GATEWAY</text><text x="254" y="149" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">FastAPI</text><text x="254" y="165" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.2" fill="#78716C">Argon2id · JWT · CSRF</text>
+
+    <!-- CENTERPIECE: Rotating Holographic Core Engine -->
+    <g transform="translate(456, 144)">
+      <circle cx="0" cy="0" r="68" fill="none" stroke="#E5B763" stroke-width="0.9" stroke-dasharray="4 7 18 7" opacity="0.55">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="57" fill="none" stroke="#38BDF8" stroke-width="1.25" stroke-dasharray="28 16 10 14 36 16" opacity="0.82">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="46" fill="#141218" stroke="rgba(56,189,248,0.34)" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="39" fill="rgba(56,189,248,0.11)"/>
+      <text x="0" y="-6" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.4" font-weight="600" letter-spacing="0.1em" fill="#38BDF8">CORE</text>
+      <text x="0" y="9" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FAF8F4">LangGraph</text>
+      <text x="0" y="21" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="6.8" fill="#A8A29E">tool runtime</text>
+    </g>
+
+    <!-- Right memory & inference nodes -->
+    <rect x="608" y="58" width="220" height="68" rx="10" fill="#141218" stroke="#242029" stroke-width="1"/><path d="M609 68 V59 H618 M818 59 H827 V68" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity="0.7"/><text x="622" y="78" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.8" font-weight="600" letter-spacing="0.09em" fill="#38BDF8">04 · HYBRID MEMORY</text><text x="622" y="97" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">PostgreSQL + pgvector</text><text x="622" y="113" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.2" fill="#78716C">BM25 + cosine · Redis cache</text>
+    <rect x="608" y="162" width="220" height="68" rx="10" fill="#141218" stroke="#242029" stroke-width="1"/><path d="M609 172 V163 H618 M818 163 H827 V172" fill="none" stroke="#C084FC" stroke-width="1.2" opacity="0.7"/><text x="622" y="182" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.8" font-weight="600" letter-spacing="0.09em" fill="#C084FC">05 · INFERENCE</text><text x="622" y="201" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">Ollama · Google GenAI</text><text x="622" y="217" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.2" fill="#78716C">Local-first SSE streaming</text>
+
+    <!-- Bottom technical spec strip -->
+    <line x1="32" y1="248" x2="828" y2="248" stroke="#242029" stroke-width="1"/>
+    <text x="32" y="270" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.4" fill="#78716C"><tspan fill="#38BDF8">●</tspan>  HYBRID RETRIEVAL (LEXICAL + VECTOR)</text>
+    <text x="278" y="270" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.4" fill="#78716C"><tspan fill="#34D399">●</tspan>  ASYNC BACKGROUND TASKS</text>
+    <text x="478" y="270" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.4" fill="#78716C"><tspan fill="#E5B763">●</tspan>  ARGON2ID + HTTPONLY ROTATING JWT</text>
+    <text x="828" y="270" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.4" fill="#78716C"><tspan fill="#C084FC">●</tspan>  DOCKER · PYTEST</text>
+  </g>
+  <rect x="0.5" y="0.5" width="859" height="297" rx="20" fill="none" stroke="url(#sch-dark-rim)" stroke-width="1.1"/>
+</svg>
