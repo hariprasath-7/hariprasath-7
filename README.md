@@ -1,32 +1,16 @@
 <div align="center">
 
 <!-- HERO — ENGINEERING DOSSIER -->
-<a href="https://www.linkedin.com/in/hariprasath-ai/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Hari Prasath S — AI & Full-Stack Engineer" src="./assets/hero-light.svg" width="860" />
-  </picture>
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+  <img alt="Hari Prasath S — AI & Full-Stack Engineer" src="./assets/hero-light.svg" width="860" />
+</picture>
 
-<!-- QUICK-JUMP NAV & ACTION BAR -->
-<p align="center">
-  <a href="https://www.linkedin.com/in/hariprasath-ai/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-B8832E?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>&nbsp;
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com">
-    <img src="https://img.shields.io/badge/Email-Gmail-141210?style=for-the-badge&logo=gmail&logoColor=F5D08A" alt="Email via Gmail" />
-  </a>&nbsp;
-  <a href="https://bugdrop-dashboard.vercel.app">
-    <img src="https://img.shields.io/badge/BugDrop-Live_Suite-059669?style=for-the-badge&logo=vercel&logoColor=white" alt="BugDrop Live" />
-  </a>&nbsp;
-  <a href="https://shopora-ai.vercel.app">
-    <img src="https://img.shields.io/badge/Shopora_AI-Live_App-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Shopora AI Live" />
-  </a>&nbsp;
-  <a href="https://raw.githubusercontent.com/hariprasath-7/hariprasath-7/main/Hari_Prasath_Resume.pdf">
-    <img src="https://img.shields.io/badge/Resume-Download_PDF-7C5312?style=for-the-badge&logo=adobeacrobatreader&logoColor=FCE7B2" alt="Download Resume PDF" />
-  </a>
-</p>
+<br />
+
+<!-- SINGLE-ROW CUSTOM ACTION BAR (NO WRAPPING, NO DUPLICATES, NO BLUE DASHES) -->
+<p align="center"><a href="https://raw.githubusercontent.com/hariprasath-7/hariprasath-7/main/Hari_Prasath_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg" /><img alt="Download Resume PDF" src="./assets/btn-resume-light.svg" height="36" /></picture></a> <a href="https://www.linkedin.com/in/hariprasath-ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/btn-linkedin-light.svg" height="36" /></picture></a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email via Gmail" src="./assets/btn-email-light.svg" height="36" /></picture></a> <a href="#selected-work"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-work-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-work-light.svg" /><img alt="Selected Work" src="./assets/btn-work-light.svg" height="36" /></picture></a></p>
 
 <p align="center">
   <sub>
@@ -203,25 +187,6 @@
   </picture>
 </a>
 
-<p align="center">
-  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com">
-    <img src="https://img.shields.io/badge/Say_Hello-Gmail-B8832E?style=for-the-badge&logo=gmail&logoColor=white" alt="Email via Gmail" />
-  </a>&nbsp;
-  <a href="mailto:hariprasathai07@gmail.com">
-    <img src="https://img.shields.io/badge/Mail_App-hariprasathai07%40gmail.com-141210?style=for-the-badge&logo=maildotru&logoColor=F5D08A" alt="mailto hariprasathai07@gmail.com" />
-  </a>&nbsp;
-  <a href="https://www.linkedin.com/in/hariprasath-ai/">
-    <img src="https://img.shields.io/badge/LinkedIn-hariprasath--ai-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>&nbsp;
-  <a href="https://github.com/hariprasath-7">
-    <img src="https://img.shields.io/badge/GitHub-hariprasath--7-141210?style=for-the-badge&logo=github&logoColor=F5D08A" alt="GitHub" />
-  </a>&nbsp;
-  <a href="https://github.com/hariprasath-7/hariprasath-7/blob/main/Hari_Prasath_Resume.pdf">
-    <img src="https://img.shields.io/badge/Resume-View_PDF-141210?style=for-the-badge&logo=adobeacrobatreader&logoColor=F5D08A" alt="View Resume PDF" />
-  </a>&nbsp;
-  <a href="https://raw.githubusercontent.com/hariprasath-7/hariprasath-7/main/Hari_Prasath_Resume.pdf">
-    <img src="https://img.shields.io/badge/Resume-Download_PDF-7C5312?style=for-the-badge&logo=adobeacrobatreader&logoColor=FCE7B2" alt="Download Resume PDF" />
-  </a>
-</p>
+<p align="center"><a href="https://raw.githubusercontent.com/hariprasath-7/hariprasath-7/main/Hari_Prasath_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg" /><img alt="Download Resume PDF" src="./assets/btn-resume-light.svg" height="34" /></picture></a> <a href="https://github.com/hariprasath-7/hariprasath-7/blob/main/Hari_Prasath_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-view-pdf-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-view-pdf-light.svg" /><img alt="View Resume PDF" src="./assets/btn-view-pdf-light.svg" height="34" /></picture></a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email via Gmail" src="./assets/btn-email-light.svg" height="34" /></picture></a> <a href="mailto:hariprasathai07@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-mailto-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-mailto-light.svg" /><img alt="Mail App" src="./assets/btn-mailto-light.svg" height="34" /></picture></a> <a href="https://www.linkedin.com/in/hariprasath-ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn" src="./assets/btn-linkedin-light.svg" height="34" /></picture></a></p>
 
 </div>

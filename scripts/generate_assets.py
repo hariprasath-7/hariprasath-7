@@ -445,9 +445,6 @@ def render_hero(t: dict[str, str], data: dict[str, Any], media: dict[str, str]) 
         <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
       </circle>
     </g>
-    <!-- Quiet micro-telemetry callouts -->
-    <text x="822" y="75" text-anchor="end" font-family="{FONT_MONO}" font-size="7.4" letter-spacing="0.1em" fill="{t['arc']}" opacity="0.82">CORE: LLM / RAG</text>
-    <text x="822" y="87" text-anchor="end" font-family="{FONT_MONO}" font-size="7.4" letter-spacing="0.1em" fill="{t['accent_b']}" opacity="0.78">SYS: NOMINAL</text>
 
     <!-- Animated top specular beam -->
     <rect x="0" y="0" width="{w}" height="2" fill="url(#{uid}-beam)"/>
@@ -1329,6 +1326,44 @@ def render_schematic(t: dict[str, str]) -> str:
 """
 
 
+def render_pill_btn(
+    t: dict[str, str],
+    slug: str,
+    label: str,
+    icon_svg: str,
+    *,
+    width: int = 160,
+    height: int = 36,
+    variant: str = "glass",
+) -> str:
+    """Custom dual-theme Noir Gold / Warm Pearl SVG pill button — replaces shields.io."""
+    uid = f"btn-{slug}-{t['name']}"
+    rx = height / 2
+    if variant == "gold":
+        fill = f"url(#{uid}-acc)"
+        stroke = "none"
+        ink = t["cta_ink"]
+        icon_col = t["cta_ink"]
+    elif variant == "outlined":
+        fill = t["card"]
+        stroke = t["accent_border"]
+        ink = t["accent_a"]
+        icon_col = t["accent_b"]
+    else:
+        fill = t["card"]
+        stroke = f"url(#{uid}-rim)"
+        ink = t["ink"]
+        icon_col = t["accent_b"]
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(label)}">
+  <defs>{common_defs(uid, t)}</defs>
+  <rect x="0.75" y="0.75" width="{width-1.5}" height="{height-1.5}" rx="{rx-0.75:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1"/>
+  <g transform="translate(15, {(height-15)/2:.1f}) scale(0.625)" color="{icon_col}" fill="none" stroke="{icon_col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{icon_svg}</g>
+  <text x="{(width+18)/2:.1f}" y="{height/2+4.1:.1f}" text-anchor="middle" font-family="{FONT_SANS}" font-size="11.8" font-weight="600" letter-spacing="0.01em" fill="{ink}">{esc(label)}</text>
+</svg>
+"""
+
+
 def write_svg(filename: str, content: str) -> None:
     (ASSETS_DIR / filename).write_text(content.strip() + "\n", encoding="utf-8")
 
@@ -1348,6 +1383,15 @@ def main() -> None:
     for stale in ASSETS_DIR.glob("*.svg"):
         stale.unlink()
 
+    pill_specs = [
+        ("resume", "Download Resume", '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 178, 36, "gold"),
+        ("linkedin", "LinkedIn  ↗", '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/>', 138, 36, "glass"),
+        ("email", "Email  ↗", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', 118, 36, "glass"),
+        ("work", "Selected Work", '<path d="M12 5v14M7 14l5 5 5-5"/>', 150, 36, "outlined"),
+        ("view-pdf", "View PDF", '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>', 118, 34, "glass"),
+        ("mailto", "Mail App", '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/>', 114, 34, "glass"),
+    ]
+
     for name, theme in THEMES.items():
         write_svg(f"hero-{name}.svg", render_hero(theme, data, media))
         write_svg(f"bento-identity-{name}.svg", render_bento_identity(theme))
@@ -1360,9 +1404,11 @@ def main() -> None:
         write_svg(f"stack-{name}.svg", render_stack(theme))
         write_svg(f"schematic-{name}.svg", render_schematic(theme))
         write_svg(f"footer-{name}.svg", render_footer(theme, data))
+        for slug, label, icon_svg, bw, bh, var in pill_specs:
+            write_svg(f"btn-{slug}-{name}.svg", render_pill_btn(theme, slug, label, icon_svg, width=bw, height=bh, variant=var))
 
     print(
-        f"[ok] Generated 22 v5 Stark Lab SVGs "
+        f"[ok] Generated {22 + len(pill_specs)*2} v5.1 Stark Lab SVGs "
         f"(repos={data['public_repos']}, stars={data['total_stars']}, live={data['live_deployments']})"
     )
 

@@ -92,9 +92,6 @@
         <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
       </circle>
     </g>
-    <!-- Quiet micro-telemetry callouts -->
-    <text x="822" y="75" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.4" letter-spacing="0.1em" fill="#38BDF8" opacity="0.82">CORE: LLM / RAG</text>
-    <text x="822" y="87" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.4" letter-spacing="0.1em" fill="#E5B763" opacity="0.78">SYS: NOMINAL</text>
 
     <!-- Animated top specular beam -->
     <rect x="0" y="0" width="860" height="2" fill="url(#hero-dark-beam)"/>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="36" viewBox="0 0 178 36" role="img" aria-label="Download Resume">
+  <defs>
+    <linearGradient id="btn-resume-dark-acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="52%" stop-color="#E5B763"/>
+      <stop offset="100%" stop-color="#B8832E"/>
+    </linearGradient>
+    <linearGradient id="btn-resume-dark-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(245,208,138,0.24)"/>
+      <stop offset="45%" stop-color="rgba(255,255,255,0.07)"/>
+      <stop offset="100%" stop-color="rgba(184,131,46,0.09)"/>
+    </linearGradient>
+    <linearGradient id="btn-resume-dark-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FCE7B2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B8832E" stop-opacity="0"/>
+      <animate attributeName="x1" values="-100%;120%" dur="6.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;220%" dur="6.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="btn-resume-dark-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="45%" stop-color="#E5B763"/>
+      <stop offset="70%" stop-color="#B8832E"/>
+      <stop offset="100%" stop-color="#FCE7B2"/>
+      <animate attributeName="x1" values="-60%;40%;-60%" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="80%;180%;80%" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="btn-resume-dark-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="btn-resume-dark-softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="btn-resume-dark-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.62"/>
+    </filter></defs>
+  <rect x="0.75" y="0.75" width="176.5" height="34.5" rx="17.2" fill="url(#btn-resume-dark-acc)" stroke="none" stroke-width="1"/>
+  <g transform="translate(15, 10.5) scale(0.625)" color="#0D0C10" fill="none" stroke="#0D0C10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g>
+  <text x="98.0" y="22.1" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" letter-spacing="0.01em" fill="#0D0C10">Download Resume</text>
+</svg>
