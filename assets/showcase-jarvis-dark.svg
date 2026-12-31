@@ -42,12 +42,29 @@
     <rect x="0" y="0" width="422" height="330" fill="#0D0C10"/>
     <ellipse cx="211" cy="95" rx="170" ry="90" fill="#C084FC" opacity="0.11" filter="url(#sh-jar-dark-glow)"/>
 
-    <!-- Stylized desktop chat + tool-trace mockup -->
+    <!-- Stylized desktop chat + tool-trace mockup with Stark Lab HUD -->
     <rect x="20" y="18" width="382" height="176" rx="12" fill="#141218" stroke="url(#sh-jar-dark-rim)" stroke-width="1"/>
+    <!-- Precision calibration corner brackets -->
+    <path d="M26 30 V24 H32 M390 24 H396 V30 M26 182 V188 H32 M390 188 H396 V182" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity="0.55"/>
     <rect x="20" y="18" width="382" height="24" rx="12" fill="#17141C"/>
     <rect x="20" y="32" width="382" height="10" fill="#17141C"/>
     <line x1="20" y1="42" x2="402" y2="42" stroke="#242029" stroke-width="1"/>
-    <text x="34" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="600" fill="#FAF8F4">JARVIS  //  local-runtime</text>
+    <!-- Mini rotating Arc-Reactor orbital ring -->
+    <g transform="translate(36, 30)">
+      <circle cx="0" cy="0" r="6" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="6 4" opacity="0.85">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="2.1" fill="#38BDF8"/>
+    </g>
+    <text x="48" y="34" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="600" fill="#FAF8F4">JARVIS  //  local-runtime</text>
+    <!-- Animated token-stream waveform bars -->
+    <g transform="translate(302, 24)" fill="#38BDF8">
+      <rect x="0" y="4" width="2" height="6" rx="1"><animate attributeName="height" values="4;11;5;9;4" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y" values="5;1.5;4.5;2.5;5" dur="1.4s" repeatCount="indefinite"/></rect>
+      <rect x="4" y="2" width="2" height="10" rx="1"><animate attributeName="height" values="10;4;12;6;10" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="2;5;1;4;2" dur="1.2s" repeatCount="indefinite"/></rect>
+      <rect x="8" y="4" width="2" height="7" rx="1"><animate attributeName="height" values="6;12;4;10;6" dur="1.5s" repeatCount="indefinite"/><animate attributeName="y" values="4;1;5;2;4" dur="1.5s" repeatCount="indefinite"/></rect>
+      <rect x="12" y="3" width="2" height="8" rx="1"><animate attributeName="height" values="9;5;11;4;9" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="2.5;4.5;1.5;5;2.5" dur="1.3s" repeatCount="indefinite"/></rect>
+      <rect x="16" y="5" width="2" height="5" rx="1"><animate attributeName="height" values="4;9;5;8;4" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="5;2.5;4.5;3;5" dur="1.6s" repeatCount="indefinite"/></rect>
+    </g>
     <circle cx="336" cy="30" r="2.4" fill="#34D399" opacity="0.5"><animate attributeName="r" values="2.4;5.8;2.4" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.55;0;0.55" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="336" cy="30" r="2.4" fill="#34D399"/>
     <text x="346" y="33.5" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.8" fill="#34D399">ollama</text>
 
