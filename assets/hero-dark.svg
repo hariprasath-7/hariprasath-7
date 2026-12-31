@@ -72,6 +72,30 @@
       <rect x="0" y="0" width="352" height="284" fill="url(#hero-dark-fade-tb)"/>
     </g>
 
+    <!-- Stark Lab rotating holographic CAD reticle around 3D sculpture -->
+    <g transform="translate(688, 174)">
+      <circle cx="0" cy="0" r="68" fill="#38BDF8" opacity="0.08" filter="url(#hero-dark-glow)">
+        <animate attributeName="r" values="58;78;58" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Outer blueprint compass ring -->
+      <circle cx="0" cy="0" r="134" fill="none" stroke="#E5B763" stroke-width="0.7" opacity="0.28"/>
+      <line x1="-142" y1="0" x2="-126" y2="0" stroke="#E5B763" stroke-width="0.9" opacity="0.45"/>
+      <line x1="126" y1="0" x2="142" y2="0" stroke="#E5B763" stroke-width="0.9" opacity="0.45"/>
+      <line x1="0" y1="-142" x2="0" y2="-126" stroke="#E5B763" stroke-width="0.9" opacity="0.45"/>
+      <line x1="0" y1="126" x2="0" y2="142" stroke="#E5B763" stroke-width="0.9" opacity="0.45"/>
+      <!-- Rotating dashed gold telemetry ring -->
+      <circle cx="0" cy="0" r="122" fill="none" stroke="#FCE7B2" stroke-width="1" stroke-dasharray="3 9 18 9" opacity="0.42">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="38s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Counter-rotating Arc-Reactor cyan segmented ring -->
+      <circle cx="0" cy="0" r="106" fill="none" stroke="#38BDF8" stroke-width="1.15" stroke-dasharray="34 26 8 22 46 28" opacity="0.52">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <!-- Quiet micro-telemetry callouts -->
+    <text x="822" y="75" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.4" letter-spacing="0.1em" fill="#38BDF8" opacity="0.82">CORE: LLM / RAG</text>
+    <text x="822" y="87" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="7.4" letter-spacing="0.1em" fill="#E5B763" opacity="0.78">SYS: NOMINAL</text>
+
     <!-- Animated top specular beam -->
     <rect x="0" y="0" width="860" height="2" fill="url(#hero-dark-beam)"/>
 
