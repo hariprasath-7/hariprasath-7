@@ -73,6 +73,9 @@ THEMES: dict[str, dict[str, str]] = {
         "bronze": "#FDBA74",
         "bronze_soft": "rgba(253,186,116,0.11)",
         "bronze_border": "rgba(253,186,116,0.32)",
+        "arc": "#38BDF8",         # Arc-Reactor cyan
+        "arc_soft": "rgba(56,189,248,0.11)",
+        "arc_border": "rgba(56,189,248,0.34)",
         "browser_bar": "#17141C",
         "star": "#F5D08A",
         "shadow_color": "#000000",
@@ -117,6 +120,9 @@ THEMES: dict[str, dict[str, str]] = {
         "bronze": "#B45309",
         "bronze_soft": "rgba(180,83,9,0.08)",
         "bronze_border": "rgba(180,83,9,0.24)",
+        "arc": "#0284C7",         # sapphire blueprint cyan
+        "arc_soft": "rgba(2,132,199,0.08)",
+        "arc_border": "rgba(2,132,199,0.26)",
         "browser_bar": "#F3EFE7",
         "star": "#B8832E",
         "shadow_color": "#5C4018",
@@ -418,6 +424,30 @@ def render_hero(t: dict[str, str], data: dict[str, Any], media: dict[str, str]) 
       <rect x="0" y="0" width="150" height="284" fill="url(#{uid}-fade-l)"/>
       <rect x="0" y="0" width="352" height="284" fill="url(#{uid}-fade-tb)"/>
     </g>
+
+    <!-- Stark Lab rotating holographic CAD reticle around 3D sculpture -->
+    <g transform="translate(688, 174)">
+      <circle cx="0" cy="0" r="68" fill="{t['arc']}" opacity="{'0.08' if t['name']=='dark' else '0.04'}" filter="url(#{uid}-glow)">
+        <animate attributeName="r" values="58;78;58" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Outer blueprint compass ring -->
+      <circle cx="0" cy="0" r="134" fill="none" stroke="{t['accent_b']}" stroke-width="0.7" opacity="0.28"/>
+      <line x1="-142" y1="0" x2="-126" y2="0" stroke="{t['accent_b']}" stroke-width="0.9" opacity="0.45"/>
+      <line x1="126" y1="0" x2="142" y2="0" stroke="{t['accent_b']}" stroke-width="0.9" opacity="0.45"/>
+      <line x1="0" y1="-142" x2="0" y2="-126" stroke="{t['accent_b']}" stroke-width="0.9" opacity="0.45"/>
+      <line x1="0" y1="126" x2="0" y2="142" stroke="{t['accent_b']}" stroke-width="0.9" opacity="0.45"/>
+      <!-- Rotating dashed gold telemetry ring -->
+      <circle cx="0" cy="0" r="122" fill="none" stroke="{t['accent_a']}" stroke-width="1" stroke-dasharray="3 9 18 9" opacity="0.42">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="38s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Counter-rotating Arc-Reactor cyan segmented ring -->
+      <circle cx="0" cy="0" r="106" fill="none" stroke="{t['arc']}" stroke-width="1.15" stroke-dasharray="34 26 8 22 46 28" opacity="{'0.52' if t['name']=='dark' else '0.36'}">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <!-- Quiet micro-telemetry callouts -->
+    <text x="822" y="75" text-anchor="end" font-family="{FONT_MONO}" font-size="7.4" letter-spacing="0.1em" fill="{t['arc']}" opacity="0.82">CORE: LLM / RAG</text>
+    <text x="822" y="87" text-anchor="end" font-family="{FONT_MONO}" font-size="7.4" letter-spacing="0.1em" fill="{t['accent_b']}" opacity="0.78">SYS: NOMINAL</text>
 
     <!-- Animated top specular beam -->
     <rect x="0" y="0" width="{w}" height="2" fill="url(#{uid}-beam)"/>
@@ -827,12 +857,29 @@ def render_showcase_jarvis(t: dict[str, str]) -> str:
     <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card']}"/>
     <ellipse cx="211" cy="95" rx="170" ry="90" fill="{t['amethyst']}" opacity="0.11" filter="url(#{uid}-glow)"/>
 
-    <!-- Stylized desktop chat + tool-trace mockup -->
+    <!-- Stylized desktop chat + tool-trace mockup with Stark Lab HUD -->
     <rect x="20" y="18" width="382" height="176" rx="12" fill="{t['card_alt']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+    <!-- Precision calibration corner brackets -->
+    <path d="M26 30 V24 H32 M390 24 H396 V30 M26 182 V188 H32 M390 188 H396 V182" fill="none" stroke="{t['arc']}" stroke-width="1.2" opacity="0.55"/>
     <rect x="20" y="18" width="382" height="24" rx="12" fill="{t['browser_bar']}"/>
     <rect x="20" y="32" width="382" height="10" fill="{t['browser_bar']}"/>
     <line x1="20" y1="42" x2="402" y2="42" stroke="{t['border_flat']}" stroke-width="1"/>
-    <text x="34" y="34" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{t['ink']}">JARVIS  //  local-runtime</text>
+    <!-- Mini rotating Arc-Reactor orbital ring -->
+    <g transform="translate(36, 30)">
+      <circle cx="0" cy="0" r="6" fill="none" stroke="{t['arc']}" stroke-width="0.9" stroke-dasharray="6 4" opacity="0.85">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="2.1" fill="{t['arc']}"/>
+    </g>
+    <text x="48" y="34" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{t['ink']}">JARVIS  //  local-runtime</text>
+    <!-- Animated token-stream waveform bars -->
+    <g transform="translate(302, 24)" fill="{t['arc']}">
+      <rect x="0" y="4" width="2" height="6" rx="1"><animate attributeName="height" values="4;11;5;9;4" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y" values="5;1.5;4.5;2.5;5" dur="1.4s" repeatCount="indefinite"/></rect>
+      <rect x="4" y="2" width="2" height="10" rx="1"><animate attributeName="height" values="10;4;12;6;10" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="2;5;1;4;2" dur="1.2s" repeatCount="indefinite"/></rect>
+      <rect x="8" y="4" width="2" height="7" rx="1"><animate attributeName="height" values="6;12;4;10;6" dur="1.5s" repeatCount="indefinite"/><animate attributeName="y" values="4;1;5;2;4" dur="1.5s" repeatCount="indefinite"/></rect>
+      <rect x="12" y="3" width="2" height="8" rx="1"><animate attributeName="height" values="9;5;11;4;9" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="2.5;4.5;1.5;5;2.5" dur="1.3s" repeatCount="indefinite"/></rect>
+      <rect x="16" y="5" width="2" height="5" rx="1"><animate attributeName="height" values="4;9;5;8;4" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="5;2.5;4.5;3;5" dur="1.6s" repeatCount="indefinite"/></rect>
+    </g>
     {pulse_dot(336, 30, t['live'], 2.4)}
     <text x="346" y="33.5" font-family="{FONT_MONO}" font-size="7.8" fill="{t['live']}">ollama</text>
 
@@ -1173,6 +1220,115 @@ def render_quote(t: dict[str, str]) -> str:
 """
 
 
+def render_schematic(t: dict[str, str]) -> str:
+    """Stark Lab inspired SYSTEM SCHEMATIC blueprint SVG (dual-theme: Holographic Lab / Drafting Blueprint)."""
+    w, h = 860, 298
+    uid = f"sch-{t['name']}"
+    is_dark = t["name"] == "dark"
+    grid_col = "#38BDF8" if is_dark else "#8A5D16"
+    grid_op = "0.05" if is_dark else "0.055"
+
+    # Bus paths connecting real architecture layers
+    p_top_l = "M176 92 C210 92, 206 144, 240 144"
+    p_bot_l = "M176 196 C210 196, 206 144, 240 144"
+    p_gw_core = "M366 144 L388 144"
+    p_core_mem = "M524 144 C562 144, 566 92, 608 92"
+    p_core_inf = "M524 144 C562 144, 566 196, 608 196"
+    p_bus = "M608 92 L608 196"
+
+    def packet(path_id: str, color: str, dur: float, begin: float = 0.0, r: float = 2.6) -> str:
+        return (
+            f'<circle r="{r}" fill="{color}" filter="url(#{uid}-softglow)">'
+            f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite">'
+            f'<mpath href="#{path_id}"/></animateMotion></circle>'
+            f'<circle r="{r*0.55:.1f}" fill="#FFFFFF">'
+            f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite">'
+            f'<mpath href="#{path_id}"/></animateMotion></circle>'
+        )
+
+    def node(x: float, y: float, nw: float, nh: float, eyebrow: str, title: str, sub: str, accent: str) -> str:
+        return (
+            f'<rect x="{x}" y="{y}" width="{nw}" height="{nh}" rx="10" fill="{t["card_alt"]}" stroke="{t["border_flat"]}" stroke-width="1"/>'
+            f'<path d="M{x+1} {y+10} V{y+1} H{x+10} M{x+nw-10} {y+1} H{x+nw-1} V{y+10}" fill="none" stroke="{accent}" stroke-width="1.2" opacity="0.7"/>'
+            f'<text x="{x+14}" y="{y+20}" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" letter-spacing="0.09em" fill="{accent}">{esc(eyebrow)}</text>'
+            f'<text x="{x+14}" y="{y+39}" font-family="{FONT_SANS}" font-size="13" font-weight="700" fill="{t["ink"]}">{esc(title)}</text>'
+            f'<text x="{x+14}" y="{y+55}" font-family="{FONT_MONO}" font-size="8.2" fill="{t["ink_dim"]}">{esc(sub)}</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Production AI System Schematic">
+  <defs>
+    {common_defs(uid, t)}
+    <clipPath id="{uid}-clip"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="20"/></clipPath>
+    <pattern id="{uid}-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0 H0 V24" fill="none" stroke="{grid_col}" stroke-width="0.6" opacity="{grid_op}"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#{uid}-clip)">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['card']}"/>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-grid)"/>
+    <ellipse cx="456" cy="144" rx="180" ry="110" fill="{t['arc']}" opacity="{'0.08' if is_dark else '0.04'}" filter="url(#{uid}-glow)"/>
+    <rect x="0" y="0" width="{w}" height="1.8" fill="url(#{uid}-beam)"/>
+
+    <!-- Calibration corner brackets -->
+    <path d="M16 30 V16 H30 M830 16 H844 V30 M16 268 V282 H30 M830 282 H844 V268" fill="none" stroke="{t['accent_b']}" stroke-width="1.3" opacity="0.5"/>
+
+    <!-- Header telemetry -->
+    <text x="28" y="34" font-family="{FONT_MONO}" font-size="9.4" font-weight="600" letter-spacing="0.14em" fill="{t['arc']}">SYSTEM SCHEMATIC  //  MK-IV</text>
+    <text x="832" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="8.6" letter-spacing="0.08em" fill="{t['ink_dim']}">LIVE REFERENCE ARCHITECTURE  ·  END-TO-END AI STACK</text>
+
+    <!-- Bus paths -->
+    <path id="{uid}-pt" d="{p_top_l}" fill="none" stroke="{t['border_flat']}" stroke-width="1.5"/>
+    <path id="{uid}-pb" d="{p_bot_l}" fill="none" stroke="{t['border_flat']}" stroke-width="1.5"/>
+    <path id="{uid}-pg" d="{p_gw_core}" fill="none" stroke="{t['accent_b']}" stroke-width="1.3" opacity="0.45"/>
+    <path id="{uid}-pm" d="{p_core_mem}" fill="none" stroke="{t['arc']}" stroke-width="1.3" opacity="0.38"/>
+    <path id="{uid}-pi" d="{p_core_inf}" fill="none" stroke="{t['accent_b']}" stroke-width="1.3" opacity="0.38"/>
+    <path d="{p_bus}" fill="none" stroke="{t['border_flat']}" stroke-width="1" stroke-dasharray="3 4"/>
+
+    <!-- Flowing signal packets -->
+    {packet(f"{uid}-pt", t['arc'], 2.8, 0.0)}
+    {packet(f"{uid}-pb", t['accent_a'], 3.2, 1.1)}
+    {packet(f"{uid}-pm", t['arc'], 2.6, 0.4)}
+    {packet(f"{uid}-pi", t['accent_a'], 2.9, 1.4)}
+
+    <!-- Left input nodes -->
+    {node(32, 58, 144, 68, "01 · CLIENT", "React & Next.js", "TypeScript · Tailwind", t['accent_b'])}
+    {node(32, 162, 144, 68, "02 · EDGE SDK", "Shadow DOM", "BugDrop · Vercel CDN", t['jade'])}
+
+    <!-- Gateway node -->
+    {node(240, 110, 126, 68, "03 · GATEWAY", "FastAPI", "Argon2id · JWT · CSRF", t['sapphire'])}
+
+    <!-- CENTERPIECE: Rotating Holographic Core Engine -->
+    <g transform="translate(456, 144)">
+      <circle cx="0" cy="0" r="68" fill="none" stroke="{t['accent_b']}" stroke-width="0.9" stroke-dasharray="4 7 18 7" opacity="0.55">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="57" fill="none" stroke="{t['arc']}" stroke-width="1.25" stroke-dasharray="28 16 10 14 36 16" opacity="0.82">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="46" fill="{t['card_alt']}" stroke="{t['arc_border']}" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="39" fill="{t['arc_soft']}"/>
+      <text x="0" y="-6" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.4" font-weight="600" letter-spacing="0.1em" fill="{t['arc']}">CORE</text>
+      <text x="0" y="9" text-anchor="middle" font-family="{FONT_SANS}" font-size="11.5" font-weight="800" fill="{t['ink']}">LangGraph</text>
+      <text x="0" y="21" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.8" fill="{t['ink_muted']}">tool runtime</text>
+    </g>
+
+    <!-- Right memory & inference nodes -->
+    {node(608, 58, 220, 68, "04 · HYBRID MEMORY", "PostgreSQL + pgvector", "BM25 + cosine · Redis cache", t['arc'])}
+    {node(608, 162, 220, 68, "05 · INFERENCE", "Ollama · Google GenAI", "Local-first SSE streaming", t['amethyst'])}
+
+    <!-- Bottom technical spec strip -->
+    <line x1="32" y1="248" x2="828" y2="248" stroke="{t['border_flat']}" stroke-width="1"/>
+    <text x="32" y="270" font-family="{FONT_MONO}" font-size="8.4" fill="{t['ink_dim']}"><tspan fill="{t['arc']}">●</tspan>  HYBRID RETRIEVAL (LEXICAL + VECTOR)</text>
+    <text x="278" y="270" font-family="{FONT_MONO}" font-size="8.4" fill="{t['ink_dim']}"><tspan fill="{t['jade']}">●</tspan>  ASYNC BACKGROUND TASKS</text>
+    <text x="478" y="270" font-family="{FONT_MONO}" font-size="8.4" fill="{t['ink_dim']}"><tspan fill="{t['accent_b']}">●</tspan>  ARGON2ID + HTTPONLY ROTATING JWT</text>
+    <text x="828" y="270" text-anchor="end" font-family="{FONT_MONO}" font-size="8.4" fill="{t['ink_dim']}"><tspan fill="{t['amethyst']}">●</tspan>  DOCKER · PYTEST</text>
+  </g>
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
+</svg>
+"""
+
+
 def write_svg(filename: str, content: str) -> None:
     (ASSETS_DIR / filename).write_text(content.strip() + "\n", encoding="utf-8")
 
@@ -1202,10 +1358,11 @@ def main() -> None:
         write_svg(f"showcase-waste-{name}.svg", render_showcase_waste(theme, data, media))
         write_svg(f"gallery-edtech-{name}.svg", render_edtech_gallery(theme, media))
         write_svg(f"stack-{name}.svg", render_stack(theme))
+        write_svg(f"schematic-{name}.svg", render_schematic(theme))
         write_svg(f"footer-{name}.svg", render_footer(theme, data))
 
     print(
-        f"[ok] Generated 20 v4 Engineering Dossier SVGs "
+        f"[ok] Generated 22 v5 Stark Lab SVGs "
         f"(repos={data['public_repos']}, stars={data['total_stars']}, live={data['live_deployments']})"
     )
 
