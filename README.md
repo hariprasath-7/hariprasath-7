@@ -28,7 +28,7 @@
   <a href="https://www.linkedin.com/in/hariprasath-ai/">
     <img src="https://img.shields.io/badge/LinkedIn-Connect-141210?style=for-the-badge&logo=linkedin&logoColor=F5D08A" alt="LinkedIn" />
   </a>&nbsp;
-  <a href="mailto:hariprasathai07@gmail.com">
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com">
     <img src="https://img.shields.io/badge/Email-Contact-141210?style=for-the-badge&logo=gmail&logoColor=F5D08A" alt="Email" />
   </a>&nbsp;
   <a href="https://bugdrop-dashboard.vercel.app">
@@ -247,13 +247,28 @@
 
 <br />
 
-<a href="mailto:hariprasathai07@gmail.com">
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
     <img alt="Connect with Hari Prasath S" src="./assets/footer-light.svg" width="860" />
   </picture>
 </a>
+
+<p align="center">
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hariprasathai07%40gmail.com">
+    <img src="https://img.shields.io/badge/Say_Hello-Gmail-B8832E?style=for-the-badge&logo=gmail&logoColor=white" alt="Email via Gmail" />
+  </a>&nbsp;
+  <a href="mailto:hariprasathai07@gmail.com">
+    <img src="https://img.shields.io/badge/Mail_App-hariprasathai07%40gmail.com-141210?style=for-the-badge&logo=maildotru&logoColor=F5D08A" alt="mailto hariprasathai07@gmail.com" />
+  </a>&nbsp;
+  <a href="https://www.linkedin.com/in/hariprasath-ai/">
+    <img src="https://img.shields.io/badge/LinkedIn-hariprasath--ai-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>&nbsp;
+  <a href="https://github.com/hariprasath-7">
+    <img src="https://img.shields.io/badge/GitHub-hariprasath--7-141210?style=for-the-badge&logo=github&logoColor=F5D08A" alt="GitHub" />
+  </a>
+</p>
 
 <br />
 
