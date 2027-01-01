@@ -179,6 +179,22 @@
   <img alt="Live GitHub Telemetry" src="./assets/telemetry-light.svg" width="860" />
 </picture>
 
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/streaks-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/streaks-light.svg" />
+  <img alt="GitHub Current Streak, Longest Streak and Activity Reach" src="./assets/streaks-light.svg" width="860" />
+</picture>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://komarev.com/ghpvc/?username=hariprasath-7&amp;label=PROFILE%20VIEWS&amp;color=e5b763&amp;labelColor=0d0c10&amp;style=for-the-badge" />
+    <source media="(prefers-color-scheme: light)" srcset="https://komarev.com/ghpvc/?username=hariprasath-7&amp;label=PROFILE%20VIEWS&amp;color=9e6e1e&amp;labelColor=ffffff&amp;style=for-the-badge" />
+    <img alt="Profile Views" src="https://komarev.com/ghpvc/?username=hariprasath-7&amp;label=PROFILE%20VIEWS&amp;color=9e6e1e&amp;labelColor=ffffff&amp;style=for-the-badge" height="24" />
+  </picture>
+</p>
+
 <br /><br />
 
 <!-- ═══════════════════════════════════════════ -->
