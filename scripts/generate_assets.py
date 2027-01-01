@@ -15,6 +15,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -290,6 +291,7 @@ def fetch_github_data() -> dict[str, Any]:
             },
             "year": dt.datetime.now(dt.timezone.utc).year,
             "suite_metrics": fetch_suite_metrics(non_fork),
+            "streaks": fetch_streak_data(),
         }
         SNAPSHOT_PATH.parent.mkdir(parents=True, exist_ok=True)
         SNAPSHOT_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
@@ -407,6 +409,95 @@ def fetch_suite_metrics(non_fork: list[dict[str, Any]]) -> dict[str, str]:
         out["padikkalam"] = f"{pad['py']} Py / {pad['tsjs']} TS source · {pad['tests']} tests · {pad['sql']} SQL"
 
     return out
+
+
+_DEFAULT_STREAKS: dict[str, Any] = {
+    "total_contributions": 0,
+    "active_days": 0,
+    "current": 0,
+    "current_start": "",
+    "current_end": "",
+    "longest": 0,
+    "longest_start": "",
+    "longest_end": "",
+    "last_14": [0] * 14,
+}
+
+
+def fetch_streak_data() -> dict[str, Any]:
+    """Parse real GitHub contribution calendar for streaks & 14-day intensity (no token needed)."""
+    cached: dict[str, Any] = {}
+    if SNAPSHOT_PATH.exists():
+        try:
+            cached = dict(json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8")).get("streaks") or {})
+        except Exception:
+            cached = {}
+    fallback = {**_DEFAULT_STREAKS, **cached}
+    try:
+        req = urllib.request.Request(
+            f"https://github.com/users/{USERNAME}/contributions",
+            headers={"User-Agent": f"{USERNAME}-profile-generator"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            page = resp.read().decode("utf-8", errors="ignore")
+
+        m_tot = re.search(r"([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year", page, re.I)
+        total_contrib = int(m_tot.group(1).replace(",", "")) if m_tot else 0
+        days = sorted(
+            (d, int(lvl))
+            for d, lvl in re.findall(
+                r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d+)"', page
+            )
+        )
+        if not days:
+            return fallback
+
+        active_days = sum(1 for _, lvl in days if lvl > 0)
+
+        longest = cur = 0
+        l_start = l_end = run_start = ""
+        for d, lvl in days:
+            if lvl > 0:
+                if cur == 0:
+                    run_start = d
+                cur += 1
+                if cur > longest:
+                    longest = cur
+                    l_start, l_end = run_start, d
+            else:
+                cur = 0
+
+        today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        by_date = dict(days)
+        past_dates = [d for d, _ in reversed(days) if d <= today]
+        idx = 1 if (past_dates and by_date.get(past_dates[0], 0) == 0) else 0
+        current = 0
+        c_start = c_end = ""
+        while idx < len(past_dates) and by_date.get(past_dates[idx], 0) > 0:
+            if current == 0:
+                c_end = past_dates[idx]
+            c_start = past_dates[idx]
+            current += 1
+            idx += 1
+
+        last_14 = [lvl for d, lvl in days if d <= today][-14:]
+        if len(last_14) < 14:
+            last_14 = ([0] * (14 - len(last_14))) + last_14
+
+        return {
+            "total_contributions": total_contrib,
+            "active_days": active_days,
+            "current": current,
+            "current_start": c_start,
+            "current_end": c_end,
+            "longest": longest,
+            "longest_start": l_start,
+            "longest_end": l_end,
+            "last_14": last_14,
+        }
+    except Exception as exc:
+        print(f"[warn] Contributions scrape failed ({exc}); using cached streaks.")
+        return fallback
 
 
 def fmt_date(iso: str) -> str:
@@ -1440,6 +1531,134 @@ def render_schematic(t: dict[str, str]) -> str:
 """
 
 
+def _fmt_span(start: str, end: str) -> str:
+    if not start or not end:
+        return "—"
+    return f"{fmt_date(start)} – {fmt_date(end)}"
+
+
+def render_streaks(t: dict[str, str], data: dict[str, Any]) -> str:
+    """Stark Lab 860px dual-theme Streaks, Longest Streak & Reach card with animated CAD icons."""
+    w, h = 860, 212
+    uid = f"strk-{t['name']}"
+    s = {**_DEFAULT_STREAKS, **(data.get("streaks") or {})}
+    cur_val = int(s["current"])
+    lng_val = int(s["longest"])
+    tot_val = int(s["total_contributions"])
+    act_val = int(s["active_days"])
+    cur_span = _fmt_span(s["current_start"], s["current_end"])
+    lng_span = _fmt_span(s["longest_start"], s["longest_end"])
+    last_14 = list(s.get("last_14") or [0] * 14)[-14:]
+    if len(last_14) < 14:
+        last_14 = ([0] * (14 - len(last_14))) + last_14
+
+    is_dark = t["name"] == "dark"
+    lvl_palette = (
+        [t["surface"], "#3b3019", "#7c5c20", "#c9953b", "#fce7b2"]
+        if is_dark
+        else [t["surface"], "#ede2cc", "#dcbe86", "#b58129", "#7c5312"]
+    )
+
+    # 3 equal precision chambers
+    cw, gap = 264, 12
+    x0 = 22
+    cy_card = 44
+    ch = 114
+
+    # 1) Rotating Arc-Reactor Flame Core (Current Streak)
+    flame_icon = f"""<g transform="translate({x0 + 48}, {cy_card + 57})">
+      <circle cx="0" cy="0" r="29" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="1"/>
+      <circle cx="0" cy="0" r="24" fill="none" stroke="{t['accent_b']}" stroke-width="1" stroke-dasharray="10 6 4 6" opacity="0.8">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="18.5" fill="none" stroke="{t['arc']}" stroke-width="0.9" stroke-dasharray="6 5" opacity="0.65">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M0 -11 C4 -6 8 -2 8 3 C8 8 4.4 11 0 11 C-4.4 11 -8 8 -8 3 C-8 -1 -5.2 -3.6 -3.5 -6 C-3 -2.5 -1 -1.5 0 -11 Z" fill="url(#{uid}-acc)">
+        <animate attributeName="opacity" values="0.88;1;0.88" dur="2.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M0 -2 C2.2 1 3.6 3 3.6 5.2 C3.6 7.5 2 9 0 9 C-2 9 -3.6 7.5 -3.6 5.2 C-3.6 3 -2.2 1 0 -2 Z" fill="{t['arc'] if is_dark else '#FFFFFF'}" opacity="0.88"/>
+    </g>"""
+
+    # 2) Counter-rotating CAD Peak / Crown Emblem (Longest Streak)
+    crown_icon = f"""<g transform="translate({x0 + (cw + gap) + 48}, {cy_card + 57})">
+      <circle cx="0" cy="0" r="29" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="1"/>
+      <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="none" stroke="{t['accent_b']}" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.72">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+      </polygon>
+      <circle cx="0" cy="0" r="18" fill="none" stroke="{t['accent_a']}" stroke-width="1" stroke-dasharray="14 8" opacity="0.75">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M-11 7 L-8 -5 L-2 1 L0 -8 L2 1 L8 -5 L11 7 Z" fill="url(#{uid}-acc)" stroke="{t['accent_a']}" stroke-width="0.6" stroke-linejoin="round"/>
+      <rect x="-10" y="9" width="20" height="2.4" rx="1.2" fill="{t['accent_a']}"/>
+    </g>"""
+
+    # 3) Sweeping Radar-Eye Optical Scanner (Profile Reach / Contributions)
+    eye_icon = f"""<g transform="translate({x0 + (cw + gap) * 2 + 48}, {cy_card + 57})">
+      <circle cx="0" cy="0" r="29" fill="{t['arc_soft']}" stroke="{t['arc_border']}" stroke-width="1"/>
+      <circle cx="0" cy="0" r="23" fill="none" stroke="{t['arc']}" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.75">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      </circle>
+      <line x1="0" y1="0" x2="21" y2="0" stroke="{t['live']}" stroke-width="1.4" opacity="0.75">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4.2s" repeatCount="indefinite"/>
+      </line>
+      <path d="M-14 0 C-9 -8.5 9 -8.5 14 0 C9 8.5 -9 8.5 -14 0 Z" fill="none" stroke="{t['arc']}" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="4.8" fill="none" stroke="{t['live']}" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="2.1" fill="{t['live']}">
+        <animate attributeName="r" values="1.8;2.6;1.8" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>"""
+
+    def chamber(idx: int, label: str, value: str, unit: str, sub: str, accent: str) -> str:
+        cx = x0 + idx * (cw + gap)
+        return f"""
+      <rect x="{cx}" y="{cy_card}" width="{cw}" height="{ch}" rx="14" fill="{t['card_alt']}" stroke="{t['border_flat']}" stroke-width="1"/>
+      <path d="M{cx+6} {cy_card+14} V{cy_card+6} H{cx+14} M{cx+cw-14} {cy_card+6} H{cx+cw-6} V{cy_card+14}" fill="none" stroke="{accent}" stroke-width="1.1" opacity="0.55"/>
+      <text x="{cx+92}" y="{cy_card+32}" font-family="{FONT_MONO}" font-size="8.8" font-weight="600" letter-spacing="0.1em" fill="{accent}">{esc(label)}</text>
+      <text x="{cx+92}" y="{cy_card+72}" font-family="{FONT_SANS}" font-size="34" font-weight="800" letter-spacing="-0.035em" fill="{t['ink']}">{esc(value)}</text>
+      <text x="{cx+92 + est_w(value, 34)*0.84 + 8:.1f}" y="{cy_card+68}" font-family="{FONT_MONO}" font-size="9.4" font-weight="600" fill="{t['ink_muted']}">{esc(unit)}</text>
+      <text x="{cx+92}" y="{cy_card+93}" font-family="{FONT_MONO}" font-size="8.9" fill="{t['ink_dim']}">{esc(sub)}</text>"""
+
+    # 14-day live contribution pulse strip in footer bar
+    bars = []
+    bx0 = 594
+    for i, lvl in enumerate(last_14):
+        lvl_c = max(0, min(4, int(lvl)))
+        bh = 5 + lvl_c * 3.5
+        by = 190 - bh
+        bars.append(
+            f'<rect x="{bx0 + i * 17.5:.1f}" y="{by:.1f}" width="12" height="{bh:.1f}" rx="3" fill="{lvl_palette[lvl_c]}" stroke="{t["border_flat"] if lvl_c == 0 else "none"}" stroke-width="0.6"/>'
+        )
+
+    record_tag = "RECORD TIED" if (cur_val > 0 and cur_val >= lng_val) else "ACTIVE RUN"
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Streaks, Longest Streak and Activity Reach">
+  <defs>{common_defs(uid, t)}</defs>
+  <g filter="url(#{uid}-shadow)">
+    <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="18" fill="{t['card']}" stroke="url(#{uid}-rim)" stroke-width="1"/>
+  </g>
+  <rect x="20" y="0" width="{w-40}" height="1.5" fill="url(#{uid}-beam)"/>
+
+  <text x="22" y="29" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">STREAKS &amp; REACH</text>
+  {pulse_dot(714, 25.5, t['live'], 2.5)}
+  <text x="838" y="29" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" fill="{t['ink_dim']}">{esc(record_tag)}  ·  {esc(data['updated_at'])}</text>
+
+  {chamber(0, "CURRENT STREAK", str(cur_val), "DAYS", cur_span, t['accent_a'])}
+  {chamber(1, "LONGEST STREAK", str(lng_val), "DAYS", lng_span, t['accent_b'])}
+  {chamber(2, "YEAR ACTIVITY", str(tot_val), "COMMITS", f"{act_val} active days / yr", t['arc'])}
+
+  {flame_icon}
+  {crown_icon}
+  {eye_icon}
+
+  <line x1="22" y1="170" x2="{w-22}" y2="170" stroke="{t['border_flat']}" stroke-width="1"/>
+  <text x="22" y="189" font-family="{FONT_MONO}" font-size="8.6" fill="{t['ink_dim']}"><tspan fill="{t['accent_a']}">●</tspan>  LIVE CONTRIBUTION CALENDAR  ·  LAST 14 DAYS</text>
+  <text x="582" y="189" text-anchor="end" font-family="{FONT_MONO}" font-size="8.2" fill="{t['ink_dim']}">INTENSITY</text>
+  {"".join(bars)}
+</svg>
+"""
+
+
 def render_action_slot(
     t: dict[str, str],
     slug: str,
@@ -1510,6 +1729,7 @@ def main() -> None:
         write_svg(f"hero-{name}.svg", render_hero(theme, data, media))
         write_svg(f"bento-identity-{name}.svg", render_bento_identity(theme))
         write_svg(f"telemetry-{name}.svg", render_telemetry(theme, data))
+        write_svg(f"streaks-{name}.svg", render_streaks(theme, data))
         write_svg(f"spotlight-bugdrop-{name}.svg", render_spotlight_bugdrop(theme, data, media))
         write_svg(f"spotlight-shopora-{name}.svg", render_spotlight_shopora(theme, data))
         write_svg(f"showcase-jarvis-{name}.svg", render_showcase_jarvis(theme, data))
@@ -1523,9 +1743,9 @@ def main() -> None:
 
     portfolio_note = f" · portfolio={PORTFOLIO_URL}" if PORTFOLIO_URL else ""
     print(
-        f"[ok] Generated {22 + len(action_specs)*2} v5.3 Stark Lab SVGs "
+        f"[ok] Generated {24 + len(action_specs)*2} v5.4 Stark Lab SVGs "
         f"(year={data.get('year')}, repos={data['public_repos']}, stars={data['total_stars']}, "
-        f"live={data['live_deployments']}{portfolio_note})"
+        f"live={data['live_deployments']}, streak={data.get('streaks', {}).get('current', 0)}d{portfolio_note})"
     )
 
 
