@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="212" viewBox="0 0 860 212" role="img" aria-label="GitHub Streaks, Longest Streak and Activity Reach">
+  <defs>
+    <linearGradient id="strk-dark-acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="52%" stop-color="#E5B763"/>
+      <stop offset="100%" stop-color="#B8832E"/>
+    </linearGradient>
+    <linearGradient id="strk-dark-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(245,208,138,0.24)"/>
+      <stop offset="45%" stop-color="rgba(255,255,255,0.07)"/>
+      <stop offset="100%" stop-color="rgba(184,131,46,0.09)"/>
+    </linearGradient>
+    <linearGradient id="strk-dark-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FCE7B2" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B8832E" stop-opacity="0"/>
+      <animate attributeName="x1" values="-100%;120%" dur="6.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;220%" dur="6.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="strk-dark-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCE7B2"/>
+      <stop offset="45%" stop-color="#E5B763"/>
+      <stop offset="70%" stop-color="#B8832E"/>
+      <stop offset="100%" stop-color="#FCE7B2"/>
+      <animate attributeName="x1" values="-60%;40%;-60%" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="80%;180%;80%" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="strk-dark-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="strk-dark-softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="strk-dark-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.62"/>
+    </filter></defs>
+  <g filter="url(#strk-dark-shadow)">
+    <rect x="0.5" y="0.5" width="859" height="211" rx="18" fill="#0D0C10" stroke="url(#strk-dark-rim)" stroke-width="1"/>
+  </g>
+  <rect x="20" y="0" width="820" height="1.5" fill="url(#strk-dark-beam)"/>
+
+  <text x="22" y="29" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="#FCE7B2">STREAKS &amp; REACH</text>
+  <circle cx="714" cy="25.5" r="2.5" fill="#34D399" opacity="0.5"><animate attributeName="r" values="2.5;6.0;2.5" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.55;0;0.55" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="714" cy="25.5" r="2.5" fill="#34D399"/>
+  <text x="838" y="29" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" fill="#78716C">RECORD TIED  ·  2027-01-01</text>
+
+  
+      <rect x="22" y="44" width="264" height="114" rx="14" fill="#141218" stroke="#242029" stroke-width="1"/>
+      <path d="M28 58 V50 H36 M272 50 H280 V58" fill="none" stroke="#FCE7B2" stroke-width="1.1" opacity="0.55"/>
+      <text x="114" y="76" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" font-weight="600" letter-spacing="0.1em" fill="#FCE7B2">CURRENT STREAK</text>
+      <text x="114" y="116" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.035em" fill="#FAF8F4">9</text>
+      <text x="137.7" y="112" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" font-weight="600" fill="#A8A29E">DAYS</text>
+      <text x="114" y="137" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.9" fill="#78716C">Dec 24 – Jan 01</text>
+  
+      <rect x="298" y="44" width="264" height="114" rx="14" fill="#141218" stroke="#242029" stroke-width="1"/>
+      <path d="M304 58 V50 H312 M548 50 H556 V58" fill="none" stroke="#E5B763" stroke-width="1.1" opacity="0.55"/>
+      <text x="390" y="76" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" font-weight="600" letter-spacing="0.1em" fill="#E5B763">LONGEST STREAK</text>
+      <text x="390" y="116" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.035em" fill="#FAF8F4">9</text>
+      <text x="413.7" y="112" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" font-weight="600" fill="#A8A29E">DAYS</text>
+      <text x="390" y="137" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.9" fill="#78716C">Sep 02 – Sep 10</text>
+  
+      <rect x="574" y="44" width="264" height="114" rx="14" fill="#141218" stroke="#242029" stroke-width="1"/>
+      <path d="M580 58 V50 H588 M824 50 H832 V58" fill="none" stroke="#38BDF8" stroke-width="1.1" opacity="0.55"/>
+      <text x="666" y="76" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" font-weight="600" letter-spacing="0.1em" fill="#38BDF8">YEAR ACTIVITY</text>
+      <text x="666" y="116" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.035em" fill="#FAF8F4">370</text>
+      <text x="721.1" y="112" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" font-weight="600" fill="#A8A29E">COMMITS</text>
+      <text x="666" y="137" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.9" fill="#78716C">69 active days / yr</text>
+
+  <g transform="translate(70, 101)">
+      <circle cx="0" cy="0" r="29" fill="rgba(229,183,99,0.11)" stroke="rgba(245,208,138,0.34)" stroke-width="1"/>
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#E5B763" stroke-width="1" stroke-dasharray="10 6 4 6" opacity="0.8">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="18.5" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="6 5" opacity="0.65">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M0 -11 C4 -6 8 -2 8 3 C8 8 4.4 11 0 11 C-4.4 11 -8 8 -8 3 C-8 -1 -5.2 -3.6 -3.5 -6 C-3 -2.5 -1 -1.5 0 -11 Z" fill="url(#strk-dark-acc)">
+        <animate attributeName="opacity" values="0.88;1;0.88" dur="2.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M0 -2 C2.2 1 3.6 3 3.6 5.2 C3.6 7.5 2 9 0 9 C-2 9 -3.6 7.5 -3.6 5.2 C-3.6 3 -2.2 1 0 -2 Z" fill="#38BDF8" opacity="0.88"/>
+    </g>
+  <g transform="translate(346, 101)">
+      <circle cx="0" cy="0" r="29" fill="rgba(229,183,99,0.11)" stroke="rgba(245,208,138,0.34)" stroke-width="1"/>
+      <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="none" stroke="#E5B763" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.72">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+      </polygon>
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#FCE7B2" stroke-width="1" stroke-dasharray="14 8" opacity="0.75">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M-11 7 L-8 -5 L-2 1 L0 -8 L2 1 L8 -5 L11 7 Z" fill="url(#strk-dark-acc)" stroke="#FCE7B2" stroke-width="0.6" stroke-linejoin="round"/>
+      <rect x="-10" y="9" width="20" height="2.4" rx="1.2" fill="#FCE7B2"/>
+    </g>
+  <g transform="translate(622, 101)">
+      <circle cx="0" cy="0" r="29" fill="rgba(56,189,248,0.11)" stroke="rgba(56,189,248,0.34)" stroke-width="1"/>
+      <circle cx="0" cy="0" r="23" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.75">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+      </circle>
+      <line x1="0" y1="0" x2="21" y2="0" stroke="#34D399" stroke-width="1.4" opacity="0.75">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4.2s" repeatCount="indefinite"/>
+      </line>
+      <path d="M-14 0 C-9 -8.5 9 -8.5 14 0 C9 8.5 -9 8.5 -14 0 Z" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="4.8" fill="none" stroke="#34D399" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="2.1" fill="#34D399">
+        <animate attributeName="r" values="1.8;2.6;1.8" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+  <line x1="22" y1="170" x2="838" y2="170" stroke="#242029" stroke-width="1"/>
+  <text x="22" y="189" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" fill="#78716C"><tspan fill="#FCE7B2">●</tspan>  LIVE CONTRIBUTION CALENDAR  ·  LAST 14 DAYS</text>
+  <text x="582" y="189" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.2" fill="#78716C">INTENSITY</text>
+  <rect x="594.0" y="181.5" width="12" height="8.5" rx="3" fill="#3b3019" stroke="none" stroke-width="0.6"/><rect x="611.5" y="181.5" width="12" height="8.5" rx="3" fill="#3b3019" stroke="none" stroke-width="0.6"/><rect x="629.0" y="185.0" width="12" height="5.0" rx="3" fill="#1B1820" stroke="#242029" stroke-width="0.6"/><rect x="646.5" y="185.0" width="12" height="5.0" rx="3" fill="#1B1820" stroke="#242029" stroke-width="0.6"/><rect x="664.0" y="185.0" width="12" height="5.0" rx="3" fill="#1B1820" stroke="#242029" stroke-width="0.6"/><rect x="681.5" y="178.0" width="12" height="12.0" rx="3" fill="#7c5c20" stroke="none" stroke-width="0.6"/><rect x="699.0" y="171.0" width="12" height="19.0" rx="3" fill="#fce7b2" stroke="none" stroke-width="0.6"/><rect x="716.5" y="171.0" width="12" height="19.0" rx="3" fill="#fce7b2" stroke="none" stroke-width="0.6"/><rect x="734.0" y="171.0" width="12" height="19.0" rx="3" fill="#fce7b2" stroke="none" stroke-width="0.6"/><rect x="751.5" y="174.5" width="12" height="15.5" rx="3" fill="#c9953b" stroke="none" stroke-width="0.6"/><rect x="769.0" y="171.0" width="12" height="19.0" rx="3" fill="#fce7b2" stroke="none" stroke-width="0.6"/><rect x="786.5" y="171.0" width="12" height="19.0" rx="3" fill="#fce7b2" stroke="none" stroke-width="0.6"/><rect x="804.0" y="171.0" width="12" height="19.0" rx="3" fill="#fce7b2" stroke="none" stroke-width="0.6"/><rect x="821.5" y="174.5" width="12" height="15.5" rx="3" fill="#c9953b" stroke="none" stroke-width="0.6"/>
+</svg>
