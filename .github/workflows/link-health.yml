@@ -1,0 +1,68 @@
+name: Weekly Link Health Check
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live endpoints, npm package, and Resume PDF
+        run: |
+          python3 - << 'PY'
+          import sys
+          import urllib.error
+          import urllib.request
+
+          TARGETS = [
+              ("BugDrop Dashboard", "https://bugdrop-dashboard.vercel.app"),
+              ("BugDrop API Health", "https://bugdrop-server.vercel.app/health"),
+              ("BugDrop npm Package", "https://registry.npmjs.org/@bugdrop-js/react"),
+              ("Shopora AI", "https://shopora-ai.vercel.app"),
+              ("Magizh English", "https://sslc-10-english.vercel.app"),
+              ("Resume PDF (Raw)", "https://raw.githubusercontent.com/hariprasath-7/hariprasath-7/main/Hari_Prasath_Resume.pdf"),
+          ]
+
+          headers = {"User-Agent": "hariprasath-7-link-health/1.0"}
+          failed = []
+          for name, url in TARGETS:
+              try:
+                  req = urllib.request.Request(url, method="HEAD", headers=headers)
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      code = resp.status
+              except urllib.error.HTTPError as err:
+                  # Fallback to GET if HEAD is disallowed
+                  if err.code in (403, 405):
+                      try:
+                          req = urllib.request.Request(url, method="GET", headers=headers)
+                          with urllib.request.urlopen(req, timeout=20) as resp:
+                              code = resp.status
+                      except urllib.error.HTTPError as err2:
+                          code = err2.code
+                      except Exception as exc2:
+                          print(f"[FAIL] {name} ({url}) -> {exc2}")
+                          failed.append((name, str(exc2)))
+                          continue
+                  else:
+                      code = err.code
+              except Exception as exc:
+                  print(f"[FAIL] {name} ({url}) -> {exc}")
+                  failed.append((name, str(exc)))
+                  continue
+
+              ok = 200 <= code < 400
+              status = "OK" if ok else "FAIL"
+              print(f"[{status}] {code}  {name}  ({url})")
+              if not ok:
+                  failed.append((name, f"HTTP {code}"))
+
+          if failed:
+              print(f"\n{len(failed)} link(s) unhealthy.")
+              sys.exit(1)
+          print("\nAll live endpoints healthy.")
+          PY
