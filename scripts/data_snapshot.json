@@ -70,5 +70,14 @@
     "shopora-ai": 0,
     "jarvis": 0,
     "waste-to-resource-ml": 1
+  },
+  "year": 2027,
+  "suite_metrics": {
+    "bugdrop": "125 files \u00b7 80 TS/JS \u00b7 6 tests \u00b7 2 SQL",
+    "shopora": "68 files \u00b7 33 Py \u00b7 7 tests \u00b7 hybrid RAG",
+    "jarvis": "309 files \u00b7 104 Py / 107 TS \u00b7 45 tests",
+    "waste": "15 files \u00b7 EfficientNet \u00b7 OpenCV",
+    "magizh": "76 files \u00b7 43 TS/JS + 8 Py \u00b7 Neon PostgreSQL",
+    "padikkalam": "137 Py / 122 TS source \u00b7 43 tests \u00b7 3 SQL"
   }
 }
