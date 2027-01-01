@@ -1,13 +1,13 @@
 {
   "updated_at": "2027-01-01",
-  "public_repos": 65,
-  "owned_repos": 62,
+  "public_repos": 66,
+  "owned_repos": 63,
   "followers": 9,
   "total_stars": 5,
   "total_forks": 0,
   "live_deployments": 14,
   "joined_year": "2024",
-  "recent_pushes": 96,
+  "recent_pushes": 95,
   "recent_active_days": 6,
   "languages": [
     {
@@ -37,6 +37,13 @@
   ],
   "recent_repos": [
     {
+      "name": "TNSDC-2026---Arts-Science",
+      "language": "Code",
+      "pushed_at": "2027-01-01",
+      "live": false,
+      "stars": 0
+    },
+    {
       "name": "12-english-webapp",
       "language": "JavaScript",
       "pushed_at": "2026-12-31",
@@ -52,13 +59,6 @@
     },
     {
       "name": "bugdrop-dashboard-",
-      "language": "TypeScript",
-      "pushed_at": "2026-12-30",
-      "live": true,
-      "stars": 0
-    },
-    {
-      "name": "bugdrop-server",
       "language": "TypeScript",
       "pushed_at": "2026-12-30",
       "live": true,
