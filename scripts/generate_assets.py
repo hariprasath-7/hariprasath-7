@@ -21,6 +21,8 @@ from pathlib import Path
 from typing import Any
 
 USERNAME = "hariprasath-7"
+# Optional live portfolio URL — set once deployed (e.g. "https://hariprasath.vercel.app").
+PORTFOLIO_URL = os.environ.get("PORTFOLIO_URL", "").strip()
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
 MEDIA_DIR = ASSETS_DIR / "media"
@@ -286,6 +288,8 @@ def fetch_github_data() -> dict[str, Any]:
                 "jarvis": star_map.get("jarvis", 0),
                 "waste-to-resource-ml": star_map.get("waste-to-resource-ml", 0),
             },
+            "year": dt.datetime.now(dt.timezone.utc).year,
+            "suite_metrics": fetch_suite_metrics(non_fork),
         }
         SNAPSHOT_PATH.parent.mkdir(parents=True, exist_ok=True)
         SNAPSHOT_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
@@ -293,8 +297,116 @@ def fetch_github_data() -> dict[str, Any]:
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
         print(f"[warn] GitHub API failed ({exc}); using snapshot.")
         if SNAPSHOT_PATH.exists():
-            return json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+            snap = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+            snap.setdefault("year", dt.datetime.now(dt.timezone.utc).year)
+            return snap
         raise
+
+
+_IGNORE_DIRS = (
+    "node_modules/",
+    "dist/",
+    "build/",
+    ".next/",
+    "__pycache__/",
+    ".venv/",
+    "venv/",
+    ".git/",
+)
+
+_DEFAULT_SUITE_METRICS: dict[str, str] = {
+    "bugdrop": "125 files · 79 TS/JS · 9 tests · 2 SQL",
+    "shopora": "68 files · 33 Py · 8 tests · hybrid RAG",
+    "jarvis": "309 files · 104 Py / 107 TS · 58 tests",
+    "waste": "15 files · EfficientNet · OpenCV",
+    "magizh": "76 files · 43 TS/JS + 8 Py · Neon PostgreSQL",
+    "padikkalam": "137 Py / 121 TS source · 60 tests · 3 SQL",
+}
+
+
+def _repo_tree_counts(repo_name: str, branch: str) -> dict[str, int] | None:
+    try:
+        tree = api_get(
+            f"https://api.github.com/repos/{USERNAME}/{repo_name}/git/trees/{branch}?recursive=1"
+        )
+    except Exception:
+        return None
+    counts = {"files": 0, "py": 0, "tsjs": 0, "tests": 0, "sql": 0}
+    for item in tree.get("tree") or []:
+        if item.get("type") != "blob":
+            continue
+        path = str(item.get("path") or "")
+        if any(seg in path or path.startswith(seg) for seg in _IGNORE_DIRS):
+            continue
+        counts["files"] += 1
+        low = path.lower()
+        name = low.rsplit("/", 1)[-1]
+        if low.endswith(".py"):
+            counts["py"] += 1
+        elif low.endswith((".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs")):
+            counts["tsjs"] += 1
+        elif low.endswith(".sql"):
+            counts["sql"] += 1
+        if (
+            "test_" in name
+            or "_test." in name
+            or ".test." in name
+            or ".spec." in name
+        ):
+            counts["tests"] += 1
+    return counts
+
+
+def _sum_repos(repos_by_name: dict[str, dict[str, Any]], names: list[str]) -> dict[str, int] | None:
+    total = {"files": 0, "py": 0, "tsjs": 0, "tests": 0, "sql": 0}
+    hit = 0
+    for nm in names:
+        meta = repos_by_name.get(nm)
+        branch = (meta or {}).get("default_branch") or "main"
+        c = _repo_tree_counts(nm, branch)
+        if c is None:
+            continue
+        hit += 1
+        for k in total:
+            total[k] += c[k]
+    return total if hit == len(names) else None
+
+
+def fetch_suite_metrics(non_fork: list[dict[str, Any]]) -> dict[str, str]:
+    cached: dict[str, str] = {}
+    if SNAPSHOT_PATH.exists():
+        try:
+            cached = dict(json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8")).get("suite_metrics") or {})
+        except Exception:
+            cached = {}
+    out = {**_DEFAULT_SUITE_METRICS, **cached}
+    by_name = {r.get("name", ""): r for r in non_fork}
+
+    bug = _sum_repos(by_name, ["bugdrop", "bugdrop-server", "bugdrop-dashboard-"])
+    if bug:
+        out["bugdrop"] = f"{bug['files']} files · {bug['tsjs']} TS/JS · {bug['tests']} tests · {bug['sql']} SQL"
+
+    shop = _sum_repos(by_name, ["shopora-ai"])
+    if shop:
+        out["shopora"] = f"{shop['files']} files · {shop['py']} Py · {shop['tests']} tests · hybrid RAG"
+
+    jar = _sum_repos(by_name, ["jarvis", "daymark"])
+    if jar:
+        out["jarvis"] = f"{jar['files']} files · {jar['py']} Py / {jar['tsjs']} TS · {jar['tests']} tests"
+
+    was = _sum_repos(by_name, ["waste-to-resource-ml"])
+    if was:
+        out["waste"] = f"{was['files']} files · EfficientNet · OpenCV"
+
+    mag = _sum_repos(by_name, ["sslc_10_english"])
+    if mag:
+        out["magizh"] = f"{mag['files']} files · {mag['tsjs']} TS/JS + {mag['py']} Py · Neon PostgreSQL"
+
+    pad = _sum_repos(by_name, ["12-english-webapp"])
+    if pad:
+        out["padikkalam"] = f"{pad['py']} Py / {pad['tsjs']} TS source · {pad['tests']} tests · {pad['sql']} SQL"
+
+    return out
 
 
 def fmt_date(iso: str) -> str:
@@ -459,7 +571,7 @@ def render_hero(t: dict[str, str], data: dict[str, Any], media: dict[str, str]) 
     <text x="{w - 38 - badge_w + 26}" y="46.5" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.05em" fill="{t['live']}">{esc(badge_label)}</text>
 
     <!-- Eyebrow -->
-    <text x="42" y="106" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.14em" fill="{t['accent_a']}">ENGINEERING DOSSIER  ·  2026</text>
+    <text x="42" y="106" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.14em" fill="{t['accent_a']}">ENGINEERING DOSSIER  ·  {data.get('year', dt.datetime.now(dt.timezone.utc).year)}</text>
 
     <!-- Oversized display typography -->
     <text x="40" y="160" font-family="{FONT_SANS}" font-size="50" font-weight="800" letter-spacing="-0.04em" fill="{t['ink']}">Hari Prasath S</text>
@@ -718,7 +830,7 @@ def render_spotlight_bugdrop(t: dict[str, str], data: dict[str, Any], media: dic
 
     <line x1="32" y1="268" x2="356" y2="268" stroke="{t['border_flat']}" stroke-width="1"/>
     <text x="32" y="294" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{t['star']}">★ {stars}</text>
-    <text x="72" y="294" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_dim']}">125 files · 79 TS/JS · 9 tests · 2 SQL</text>
+    <text x="72" y="294" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_dim']}">{esc(data.get('suite_metrics', {}).get('bugdrop', _DEFAULT_SUITE_METRICS['bugdrop']))}</text>
     <text x="356" y="294" text-anchor="end" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['jade']}">Suite →</text>
 
     {browser}
@@ -728,7 +840,7 @@ def render_spotlight_bugdrop(t: dict[str, str], data: dict[str, Any], media: dic
 """
 
 
-def render_spotlight_shopora(t: dict[str, str]) -> str:
+def render_spotlight_shopora(t: dict[str, str], data: dict[str, Any] | None = None) -> str:
     w, h = 860, 314
     uid = f"sp-shop-{t['name']}"
     # Bespoke high-craft Shopora AI agent interface mockup inside browser window
@@ -833,7 +945,7 @@ def render_spotlight_shopora(t: dict[str, str]) -> str:
     {pipe_svg}
     {"".join(tags_svg)}
 
-    <text x="502" y="294" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_dim']}">68 files · 33 Py · 8 tests · hybrid RAG</text>
+    <text x="502" y="294" font-family="{FONT_MONO}" font-size="9.6" fill="{t['ink_dim']}">{esc((data or {}).get('suite_metrics', {}).get('shopora', _DEFAULT_SUITE_METRICS['shopora']))}</text>
     <text x="824" y="294" text-anchor="end" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['sapphire']}">View repo →</text>
   </g>
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
@@ -841,7 +953,7 @@ def render_spotlight_shopora(t: dict[str, str]) -> str:
 """
 
 
-def render_showcase_jarvis(t: dict[str, str]) -> str:
+def render_showcase_jarvis(t: dict[str, str], data: dict[str, Any] | None = None) -> str:
     w, h = 422, 330
     uid = f"sh-jar-{t['name']}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="JARVIS and DAYMARK — Local-First AI Assistant">
@@ -904,7 +1016,7 @@ def render_showcase_jarvis(t: dict[str, str]) -> str:
     <text x="24" y="288" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">&amp; encrypted read-only link to your productivity tracker.</text>
 
     <line x1="24" y1="302" x2="398" y2="302" stroke="{t['border_flat']}" stroke-width="1"/>
-    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.1" fill="{t['ink_dim']}">309 files · 104 Py / 107 TS · 58 tests</text>
+    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.1" fill="{t['ink_dim']}">{esc((data or {}).get('suite_metrics', {}).get('jarvis', _DEFAULT_SUITE_METRICS['jarvis']))}</text>
     <text x="398" y="319" text-anchor="end" font-family="{FONT_SANS}" font-size="10.6" font-weight="600" fill="{t['amethyst']}">2 repos →</text>
   </g>
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
@@ -960,7 +1072,7 @@ def render_showcase_waste(t: dict[str, str], data: dict[str, Any], media: dict[s
     <text x="24" y="288" font-family="{FONT_SANS}" font-size="11.5" fill="{t['ink_muted']}">built with TensorFlow, OpenCV &amp; Flask for sustainability.</text>
 
     <line x1="24" y1="302" x2="398" y2="302" stroke="{t['border_flat']}" stroke-width="1"/>
-    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.1" fill="{t['star']}">★ {stars}  <tspan fill="{t['ink_dim']}">·  15 files · EfficientNet · OpenCV</tspan></text>
+    <text x="24" y="319" font-family="{FONT_MONO}" font-size="9.1" fill="{t['star']}">★ {stars}  <tspan fill="{t['ink_dim']}">·  {esc(data.get('suite_metrics', {}).get('waste', _DEFAULT_SUITE_METRICS['waste']))}</tspan></text>
     <text x="398" y="319" text-anchor="end" font-family="{FONT_SANS}" font-size="10.6" font-weight="600" fill="{t['teal']}">Repo →</text>
   </g>
   <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="20" fill="none" stroke="url(#{uid}-rim)" stroke-width="1.1"/>
@@ -968,7 +1080,7 @@ def render_showcase_waste(t: dict[str, str], data: dict[str, Any], media: dict[s
 """
 
 
-def render_edtech_gallery(t: dict[str, str], media: dict[str, str]) -> str:
+def render_edtech_gallery(t: dict[str, str], media: dict[str, str], data: dict[str, Any] | None = None) -> str:
     w, h = 860, 272
     uid = f"edt-{t['name']}"
 
@@ -1004,7 +1116,7 @@ def render_edtech_gallery(t: dict[str, str], media: dict[str, str]) -> str:
   <text x="22" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['bronze']}">LIVE EDTECH  ·  SSLC 2027</text>
   <text x="402" y="29" text-anchor="end" font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="{t['ink']}">Magizh English</text>
   {magizh_browser}
-  <text x="22" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">76 files · 43 TS/JS + 8 Py · Neon PostgreSQL</text>
+  <text x="22" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">{esc((data or {}).get('suite_metrics', {}).get('magizh', _DEFAULT_SUITE_METRICS['magizh']))}</text>
   <text x="402" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['bronze']}">Live →</text>
   <text x="22" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Free SSLC Class 10 exam-prep platform (React + FastAPI)</text>
 
@@ -1012,7 +1124,7 @@ def render_edtech_gallery(t: dict[str, str], media: dict[str, str]) -> str:
   <text x="458" y="29" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.1em" fill="{t['bronze']}">FULL-STACK LMS  ·  CLASS 12</text>
   <text x="838" y="29" text-anchor="end" font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="{t['ink']}">Padikkalam 12</text>
   {pad_browser}
-  <text x="458" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">137 Py / 121 TS source · 60 tests · 3 SQL</text>
+  <text x="458" y="242" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{t['ink']}">{esc((data or {}).get('suite_metrics', {}).get('padikkalam', _DEFAULT_SUITE_METRICS['padikkalam']))}</text>
   <text x="838" y="242" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t['bronze']}">Repo →</text>
   <text x="458" y="257" font-family="{FONT_SANS}" font-size="10.1" fill="{t['ink_dim']}">Modular monolith LMS · AI question gen · RBAC &amp; CMS</text>
 </svg>
@@ -1150,15 +1262,17 @@ def render_typing(t: dict[str, str]) -> str:
 """
 
 
-def render_journey(t: dict[str, str]) -> str:
+def render_journey(t: dict[str, str], data: dict[str, Any] | None = None) -> str:
     """Horizontal animated Journey Arc SVG: CMS College -> IIT Madras -> Magizh Tech -> Production AI."""
     w, h = 860, 178
     uid = f"jrn-{t['name']}"
+    cur_year = (data or {}).get("year", dt.datetime.now(dt.timezone.utc).year)
+    live_deploys = (data or {}).get("live_deployments", 14)
     stops = [
         ("2023 – 2026", "CMS College", "B.Sc. Information Tech", "Foundations in CS & Python", t["bronze"]),
         ("PURSUING", "IIT Madras", "B.S. Data Science", "ML, stats & applied AI", t["sapphire"]),
         ("DEC 2025 – NOW", "Magizh Tech", "AI & Backend Intern", "Multimodal bots & FastAPI", t["jade"]),
-        ("2026 & BEYOND", "Production AI", "14+ Live Deployments", "BugDrop, Shopora & JARVIS", t["accent_b"]),
+        (f"{cur_year} & BEYOND", "Production AI", f"{live_deploys}+ Live Deployments", "BugDrop, Shopora & JARVIS", t["accent_b"]),
     ]
     xs = [112, 324, 536, 748]
     rail_y = 66
@@ -1397,19 +1511,21 @@ def main() -> None:
         write_svg(f"bento-identity-{name}.svg", render_bento_identity(theme))
         write_svg(f"telemetry-{name}.svg", render_telemetry(theme, data))
         write_svg(f"spotlight-bugdrop-{name}.svg", render_spotlight_bugdrop(theme, data, media))
-        write_svg(f"spotlight-shopora-{name}.svg", render_spotlight_shopora(theme))
-        write_svg(f"showcase-jarvis-{name}.svg", render_showcase_jarvis(theme))
+        write_svg(f"spotlight-shopora-{name}.svg", render_spotlight_shopora(theme, data))
+        write_svg(f"showcase-jarvis-{name}.svg", render_showcase_jarvis(theme, data))
         write_svg(f"showcase-waste-{name}.svg", render_showcase_waste(theme, data, media))
-        write_svg(f"gallery-edtech-{name}.svg", render_edtech_gallery(theme, media))
+        write_svg(f"gallery-edtech-{name}.svg", render_edtech_gallery(theme, media, data))
         write_svg(f"stack-{name}.svg", render_stack(theme))
         write_svg(f"schematic-{name}.svg", render_schematic(theme))
         write_svg(f"footer-{name}.svg", render_footer(theme, data))
         for slug, label, icon_svg, primary in action_specs:
             write_svg(f"btn-{slug}-{name}.svg", render_action_slot(theme, slug, label, icon_svg, primary=primary))
 
+    portfolio_note = f" · portfolio={PORTFOLIO_URL}" if PORTFOLIO_URL else ""
     print(
-        f"[ok] Generated {22 + len(action_specs)*2} v5.2 Stark Lab SVGs "
-        f"(repos={data['public_repos']}, stars={data['total_stars']}, live={data['live_deployments']})"
+        f"[ok] Generated {22 + len(action_specs)*2} v5.3 Stark Lab SVGs "
+        f"(year={data.get('year')}, repos={data['public_repos']}, stars={data['total_stars']}, "
+        f"live={data['live_deployments']}{portfolio_note})"
     )
 
 
