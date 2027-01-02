@@ -61,7 +61,7 @@
       <rect x="574" y="44" width="264" height="114" rx="14" fill="#141218" stroke="#242029" stroke-width="1"/>
       <path d="M580 58 V50 H588 M824 50 H832 V58" fill="none" stroke="#38BDF8" stroke-width="1.1" opacity="0.55"/>
       <text x="666" y="76" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" font-weight="600" letter-spacing="0.1em" fill="#38BDF8">YEAR ACTIVITY</text>
-      <text x="666" y="116" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.03em" fill="#FAF8F4">464</text>
+      <text x="666" y="116" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.03em" fill="#FAF8F4">465</text>
       <text x="739.3" y="112" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" font-weight="600" letter-spacing="0.04em" fill="#A8A29E">COMMITS</text>
       <text x="666" y="137" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.9" fill="#78716C">70 active days / yr</text>
 
