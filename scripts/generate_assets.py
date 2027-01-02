@@ -1611,26 +1611,36 @@ def render_streaks(t: dict[str, str], data: dict[str, Any]) -> str:
 
     def chamber(idx: int, label: str, value: str, unit: str, sub: str, accent: str) -> str:
         cx = x0 + idx * (cw + gap)
+        val_len = len(value)
+        val_size = 34 if val_len <= 3 else (28 if val_len == 4 else 23)
+        # Generous bold-digit width estimate so 1..5 digit numbers NEVER collide with unit text
+        num_w = val_len * (val_size * 0.64) + 8
+        unit_x = cx + 92 + num_w
         return f"""
       <rect x="{cx}" y="{cy_card}" width="{cw}" height="{ch}" rx="14" fill="{t['card_alt']}" stroke="{t['border_flat']}" stroke-width="1"/>
       <path d="M{cx+6} {cy_card+14} V{cy_card+6} H{cx+14} M{cx+cw-14} {cy_card+6} H{cx+cw-6} V{cy_card+14}" fill="none" stroke="{accent}" stroke-width="1.1" opacity="0.55"/>
       <text x="{cx+92}" y="{cy_card+32}" font-family="{FONT_MONO}" font-size="8.8" font-weight="600" letter-spacing="0.1em" fill="{accent}">{esc(label)}</text>
-      <text x="{cx+92}" y="{cy_card+72}" font-family="{FONT_SANS}" font-size="34" font-weight="800" letter-spacing="-0.035em" fill="{t['ink']}">{esc(value)}</text>
-      <text x="{cx+92 + est_w(value, 34)*0.84 + 8:.1f}" y="{cy_card+68}" font-family="{FONT_MONO}" font-size="9.4" font-weight="600" fill="{t['ink_muted']}">{esc(unit)}</text>
+      <text x="{cx+92}" y="{cy_card+72}" font-family="{FONT_SANS}" font-size="{val_size}" font-weight="800" letter-spacing="-0.03em" fill="{t['ink']}">{esc(value)}</text>
+      <text x="{unit_x:.1f}" y="{cy_card+68}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.04em" fill="{t['ink_muted']}">{esc(unit)}</text>
       <text x="{cx+92}" y="{cy_card+93}" font-family="{FONT_MONO}" font-size="8.9" fill="{t['ink_dim']}">{esc(sub)}</text>"""
 
-    # 14-day live contribution pulse strip in footer bar
-    bars = []
-    bx0 = 594
+    # 14-day live contribution heatmap strip — crisp uniform rounded squares (luxury mini calendar)
+    squares = []
+    sq = 13
+    sgap = 4.5
+    strip_w = 14 * sq + 13 * sgap
+    bx0 = w - 22 - strip_w
     for i, lvl in enumerate(last_14):
         lvl_c = max(0, min(4, int(lvl)))
-        bh = 5 + lvl_c * 3.5
-        by = 190 - bh
-        bars.append(
-            f'<rect x="{bx0 + i * 17.5:.1f}" y="{by:.1f}" width="12" height="{bh:.1f}" rx="3" fill="{lvl_palette[lvl_c]}" stroke="{t["border_flat"] if lvl_c == 0 else "none"}" stroke-width="0.6"/>'
+        squares.append(
+            f'<rect x="{bx0 + i * (sq + sgap):.1f}" y="179" width="{sq}" height="{sq}" rx="3.5" '
+            f'fill="{lvl_palette[lvl_c]}" stroke="{t["border_flat"] if lvl_c == 0 else "none"}" stroke-width="0.8"/>'
         )
 
-    record_tag = "RECORD TIED" if (cur_val > 0 and cur_val >= lng_val) else "ACTIVE RUN"
+    record_tag = "NEW RECORD" if (cur_val > 0 and cur_val > lng_val) else ("RECORD TIED" if (cur_val > 0 and cur_val == lng_val) else "ACTIVE RUN")
+    right_meta = f"{record_tag}  ·  {data['updated_at']}"
+    # Dynamic dot position with guaranteed clean gap before right-aligned mono text
+    dot_cx = round(838 - (len(right_meta) * 5.2 + 12), 1)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Streaks, Longest Streak and Activity Reach">
   <defs>{common_defs(uid, t)}</defs>
@@ -1640,8 +1650,8 @@ def render_streaks(t: dict[str, str], data: dict[str, Any]) -> str:
   <rect x="20" y="0" width="{w-40}" height="1.5" fill="url(#{uid}-beam)"/>
 
   <text x="22" y="29" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.12em" fill="{t['accent_a']}">STREAKS &amp; REACH</text>
-  {pulse_dot(714, 25.5, t['live'], 2.5)}
-  <text x="838" y="29" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" fill="{t['ink_dim']}">{esc(record_tag)}  ·  {esc(data['updated_at'])}</text>
+  {pulse_dot(dot_cx, 25.5, t['live'], 2.5)}
+  <text x="838" y="29" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" fill="{t['ink_dim']}">{esc(right_meta)}</text>
 
   {chamber(0, "CURRENT STREAK", str(cur_val), "DAYS", cur_span, t['accent_a'])}
   {chamber(1, "LONGEST STREAK", str(lng_val), "DAYS", lng_span, t['accent_b'])}
@@ -1651,10 +1661,10 @@ def render_streaks(t: dict[str, str], data: dict[str, Any]) -> str:
   {crown_icon}
   {eye_icon}
 
-  <line x1="22" y1="170" x2="{w-22}" y2="170" stroke="{t['border_flat']}" stroke-width="1"/>
+  <line x1="22" y1="168" x2="{w-22}" y2="168" stroke="{t['border_flat']}" stroke-width="1"/>
   <text x="22" y="189" font-family="{FONT_MONO}" font-size="8.6" fill="{t['ink_dim']}"><tspan fill="{t['accent_a']}">●</tspan>  LIVE CONTRIBUTION CALENDAR  ·  LAST 14 DAYS</text>
-  <text x="582" y="189" text-anchor="end" font-family="{FONT_MONO}" font-size="8.2" fill="{t['ink_dim']}">INTENSITY</text>
-  {"".join(bars)}
+  <text x="{bx0 - 12:.1f}" y="189" text-anchor="end" font-family="{FONT_MONO}" font-size="8.2" fill="{t['ink_dim']}">LESS → MORE</text>
+  {"".join(squares)}
 </svg>
 """
 
